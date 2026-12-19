@@ -54,7 +54,7 @@ class Archive:
         self.boats={x['id']:x for x in self.cfg['usvs']}
         self.mapping={x['usvId']:x['role'] for x in r['usvs']}
         check(set(self.mapping)==BOATS and set(self.mapping.values())==set(RULE) and len(r['usvs'])==3,'role assignment')
-        self.sensors={};self.inbox=defaultdict(list);self.hashes={}
+        self.sensors={};self.inbox=defaultdict(list);self.task_inbox=defaultdict(list);self.hashes={}
         self.settings=read(root/'capture_settings.json') if (root/'capture_settings.json').exists() else {}
         check(self.settings.get('protocol_id','sensor_based')=='sensor_based','Oracle archive excluded')
         self.tasks={};self.receipts={}
@@ -135,7 +135,10 @@ class Archive:
             check(all(a[k]==m[k] for k in ('payload','frame_id','recipient','sender','message_type','send_tick','parent_message_id','correlation_id','expiry_timestamp_ns','send_timestamp_ns')) and
               a['delivery_status']=='queued' and m['delivery_status']=='delivered' and not m['packet_lost'] and
               a['creation_timestamp_ns']<=a['send_timestamp_ns']<=m['receive_timestamp_ns']<=m['available_timestamp_ns']<m['expiry_timestamp_ns'] and
+              m['available_timestamp_ns']>m['creation_timestamp_ns'] and
+              m['message_type'] in RULE[self.mapping[m['recipient']]]['allowed_messages'] and
               m['available_timestamp_ns']==self.clock(m['simulation_tick'])==ns(m['timestamp_utc']),'task causality')
+            self.task_inbox[m['recipient']].append(m)
         for m in self.tasks.values():
             parent=m['parent_message_id']
             if parent:
@@ -174,6 +177,12 @@ class Archive:
                 messages.append(dict(source_type='sensor_measurement',source_usv_id=m['sender'],source_sensor_id='p2p',
                     capture_time=m['creation_timestamp_ns'],available_time=m['available_timestamp_ns'],derived_from=[m['message_id']],
                     access_scope='received',semantic_type='PEER_STATUS',is_ground_truth=False,allowed_for_inference=True,event_order=1,value=m['payload']))
+        for m in self.task_inbox[u]:
+            if m['available_timestamp_ns']<=now<m['expiry_timestamp_ns'] and m['message_type'] in rule['allowed_messages']:
+                messages.append(dict(source_type='rule_based_estimate',source_usv_id=m['sender'],source_sensor_id='p2p',
+                    capture_time=m['creation_timestamp_ns'],available_time=m['available_timestamp_ns'],derived_from=[m['message_id']],
+                    access_scope='received',semantic_type=m['message_type'],is_ground_truth=False,allowed_for_inference=True,event_order=1,value=json.loads(m['payload'])))
+        messages.sort(key=lambda m:(m['available_time'],m['derived_from'][0]))
         return dict(images=meta[-3:-2],sensor_records=meta[-2:],history=meta[:-3],received_messages=messages,instruction=task)
 
 def authorize(row,a):
@@ -194,12 +203,16 @@ def get_inference_input(row,archive):
     return dict(images=[image(i,m) for i,m in zip(frames,obj['history']+obj['images'])],
         sensor_records=[x['value'] for x in obj['sensor_records']],
         observation_times_ns=[m['capture_time']-archive.base for m in obj['history']+obj['images']],
-        received_messages=[dict(sender=m['source_usv_id'],status=m['value'],capture_ns=m['capture_time']-archive.base,
+        received_messages=[dict(sender=m['source_usv_id'],message_type=m['semantic_type'],payload=m['value'],
+                                capture_ns=m['capture_time']-archive.base,
                                 available_ns=m['available_time']-archive.base) for m in obj['received_messages']],
         instruction=obj['instruction'])
 def get_supervision(row):return row['supervision']
 def get_evaluation_reference(row):return row['evaluation']
-def as_qwen3_vl(inputs):
+def as_qwen3_vl(inputs,*,role_id=None,mode='role_specialized',image_format='bytes',answer=None):
+    if role_id is not None or image_format!='bytes' or answer is not None:
+        from role14_prompts import format_vlm_messages
+        return format_vlm_messages(inputs,role_id=role_id,mode=mode,image_format=image_format,answer=answer)
     return [{'role':'user','content':[{'type':'image','image':b} for b in inputs['images']]+
         [{'type':'text','text':encode({k:v for k,v in inputs.items() if k!='images'})}]}]
 

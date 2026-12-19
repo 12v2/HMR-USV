@@ -16,15 +16,20 @@
     "role_specific": 0.65,
     "collaborative": 0.15
   },
-  "sample_budget": 120,
+  "sample_budget": 1200,
   "token_budget": null,
   "split_mode": "layout",
   "ood": {
     "environment": [],
-    "asset": [],
+    "asset": [
+      "Rescue"
+    ],
     "motion": [],
     "camera": [],
-    "scenario": []
+    "scenario": [
+      "S09",
+      "S10"
+    ]
   },
   "pairs": {},
   "replays": {},

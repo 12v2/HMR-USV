@@ -23,9 +23,10 @@ def verify(root):
             if s!='role_specific':continue
             u=row['usv_id'];label=row['supervision']['labels']
             if ds=='S':
-                key=a.mid,u
-                check(not targets[key].intersection(label['first_discovery']) and targets[key].issuperset(label['repeated_discovery']),'first vs repeated')
-                targets[key].update(label['first_discovery'])
+                if row['task_type']=='region_assessment':
+                    key=a.mid,u
+                    check(not targets[key].intersection(label['first_discovery']) and targets[key].issuperset(label['repeated_discovery']),'first vs repeated')
+                    targets[key].update(label['first_discovery'])
                 n=label['search_grid'][0]
                 check(len(set(label['observed_cells']))/n**2==label['coverage_ratio'] and
                       set(label['observed_cells']).union(label['unobserved_cells'])==set(range(n*n)),'cell counts')
@@ -52,12 +53,17 @@ def verify(root):
                     check(trusted_file(Path(root).absolute(),crop_ref).is_file(),'missing candidate crop '+crop_ref)
             if a.new:examples.setdefault(ds,(row,a))
     check(mixed==role_ids and len(mixed)==loader.manifest['mixed'],'mixed set')
+    from role14_prompts import format_vlm_messages
     for d in 'SRT':
         x,a=examples[d];data=get_inference_input(x,a)
         check(all(b.startswith(b'\x89PNG') for b in data['images']) and len(as_qwen3_vl(data))==1,'model interface')
+        vlm_msgs=format_vlm_messages(data,role_id=x['role_id'],mode='role_specialized',image_format='pil')
+        check(len(vlm_msgs)==2 and vlm_msgs[0]['role']=='system' and vlm_msgs[1]['role']=='user','vlm prompt interface')
     x,a=examples['probe']
     projection=get_inference_input(x,a)
-    check(projection['received_messages'] and all(set(m)=={'sender','status','capture_ns','available_ns'} and
+    allowed_msg_types=set(RULE[a.mapping[x['usv_id']]]['allowed_messages'])
+    check(projection['received_messages'] and all(set(m)=={'sender','message_type','payload','capture_ns','available_ns'} and
+        m['message_type'] in allowed_msg_types and
         m['capture_ns']<=m['available_ns']<=projection['observation_times_ns'][-1]
         for m in projection['received_messages']),'explicit age leak or late packet')
     for name,part,patch in [
@@ -66,6 +72,8 @@ def verify(root):
         ('future','history',dict(future_trajectory=[[1,2]])),('foreign','images',dict(source_usv_id=next(iter(BOATS-{x['usv_id']})))),
         ('overview','images',dict(source_sensor_id='OVERVIEW')),('wrong_role','sensor_records',dict(recognition_response=True)),
         ('truth_message','received_messages',dict(derived_from=['GroundTruth/objects.jsonl'])),
+        ('unauthorized_role_message','received_messages',dict(semantic_type='HANDOFF_REQUEST')),
+        ('truth_task_payload','received_messages',dict(value=dict(visual_class='CargoShip',instance_id='secret_inst'))),
         ('filename','images',dict(value=dict(path='target_DYN_01.png'))),
         ('aliased_truth','history',dict(derived_from=['oracle/renamed_position'])),
         ('same_tick','images',dict(event_order=4))]:
