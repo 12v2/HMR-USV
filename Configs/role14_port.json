@@ -1,0 +1,43 @@
+{
+  "revision": "1.4.1",
+  "mode": "Collection",
+  "saveOverview": false,
+  "demoCapture": false,
+  "queueLimit": 10,
+  "portTask": true,
+  "protocol_id": "sensor_based",
+  "difficulty": "Medium",
+  "layoutSeed": 31573,
+  "trafficSeed": 92,
+  "missionSeed": 32,
+  "environmentSeed": 406,
+  "sweepDeg": 70,
+  "periodSeconds": 22,
+  "approachRange": 18,
+  "associationGate": 10,
+  "range": 110,
+  "scanArc": 95,
+  "levels": [
+    {
+      "name": "Easy",
+      "jitter": 0.2,
+      "trafficShift": 0.25,
+      "speedFactor": 0.86,
+      "distractors": 1
+    },
+    {
+      "name": "Medium",
+      "jitter": 0.8,
+      "trafficShift": 1.5,
+      "speedFactor": 1,
+      "distractors": 2
+    },
+    {
+      "name": "Hard",
+      "jitter": 1,
+      "trafficShift": 2,
+      "speedFactor": 1.06,
+      "distractors": 3
+    }
+  ]
+}

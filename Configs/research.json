@@ -1,0 +1,12 @@
+{
+  "experimentId": "EXP-001",
+  "batchId": "BATCH-001",
+  "scenarioId": "MainOceanSearch",
+  "scenarioVersion": "2",
+  "domain": "ID",
+  "sunIntensity": 1.15,
+  "waveWeight": 0.35,
+  "gpsHorizontalSigma": 0.8,
+  "gpsVerticalSigma": 1.2,
+  "trajectoryHz": 5
+}

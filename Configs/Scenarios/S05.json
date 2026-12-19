@@ -1,0 +1,30 @@
+{
+  "id": "S05",
+  "version": 1,
+  "seed": 28105,
+  "areaMeters": 480,
+  "difficulty": "Hard",
+  "distribution": "uniform",
+  "targetCount": 6,
+  "targetMotion": "stationary",
+  "minTargetDistance": 40,
+  "maxTargetDistance": 380,
+  "scatterHalfWidth": 142,
+  "scatterHalfDepth": 210,
+  "scatterCount": 32,
+  "scatterTypes": [
+    "usv"
+  ],
+  "laneSpacing": 45,
+  "startZ": -190,
+  "speed": 5,
+  "hullRadius": 3,
+  "clearance": 1,
+  "weather": "clear",
+  "light": "day",
+  "seaState": "moderate",
+  "sunIntensity": 1.15,
+  "waveWeight": 0.35,
+  "visibilityMeters": 1200,
+  "pieces": []
+}

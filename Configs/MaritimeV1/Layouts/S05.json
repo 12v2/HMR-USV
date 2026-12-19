@@ -1,0 +1,163 @@
+{
+  "id": "S05",
+  "version": 1,
+  "seed": 55318,
+  "areaMeters": 440,
+  "difficulty": "Hard",
+  "distribution": "corridor",
+  "targetCount": 0,
+  "targetMotion": "dynamic_traffic",
+  "minTargetDistance": 42,
+  "maxTargetDistance": 364,
+  "scatterHalfWidth": 111,
+  "scatterHalfDepth": 185,
+  "scatterCount": 0,
+  "scatterTypes": [
+    "rock"
+  ],
+  "laneSpacing": 19,
+  "startZ": -70,
+  "speed": 3.2,
+  "hullRadius": 3,
+  "clearance": 1,
+  "weather": "clear",
+  "light": "afternoon",
+  "seaState": "swell",
+  "sunIntensity": 1.2,
+  "waveWeight": 0.45,
+  "visibilityMeters": 900,
+  "pieces": [
+    {
+      "type": "shoreline",
+      "x": -181,
+      "z": 75,
+      "width": 70,
+      "depth": 210,
+      "height": 5,
+      "heading": 0,
+      "jitterX": 0,
+      "jitterZ": 0
+    },
+    {
+      "type": "island",
+      "x": -90,
+      "z": -27,
+      "width": 74,
+      "depth": 97,
+      "height": 31,
+      "heading": 0,
+      "jitterX": 0,
+      "jitterZ": 0
+    },
+    {
+      "type": "island",
+      "x": 65,
+      "z": 4,
+      "width": 52,
+      "depth": 48,
+      "height": 19,
+      "heading": 0,
+      "jitterX": 0,
+      "jitterZ": 0
+    },
+    {
+      "type": "island",
+      "x": -48,
+      "z": 64,
+      "width": 54,
+      "depth": 46,
+      "height": 22,
+      "heading": 0,
+      "jitterX": 0,
+      "jitterZ": 0
+    },
+    {
+      "type": "island",
+      "x": 65,
+      "z": 126,
+      "width": 94,
+      "depth": 62,
+      "height": 36,
+      "heading": 0,
+      "jitterX": 0,
+      "jitterZ": 0
+    },
+    {
+      "type": "shoal",
+      "x": -37,
+      "z": 12,
+      "width": 18,
+      "depth": 18,
+      "height": 1,
+      "heading": 0,
+      "jitterX": 0,
+      "jitterZ": 0
+    },
+    {
+      "type": "reef",
+      "x": -37,
+      "z": -29,
+      "width": 0,
+      "depth": 0,
+      "height": 0,
+      "heading": 0,
+      "jitterX": 1,
+      "jitterZ": 1
+    },
+    {
+      "type": "reef",
+      "x": 34,
+      "z": -42,
+      "width": 0,
+      "depth": 0,
+      "height": 0,
+      "heading": 0,
+      "jitterX": 1,
+      "jitterZ": 1
+    },
+    {
+      "type": "rock",
+      "x": -23,
+      "z": 26,
+      "width": 0,
+      "depth": 0,
+      "height": 0,
+      "heading": 0,
+      "jitterX": 0,
+      "jitterZ": 0
+    },
+    {
+      "type": "rock",
+      "x": 37,
+      "z": 45,
+      "width": 0,
+      "depth": 0,
+      "height": 0,
+      "heading": 0,
+      "jitterX": 0,
+      "jitterZ": 0
+    },
+    {
+      "type": "warning_buoy",
+      "x": -33,
+      "z": -9,
+      "width": 0,
+      "depth": 0,
+      "height": 0,
+      "heading": 0,
+      "jitterX": 0,
+      "jitterZ": 0
+    },
+    {
+      "type": "warning_buoy",
+      "x": 27,
+      "z": 4,
+      "width": 0,
+      "depth": 0,
+      "height": 0,
+      "heading": 0,
+      "jitterX": 0,
+      "jitterZ": 0
+    }
+  ]
+}

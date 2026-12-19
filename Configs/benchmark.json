@@ -1,0 +1,24 @@
+{
+  "protocol": 4,
+  "grid_size": 20,
+  "recognition_min_pixels": 64,
+  "track_window_seconds": 4,
+  "max_sync_error_ms": 0,
+  "exposure": {
+    "near_black": 4,
+    "near_white": 251,
+    "max_clipped_fraction": 0.98
+  },
+  "ood": {
+    "sunIntensity": 0.52,
+    "waveWeight": 0.64
+  },
+  "seed_splits": {
+    "812": "train",
+    "813": "train",
+    "42021": "validation",
+    "42022": "test",
+    "42023": "ood_test"
+  },
+  "wamv_obj_sha256": "97e8a4a1915d1e793bf0133f5c22e6ea41cb2fd71fd9ef35a35263f79899412d"
+}

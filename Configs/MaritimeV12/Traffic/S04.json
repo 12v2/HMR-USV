@@ -1,0 +1,145 @@
+{
+  "version": 1,
+  "current": {
+    "x": 0.278,
+    "y": 0.078
+  },
+  "rules": {
+    "buffer": 1.1,
+    "range": 145,
+    "positionSigma": 0.025,
+    "velocitySigma": 0.025,
+    "criticalSeconds": 3,
+    "highSeconds": 8,
+    "lookahead": 14,
+    "cooldown": 6,
+    "blockedSeconds": 3,
+    "turnDeg": 34,
+    "slowFraction": 0.48,
+    "nearMargin": 1,
+    "decisionHz": 5,
+    "preferStarboard": true,
+    "horizons": [
+      1,
+      3,
+      5,
+      10,
+      15,
+      20
+    ]
+  },
+  "scenarios": [
+    {
+      "map": "S04",
+      "id": "Sea_S04",
+      "obstacles": [
+        {
+          "type": "WorkBoat",
+          "x": -8,
+          "z": 63,
+          "mode": "Voyage",
+          "speed": 2.9,
+          "heading": 180.0,
+          "points": [
+            {
+              "x": -8,
+              "y": 30
+            },
+            {
+              "x": -6,
+              "y": 5
+            },
+            {
+              "x": -7,
+              "y": -15
+            },
+            {
+              "x": -9,
+              "y": 45
+            }
+          ],
+          "repeatRoute": true,
+          "legSpeeds": [
+            2.9,
+            2.4,
+            1.6,
+            2.8
+          ],
+          "roughness": 0.22,
+          "berthId": "",
+          "berthSeconds": 6,
+          "routeTolerance": 2.2
+        },
+        {
+          "type": "PatrolBoat",
+          "x": 8,
+          "z": -3,
+          "mode": "Voyage",
+          "speed": 3,
+          "heading": 0.0,
+          "points": [
+            {
+              "x": 8,
+              "y": 29
+            },
+            {
+              "x": 6,
+              "y": 63
+            },
+            {
+              "x": 7,
+              "y": 111
+            },
+            {
+              "x": 8,
+              "y": 7
+            }
+          ],
+          "repeatRoute": true,
+          "legSpeeds": [
+            3,
+            4,
+            3.2,
+            2.5
+          ],
+          "roughness": 0.22,
+          "berthId": "",
+          "berthSeconds": 6,
+          "routeTolerance": 2.2
+        },
+        {
+          "type": "CrewTransfer",
+          "x": -7,
+          "z": 105,
+          "mode": "Voyage",
+          "speed": 2.3,
+          "heading": 180.0,
+          "points": [
+            {
+              "x": -7,
+              "y": 75
+            },
+            {
+              "x": -9,
+              "y": 48
+            },
+            {
+              "x": -8,
+              "y": 109
+            }
+          ],
+          "repeatRoute": true,
+          "legSpeeds": [
+            2.3,
+            1.7,
+            2.8
+          ],
+          "roughness": 0.21,
+          "berthId": "",
+          "berthSeconds": 6,
+          "routeTolerance": 2.2
+        }
+      ]
+    }
+  ]
+}

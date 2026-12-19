@@ -1,0 +1,184 @@
+{
+  "version": 1,
+  "current": {
+    "x": 0.386,
+    "y": -0.034
+  },
+  "rules": {
+    "buffer": 1.1,
+    "range": 145,
+    "positionSigma": 0.025,
+    "velocitySigma": 0.025,
+    "criticalSeconds": 3,
+    "highSeconds": 8,
+    "lookahead": 14,
+    "cooldown": 6,
+    "blockedSeconds": 3,
+    "turnDeg": 34,
+    "slowFraction": 0.48,
+    "nearMargin": 1,
+    "decisionHz": 5,
+    "preferStarboard": true,
+    "horizons": [
+      1,
+      3,
+      5,
+      10,
+      15,
+      20
+    ]
+  },
+  "types": [
+    {
+      "obstacle_type": "ContainerShip",
+      "appearance": "container_vessel",
+      "visual_asset": "library/ship-cargo-a",
+      "collision_profile": "circumscribed_disk",
+      "width": 12,
+      "height": 11,
+      "length": 39,
+      "maxSpeed": 5,
+      "acceleration": 0.45,
+      "maxTurnDeg": 6
+    },
+    {
+      "obstacle_type": "MerchantShip",
+      "appearance": "cargo_vessel",
+      "visual_asset": "library/ship-cargo-c",
+      "collision_profile": "circumscribed_disk",
+      "width": 10,
+      "height": 9,
+      "length": 33,
+      "maxSpeed": 5,
+      "acceleration": 0.5,
+      "maxTurnDeg": 7
+    },
+    {
+      "obstacle_type": "FishingBoat",
+      "appearance": "fishing_boat",
+      "visual_asset": "library/boat-fishing-small",
+      "collision_profile": "circumscribed_disk",
+      "width": 4,
+      "height": 4.6,
+      "length": 10,
+      "maxSpeed": 5,
+      "acceleration": 1,
+      "maxTurnDeg": 24
+    },
+    {
+      "obstacle_type": "SpeedBoat",
+      "appearance": "speedboat",
+      "visual_asset": "library/boat-speed-j",
+      "collision_profile": "circumscribed_disk",
+      "width": 2.5,
+      "height": 2.2,
+      "length": 7,
+      "maxSpeed": 9,
+      "acceleration": 2.3,
+      "maxTurnDeg": 34
+    },
+    {
+      "obstacle_type": "PatrolBoat",
+      "appearance": "motorboat",
+      "visual_asset": "library/boat-speed-g",
+      "collision_profile": "circumscribed_disk",
+      "width": 3,
+      "height": 2.8,
+      "length": 8.5,
+      "maxSpeed": 7,
+      "acceleration": 1.5,
+      "maxTurnDeg": 28
+    }
+  ],
+  "scenarios": [
+    {
+      "map": "S08",
+      "id": "Sea_S08",
+      "obstacles": [
+        {
+          "type": "ContainerShip",
+          "mode": "VariableSpeed",
+          "x": -51,
+          "z": 77,
+          "heading": 90,
+          "speed": 3.4,
+          "turnDeg": 4,
+          "changeAt": 5,
+          "newHeading": 94,
+          "newSpeed": 3.8,
+          "points": []
+        },
+        {
+          "type": "MerchantShip",
+          "mode": "VariableSpeed",
+          "x": 54,
+          "z": 39,
+          "heading": 270,
+          "speed": 3.3,
+          "turnDeg": -6,
+          "changeAt": 5,
+          "newHeading": 264,
+          "newSpeed": 3.1,
+          "points": []
+        },
+        {
+          "type": "PatrolBoat",
+          "mode": "HarborRoute",
+          "x": -32,
+          "z": 0,
+          "heading": 90,
+          "speed": 4.4,
+          "turnDeg": 0,
+          "changeAt": 5,
+          "newHeading": 90,
+          "newSpeed": 4.4,
+          "points": [
+            {
+              "x": -6,
+              "y": 0
+            },
+            {
+              "x": 53,
+              "y": 0
+            }
+          ]
+        },
+        {
+          "type": "SpeedBoat",
+          "mode": "HarborRoute",
+          "x": 1,
+          "z": -24,
+          "heading": 0,
+          "speed": 3.5,
+          "turnDeg": 0,
+          "changeAt": 5,
+          "newHeading": 0,
+          "newSpeed": 3.3,
+          "points": [
+            {
+              "x": 1,
+              "y": 1
+            },
+            {
+              "x": 0,
+              "y": 40
+            }
+          ]
+        },
+        {
+          "type": "FishingBoat",
+          "mode": "ConstantTurn",
+          "x": -60,
+          "z": 18,
+          "heading": 12,
+          "speed": 1.7,
+          "turnDeg": -3,
+          "changeAt": 5,
+          "newHeading": 9,
+          "newSpeed": 1.4,
+          "points": []
+        }
+      ]
+    }
+  ]
+}

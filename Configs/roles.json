@@ -1,0 +1,301 @@
+{
+  "version": "1.4",
+  "defaultRotation": "A",
+  "rotations": [
+    {
+      "name": "A",
+      "roles": [
+        "environment_search",
+        "target_recognition",
+        "target_tracking"
+      ]
+    },
+    {
+      "name": "B",
+      "roles": [
+        "target_recognition",
+        "target_tracking",
+        "environment_search"
+      ]
+    },
+    {
+      "name": "C",
+      "roles": [
+        "target_tracking",
+        "environment_search",
+        "target_recognition"
+      ]
+    },
+    {
+      "name": "D",
+      "roles": [
+        "environment_search",
+        "target_tracking",
+        "target_recognition"
+      ]
+    },
+    {
+      "name": "E",
+      "roles": [
+        "target_tracking",
+        "target_recognition",
+        "environment_search"
+      ]
+    },
+    {
+      "name": "F",
+      "roles": [
+        "target_recognition",
+        "environment_search",
+        "target_tracking"
+      ]
+    }
+  ],
+  "roles": [
+    {
+      "role_id": "environment_search",
+      "role_name": "区域搜索",
+      "primary_tasks": [
+        "scene_understanding",
+        "candidate_discovery",
+        "region_assessment",
+        "coverage_estimation",
+        "first_discovery",
+        "duplicate_discovery",
+        "blind_region_assessment",
+        "next_search_region",
+        "recognition_request",
+        "rediscovery"
+      ],
+      "auxiliary_tasks": [
+        "sensor_availability",
+        "peer_freshness"
+      ],
+      "common_capabilities": [
+        "localization",
+        "perception",
+        "obstacle_sensing",
+        "navigation",
+        "avoidance",
+        "communication"
+      ],
+      "controller_observations": ["anonymous_radar"],
+      "allowed_observations": [
+        "rgb",
+        "gps",
+        "imu"
+      ],
+      "allowed_history": [
+        "local_frames",
+        "local_measurements"
+      ],
+      "allowed_messages": [
+        "PEER_STATUS",
+        "SEARCH_REGION_SUMMARY",
+        "RESEARCH_REQUEST",
+        "REACQUISITION_REQUEST",
+        "TRACKING_LOST",
+        "RECOGNITION_RESPONSE",
+        "TRACKING_UPDATE"
+      ],
+      "allowed_actions": [
+        "PEER_STATUS",
+        "SEARCH_REGION_SUMMARY",
+        "CANDIDATE_DISCOVERED",
+        "RECOGNITION_REQUEST"
+      ],
+      "prohibited_inputs": [
+        "truth",
+        "overview",
+        "future",
+        "peer_raw",
+        "seed",
+        "oracle_annotations"
+      ],
+      "output_contract": [
+        "coverage",
+        "candidates"
+      ],
+      "recording_policy": "survey",
+      "sampling_policy": "grid_events",
+      "evaluation_metrics": [
+        "target_recall",
+        "first_visible",
+        "geometric_coverage",
+        "repeated_coverage",
+        "missed_rate",
+        "search_distance"
+      ]
+    },
+    {
+      "role_id": "target_recognition",
+      "role_name": "船舶识别",
+      "primary_tasks": [
+        "vessel_classification",
+        "attribute_recognition",
+        "candidate_verification",
+        "hard_negative_rejection",
+        "insufficient_evidence_rejection",
+        "target_confirmation",
+        "cross_view_verification",
+        "tracking_request"
+      ],
+      "auxiliary_tasks": [
+        "sensor_availability",
+        "peer_freshness"
+      ],
+      "common_capabilities": [
+        "localization",
+        "perception",
+        "obstacle_sensing",
+        "navigation",
+        "avoidance",
+        "communication"
+      ],
+      "controller_observations": ["anonymous_radar"],
+      "allowed_observations": [
+        "rgb",
+        "gps",
+        "imu"
+      ],
+      "allowed_history": [
+        "local_frames",
+        "local_measurements"
+      ],
+      "allowed_messages": [
+        "PEER_STATUS",
+        "CANDIDATE_DISCOVERED",
+        "RECOGNITION_REQUEST",
+        "HANDOFF_REQUEST",
+        "HANDOFF_ACK",
+        "HANDOFF_FAILED"
+      ],
+      "allowed_actions": [
+        "PEER_STATUS",
+        "RECOGNITION_RESPONSE",
+        "TARGET_CONFIRMED",
+        "TARGET_REJECTED",
+        "TRACKING_REQUEST",
+        "HANDOFF_REQUEST",
+        "HANDOFF_ACK",
+        "HANDOFF_FAILED"
+      ],
+      "prohibited_inputs": [
+        "truth",
+        "overview",
+        "future",
+        "peer_raw",
+        "seed",
+        "oracle_annotations"
+      ],
+      "output_contract": [
+        "category",
+        "evidence",
+        "rejection"
+      ],
+      "recording_policy": "inspect",
+      "sampling_policy": "instance_context",
+      "evaluation_metrics": [
+        "accuracy",
+        "macro_f1",
+        "precision",
+        "recall",
+        "rejection_accuracy",
+        "attribute_accuracy"
+      ]
+    },
+    {
+      "role_id": "target_tracking",
+      "role_name": "连续跟踪",
+      "primary_tasks": [
+        "identity_continuity",
+        "motion_understanding",
+        "trajectory_estimation",
+        "occlusion_reasoning",
+        "target_loss",
+        "reacquisition",
+        "trajectory_prediction",
+        "cross_usv_handoff",
+        "handoff_failure"
+      ],
+      "auxiliary_tasks": [
+        "sensor_availability",
+        "peer_freshness"
+      ],
+      "common_capabilities": [
+        "localization",
+        "perception",
+        "obstacle_sensing",
+        "navigation",
+        "avoidance",
+        "communication"
+      ],
+      "controller_observations": ["anonymous_radar"],
+      "allowed_observations": [
+        "rgb",
+        "gps",
+        "imu"
+      ],
+      "allowed_history": [
+        "local_frames",
+        "local_measurements"
+      ],
+      "allowed_messages": [
+        "PEER_STATUS",
+        "RECOGNITION_RESPONSE",
+        "TARGET_CONFIRMED",
+        "TARGET_REJECTED",
+        "TRACKING_REQUEST",
+        "TRACKING_UPDATE",
+        "HANDOFF_REQUEST",
+        "HANDOFF_ACK",
+        "HANDOFF_FAILED"
+      ],
+      "allowed_actions": [
+        "PEER_STATUS",
+        "TRACKING_UPDATE",
+        "TRACKING_LOST",
+        "REACQUISITION_REQUEST",
+        "HANDOFF_REQUEST",
+        "HANDOFF_ACK",
+        "HANDOFF_FAILED",
+        "RESEARCH_REQUEST"
+      ],
+      "prohibited_inputs": [
+        "truth",
+        "overview",
+        "future",
+        "peer_raw",
+        "seed",
+        "oracle_annotations"
+      ],
+      "output_contract": [
+        "visibility",
+        "continuity",
+        "forecast"
+      ],
+      "recording_policy": "follow",
+      "sampling_policy": "continuous",
+      "evaluation_metrics": [
+        "HOTA",
+        "IDF1",
+        "ID_switch",
+        "continuity",
+        "reacquisition_time",
+        "handoff_success",
+        "ADE",
+        "FDE"
+      ]
+    }
+  ],
+  "network": {
+    "fixed_latency_ms": 60,
+    "random_latency_ms": 40,
+    "packet_loss": 0,
+    "bandwidth_bytes_s": 4096,
+    "disconnect_from": -1,
+    "disconnect_until": -1,
+    "expiry_ms": 1500,
+    "seed": 41
+  }
+}

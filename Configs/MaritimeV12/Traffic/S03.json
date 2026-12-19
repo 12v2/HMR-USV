@@ -1,0 +1,182 @@
+{
+  "version": 1,
+  "current": {
+    "x": 0.251,
+    "y": 0.106
+  },
+  "rules": {
+    "buffer": 1.1,
+    "range": 145,
+    "positionSigma": 0.025,
+    "velocitySigma": 0.025,
+    "criticalSeconds": 3,
+    "highSeconds": 8,
+    "lookahead": 14,
+    "cooldown": 6,
+    "blockedSeconds": 3,
+    "turnDeg": 34,
+    "slowFraction": 0.48,
+    "nearMargin": 1,
+    "decisionHz": 5,
+    "preferStarboard": true,
+    "horizons": [
+      1,
+      3,
+      5,
+      10,
+      15,
+      20
+    ]
+  },
+  "scenarios": [
+    {
+      "map": "S03",
+      "id": "Sea_S03",
+      "obstacles": [
+        {
+          "type": "Trawler",
+          "x": -17,
+          "z": 6,
+          "mode": "Voyage",
+          "speed": 2.4,
+          "heading": 96.84277341263095,
+          "points": [
+            {
+              "x": 8,
+              "y": 3
+            },
+            {
+              "x": 14,
+              "y": 39
+            },
+            {
+              "x": -13,
+              "y": 46
+            },
+            {
+              "x": -13,
+              "y": 12
+            }
+          ],
+          "repeatRoute": true,
+          "legSpeeds": [
+            2.4,
+            2.7,
+            2.2,
+            2.7
+          ],
+          "roughness": 0.18,
+          "berthId": "",
+          "berthSeconds": 6,
+          "routeTolerance": 2.2
+        },
+        {
+          "type": "FishingBoat",
+          "x": 26,
+          "z": 44,
+          "mode": "Voyage",
+          "speed": 2.4,
+          "heading": -100.12467165539782,
+          "points": [
+            {
+              "x": -2,
+              "y": 39
+            },
+            {
+              "x": -19,
+              "y": 31
+            },
+            {
+              "x": -4,
+              "y": 46
+            },
+            {
+              "x": 21,
+              "y": 51
+            }
+          ],
+          "repeatRoute": true,
+          "legSpeeds": [
+            2.4,
+            2.5,
+            2.2,
+            1.9
+          ],
+          "roughness": 0.17,
+          "berthId": "",
+          "berthSeconds": 6,
+          "routeTolerance": 2.2
+        },
+        {
+          "type": "FishingBoat",
+          "x": 5,
+          "z": -13,
+          "mode": "Voyage",
+          "speed": 3.6,
+          "heading": 67.61986494804043,
+          "points": [
+            {
+              "x": 22,
+              "y": -6
+            },
+            {
+              "x": 33,
+              "y": 1
+            },
+            {
+              "x": 56,
+              "y": 2
+            }
+          ],
+          "repeatRoute": true,
+          "legSpeeds": [
+            3.6,
+            3.2,
+            2.6
+          ],
+          "roughness": 0.15,
+          "berthId": "Fish-01",
+          "berthSeconds": 4,
+          "routeTolerance": 2.2
+        },
+        {
+          "type": "DriftingTimber",
+          "mode": "DriftMotion",
+          "x": -25,
+          "z": -12,
+          "heading": 75,
+          "speed": 0.35,
+          "turnDeg": 0,
+          "changeAt": 5,
+          "newHeading": 75,
+          "newSpeed": 1.4,
+          "points": []
+        },
+        {
+          "type": "FishingBoat",
+          "mode": "Stationary",
+          "x": -55,
+          "z": 6,
+          "heading": 0,
+          "speed": 0
+        },
+        {
+          "type": "FishingBoat",
+          "mode": "Stationary",
+          "x": -55,
+          "z": 24,
+          "heading": 0,
+          "speed": 0
+        },
+        {
+          "type": "FishingBoat",
+          "mode": "Stationary",
+          "x": -55,
+          "z": 41,
+          "heading": 0,
+          "speed": 0
+        }
+      ]
+    }
+  ]
+}

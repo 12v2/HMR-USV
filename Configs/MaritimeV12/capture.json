@@ -1,0 +1,100 @@
+{
+  "segmentSeconds": 60,
+  "flushSeconds": 2,
+  "reserveMiB": 2048,
+  "surveyYaw": 38,
+  "scanSeconds": 24,
+  "rangeThreshold": 85,
+  "cellMeters": 12,
+  "viewBaseline": 8,
+  "presets": [
+    {
+      "name": "survey",
+      "seconds": 32
+    },
+    {
+      "name": "5min",
+      "seconds": 300,
+      "widths": [
+        480,
+        768,
+        400
+      ],
+      "heights": [
+        270,
+        432,
+        226
+      ],
+      "hz": [
+        1,
+        1,
+        2
+      ],
+      "overviewWidth": 640,
+      "overviewHeight": 360
+    },
+    {
+      "name": "15min",
+      "seconds": 900,
+      "widths": [
+        480,
+        768,
+        400
+      ],
+      "heights": [
+        270,
+        432,
+        226
+      ],
+      "hz": [
+        1,
+        1,
+        2
+      ],
+      "overviewWidth": 640,
+      "overviewHeight": 360
+    },
+    {
+      "name": "30min",
+      "seconds": 1800,
+      "widths": [
+        480,
+        768,
+        400
+      ],
+      "heights": [
+        270,
+        432,
+        226
+      ],
+      "hz": [
+        1,
+        1,
+        2
+      ],
+      "overviewWidth": 640,
+      "overviewHeight": 360
+    },
+    {
+      "name": "check",
+      "seconds": 21,
+      "widths": [
+        480,
+        768,
+        400
+      ],
+      "heights": [
+        270,
+        432,
+        226
+      ],
+      "hz": [
+        1,
+        1,
+        2
+      ],
+      "overviewWidth": 640,
+      "overviewHeight": 360
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+:root{--ink:#122f40;--muted:#506a77;--accent:#07776d;--line:#d6e3e7;--paper:#fff;--blue:#245473}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:#edf3f5;font:15px/1.75 "Segoe UI","Microsoft YaHei",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main,header>div,nav>div,footer{width:min(1210px,94vw);margin:auto}
+header{background:#0d3044;color:white;border-top:5px solid #28b8a5;padding:36px 0 28px}
+header p{color:#c3dae2;margin:.45em 0 1.6em}
+.eyebrow{font:600 12px/1.7 Consolas,monospace;letter-spacing:.16em;color:#90e4d4}
+h1{font-size:clamp(26px,3vw,41px);letter-spacing:-.03em;line-height:1.32;margin:12px 0}
+h2{font-size:23px;line-height:1.45;letter-spacing:-.02em;margin:0 0 12px}h3{font-size:17px;margin:23px 0 9px}
+p{margin:9px 0 16px}a{color:#066d69;text-decoration-thickness:1px;text-underline-offset:4px}a:hover{color:#1471a3}header a{color:#fff}
+nav{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:3}
+nav>div{display:flex;gap:22px;overflow:auto;white-space:nowrap;align-items:center;padding:11px 0}
+nav a{text-decoration:none;font-size:14px;color:var(--blue);font-weight:600}
+nav a:first-child{color:var(--accent);padding-right:18px;border-right:1px solid var(--line)}
+section{background:var(--paper);margin:19px 0;padding:clamp(16px,2.3vw,34px);border:1px solid #d9e4e7;border-radius:12px;scroll-margin-top:68px}
+.n{color:var(--accent);font:600 18px/1.5 Consolas,monospace;padding-right:14px}
+.kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.kpis div{padding:14px 0 0;border-top:1px solid #416172}
+.kpis strong{font-size:clamp(26px,3vw,36px);font-weight:600;line-height:1.3;display:block}
+.kpis span{color:#b7d7e0;font-size:14px}
+table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.55}
+.scroll{overflow-x:auto;margin:12px 0 18px}
+th,td{padding:9px 12px;border-bottom:1px solid #e1ebee;text-align:right;white-space:nowrap}
+th{background:#eef5f7;font-weight:600;color:#385660}
+th:first-child,td:first-child{text-align:left}
+td:last-child.wrap,td.wrap{text-align:left;white-space:normal;min-width:225px}
+tr:hover td{background:#f0fbf8}
+strong{font-weight:650}
+code,.mono{font:13px/1.5 Consolas,monospace;overflow-wrap:anywhere;white-space:normal}
+small,.sub,figcaption,footer{font-size:13px;color:var(--muted)}
+.call{border-left:4px solid #0a8e80;background:#edf9f6;padding:14px 17px;margin:14px 0}
+.warn{border-color:#c88633;background:#fff7e9;color:#64421f}
+.two,.three{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.three{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+figure{margin:5px 0}.photo{position:relative;display:block;background:#183742;border-radius:5px;overflow:hidden}.photo img,.photo svg{display:block;width:100%}.photo svg{position:absolute;top:0;left:0;height:100%;pointer-events:none}
+figcaption{margin-top:6px}figcaption b{color:var(--ink);font-size:14px}
+.bar{min-width:85px;display:inline-block;width:9vw;max-width:135px;height:8px;border-radius:4px;background:#e2edf0;overflow:hidden;margin-right:10px}
+.bar span{display:block;height:100%;background:#128e83}
+.split{display:flex;height:16px;border-radius:4px;overflow:hidden;margin:8px 0 4px}
+.split i{background:#158e81}.split b{background:#3c698e}
+.legend{display:flex;justify-content:space-between;font-weight:600;font-size:13px;color:#0b766d;gap:10px}.legend span+span{color:#315f82;text-align:right}
+details{margin:14px 0}summary{cursor:pointer;color:#0b6862;font-weight:600}summary:hover{text-decoration:underline}
+.btn{display:inline-block;text-decoration:none;font-weight:600;background:#00776d;color:white;padding:8px 16px;margin:5px 8px 5px 0;border-radius:5px}.btn:hover{background:#075653;color:white}
+footer{padding:4px 0 36px}
+@media(max-width:800px){.kpis{grid-template-columns:repeat(2,1fr)}.two,.three{grid-template-columns:1fr;gap:4px}.bar{display:none}nav>div{gap:14px}h2{font-size:20px}}
+@media print{body{background:white;font-size:11pt}nav{display:none}header{background:white;color:#132f40;padding:8px 0}header p,.eyebrow,.kpis span{color:#294656}section{padding:8px 0;border:0;margin:6px 0}tr,figure,.call,h2,h3{break-inside:avoid}h2,h3{break-after:avoid}.scroll{overflow:visible}td,th{padding:3px;white-space:normal;font-size:9pt}table{width:100%}.bar{display:none}.two{display:block}.three{display:grid}.btn{padding:0;color:var(--accent)}.kpis strong{font-size:22px}a{text-decoration:none}}

@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "scenario": "S04",
+  "resolution": 1,
+  "timeoutMs": 2500,
+  "maxCurvatureStep": 0.055,
+  "chartFixtures": [],
+  "boats": [
+    {
+      "id": "USV_01",
+      "goal": {
+        "x": -24,
+        "y": 0,
+        "z": -55
+      },
+      "length": 5.2,
+      "beam": 2.6,
+      "safety": 1.05,
+      "turnReserve": 0.22,
+      "clearanceWeight": 0.65
+    },
+    {
+      "id": "USV_02",
+      "goal": {
+        "x": 1,
+        "y": 0,
+        "z": -52
+      },
+      "length": 5.6,
+      "beam": 2.8,
+      "safety": 1.15,
+      "turnReserve": 0.18,
+      "clearanceWeight": 1.2
+    },
+    {
+      "id": "USV_03",
+      "goal": {
+        "x": 13,
+        "y": 0,
+        "z": -50
+      },
+      "length": 5.4,
+      "beam": 2.7,
+      "safety": 1,
+      "turnReserve": 0.2,
+      "clearanceWeight": 0.45
+    }
+  ]
+}

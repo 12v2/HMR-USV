@@ -1,0 +1,184 @@
+[
+  {
+    "missionProfile": "handoff-A",
+    "mission": {
+      "collectionRoot": "@raw/Validation/Phase2Validation/Raw"
+    },
+    "research": {
+      "experimentId": "P2-812",
+      "batchId": "P2-Handoff",
+      "domain": "ID"
+    },
+    "benchmark_capture": true
+  },
+  {
+    "missionProfile": "handoff-A",
+    "mission": {
+      "collectionRoot": "@raw/Validation/Phase2Validation/Raw",
+      "durationSeconds": 20,
+      "search": {
+        "seed": 42021,
+        "targetCount": 1,
+        "minObstacles": 1,
+        "maxObstacles": 1,
+        "areaMeters": 400,
+        "detectionRangeMeters": 145,
+        "trial": {
+          "condition": "handoff_experiment",
+          "roleGroup": "A",
+          "targets": [
+            {
+              "instanceId": "probe-21",
+              "mode": "reappearance",
+              "start": {
+                "x": -11,
+                "y": -0.06,
+                "z": 24
+              },
+              "speed": 3.7,
+              "heading": 88,
+              "acceleration": 0.25,
+              "turnRate": 10
+            }
+          ],
+          "obstacles": [
+            {
+              "instanceId": "blocker-42021",
+              "mode": "stationary",
+              "start": {
+                "x": 8,
+                "y": -0.06,
+                "z": 14
+              },
+              "speed": 0,
+              "heading": 90,
+              "acceleration": 0.25,
+              "turnRate": 10
+            }
+          ],
+          "requestedOcclusionRatio": 0
+        }
+      }
+    },
+    "research": {
+      "experimentId": "P2-42021",
+      "batchId": "P2-Handoff",
+      "domain": "ID"
+    },
+    "benchmark_capture": true
+  },
+  {
+    "missionProfile": "handoff-A",
+    "mission": {
+      "collectionRoot": "@raw/Validation/Phase2Validation/Raw",
+      "durationSeconds": 20,
+      "search": {
+        "seed": 42022,
+        "targetCount": 1,
+        "minObstacles": 1,
+        "maxObstacles": 1,
+        "areaMeters": 400,
+        "detectionRangeMeters": 145,
+        "trial": {
+          "condition": "handoff_experiment",
+          "roleGroup": "A",
+          "targets": [
+            {
+              "instanceId": "probe-22",
+              "mode": "reappearance",
+              "start": {
+                "x": -13,
+                "y": -0.06,
+                "z": 21
+              },
+              "speed": 3.8,
+              "heading": 92,
+              "acceleration": 0.25,
+              "turnRate": 10
+            }
+          ],
+          "obstacles": [
+            {
+              "instanceId": "blocker-42022",
+              "mode": "stationary",
+              "start": {
+                "x": 6,
+                "y": -0.06,
+                "z": 12
+              },
+              "speed": 0,
+              "heading": 90,
+              "acceleration": 0.25,
+              "turnRate": 10
+            }
+          ],
+          "requestedOcclusionRatio": 0
+        }
+      }
+    },
+    "research": {
+      "experimentId": "P2-42022",
+      "batchId": "P2-Handoff",
+      "domain": "ID"
+    },
+    "benchmark_capture": true
+  },
+  {
+    "missionProfile": "handoff-A",
+    "mission": {
+      "collectionRoot": "@raw/Validation/Phase2Validation/Raw",
+      "durationSeconds": 20,
+      "search": {
+        "seed": 42023,
+        "targetCount": 1,
+        "minObstacles": 1,
+        "maxObstacles": 1,
+        "areaMeters": 400,
+        "detectionRangeMeters": 145,
+        "trial": {
+          "condition": "handoff_experiment",
+          "roleGroup": "A",
+          "targets": [
+            {
+              "instanceId": "probe-23",
+              "mode": "reappearance",
+              "start": {
+                "x": -10,
+                "y": -0.06,
+                "z": 26
+              },
+              "speed": 3.55,
+              "heading": 91,
+              "acceleration": 0.25,
+              "turnRate": 10
+            }
+          ],
+          "obstacles": [
+            {
+              "instanceId": "blocker-42023",
+              "mode": "stationary",
+              "start": {
+                "x": 3,
+                "y": -0.06,
+                "z": 11
+              },
+              "speed": 0,
+              "heading": 90,
+              "acceleration": 0.25,
+              "turnRate": 10
+            }
+          ],
+          "requestedOcclusionRatio": 0
+        }
+      }
+    },
+    "research": {
+      "experimentId": "P2-42023",
+      "batchId": "P2-Handoff",
+      "domain": "OOD",
+      "sunIntensity": 0.52,
+      "waveWeight": 0.64
+    },
+    "benchmark_capture": true
+  }
+]

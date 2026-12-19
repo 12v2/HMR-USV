@@ -1,0 +1,33 @@
+{
+  "id": "S01",
+  "version": 1,
+  "seed": 28101,
+  "areaMeters": 760,
+  "difficulty": "Easy",
+  "distribution": "uniform",
+  "targetCount": 6,
+  "targetMotion": "stationary",
+  "minTargetDistance": 165,
+  "maxTargetDistance": 495,
+  "scatterHalfWidth": 342,
+  "scatterHalfDepth": 340,
+  "scatterCount": 16,
+  "scatterTypes": [
+    "driftwood",
+    "barrel",
+    "usv",
+    "debris"
+  ],
+  "laneSpacing": 75,
+  "startZ": -190,
+  "speed": 5,
+  "hullRadius": 3,
+  "clearance": 1,
+  "weather": "clear",
+  "light": "day",
+  "seaState": "moderate",
+  "sunIntensity": 1.15,
+  "waveWeight": 0.35,
+  "visibilityMeters": 1200,
+  "pieces": []
+}

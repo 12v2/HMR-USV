@@ -1,0 +1,154 @@
+{
+  "version": 2,
+  "seed": 72051,
+  "currentEast": 0,
+  "currentNorth": 0,
+  "boats": [
+    {
+      "id": "USV_01",
+      "mode": "Waypoint",
+      "initialSpeed": 2,
+      "commandSpeed": 5.6,
+      "maxSpeed": 6,
+      "maxAcceleration": 2.2,
+      "maxYawDegPerSec": 22,
+      "minRadius": 10,
+      "steeringSeconds": 0.65,
+      "headingGain": 0.8,
+      "swayDamping": 1.6,
+      "turnSlip": 0.18,
+      "headingDeg": 0,
+      "turnDegPerSec": 10,
+      "waypointTolerance": 1.5,
+      "accelerationNoise": 0,
+      "yawNoiseDegPerSec": 0,
+      "gpsVelocitySigma": 0.045,
+      "waypoints": [
+        {
+          "x": -75,
+          "z": -153
+        },
+        {
+          "x": -52,
+          "z": -102
+        },
+        {
+          "x": -95,
+          "z": -38
+        },
+        {
+          "x": -59,
+          "z": 26
+        },
+        {
+          "x": -75,
+          "z": 72
+        }
+      ],
+      "minLookahead": 6,
+      "lookaheadSeconds": 1.85,
+      "turnAcceleration": 0.65
+    },
+    {
+      "id": "USV_02",
+      "mode": "Waypoint",
+      "initialSpeed": 2,
+      "commandSpeed": 4.5,
+      "maxSpeed": 5,
+      "maxAcceleration": 1.1,
+      "maxYawDegPerSec": 13,
+      "minRadius": 14,
+      "steeringSeconds": 1,
+      "headingGain": 0.58,
+      "swayDamping": 1.8,
+      "turnSlip": 0.1,
+      "headingDeg": 12,
+      "turnDegPerSec": 0,
+      "waypointTolerance": 1.5,
+      "accelerationNoise": 0,
+      "yawNoiseDegPerSec": 0,
+      "gpsVelocitySigma": 0.045,
+      "waypoints": [
+        {
+          "x": 20,
+          "z": -155.358983849,
+          "speed": 4.6,
+          "arcDeg": 60
+        },
+        {
+          "x": 40,
+          "z": -120.717967698,
+          "speed": 4.6,
+          "arcDeg": -60
+        },
+        {
+          "x": 23,
+          "z": -60,
+          "speed": 3.6
+        },
+        {
+          "x": 38,
+          "z": -5,
+          "speed": 4.7
+        },
+        {
+          "x": 24,
+          "z": 46
+        }
+      ],
+      "minLookahead": 7,
+      "lookaheadSeconds": 2.2,
+      "turnAcceleration": 0.5
+    },
+    {
+      "id": "USV_03",
+      "mode": "Waypoint",
+      "initialSpeed": 2,
+      "commandSpeed": 5.5,
+      "maxSpeed": 7,
+      "maxAcceleration": 2.6,
+      "maxYawDegPerSec": 29,
+      "minRadius": 8,
+      "steeringSeconds": 0.45,
+      "headingGain": 1.05,
+      "swayDamping": 2,
+      "turnSlip": 0.15,
+      "headingDeg": 0,
+      "turnDegPerSec": 0,
+      "waypointTolerance": 1.5,
+      "accelerationNoise": 0,
+      "yawNoiseDegPerSec": 0,
+      "gpsVelocitySigma": 0.045,
+      "waypoints": [
+        {
+          "x": 99,
+          "z": -135,
+          "speed": 5
+        },
+        {
+          "x": 85,
+          "z": -82,
+          "speed": 3.2
+        },
+        {
+          "x": 116,
+          "z": -21,
+          "speed": 5.7
+        },
+        {
+          "x": 96,
+          "z": 39,
+          "speed": 4.1
+        },
+        {
+          "x": 108,
+          "z": 86
+        }
+      ],
+      "minLookahead": 5,
+      "lookaheadSeconds": 1.7,
+      "turnAcceleration": 0.72
+    }
+  ],
+  "scenario": "S01"
+}

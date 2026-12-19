@@ -1,0 +1,192 @@
+{
+  "schemaVersion": 1,
+  "collectionRoot": "@raw",
+  "durationSeconds": 22,
+  "warmupSeconds": 1,
+  "simulationHz": 50,
+  "platformHz": 5,
+  "noiseSeed": 48160,
+  "overviewTimeSeconds": 1,
+  "overviewHz": 1,
+  "overviewWidth": 1600,
+  "overviewHeight": 900,
+  "origin": {
+    "latitudeDeg": 31.23,
+    "longitudeDeg": 122.07,
+    "altitudeMeters": 0
+  },
+  "usvs": [
+    {
+      "id": "USV_01",
+      "role": "environment_search",
+      "start": {
+        "x": 0,
+        "y": -0.06,
+        "z": 0
+      },
+      "headingDeg": 0,
+      "speedMetersPerSecond": 0,
+      "heaveMeters": 0,
+      "rollDeg": 0,
+      "pitchDeg": 0,
+      "motionPeriodSeconds": 3.2,
+      "camera": {
+        "width": 960,
+        "height": 540,
+        "verticalFovDeg": 75,
+        "hz": 2,
+        "localPosition": {
+          "x": 0,
+          "y": 2,
+          "z": 2
+        },
+        "yawDeg": 0,
+        "pitchDeg": 2
+      },
+      "gps": {
+        "hz": 5,
+        "altitudeAvailable": true,
+        "localPosition": {
+          "x": 0,
+          "y": 1.9,
+          "z": 0.2
+        }
+      },
+      "imu": {
+        "hz": 25,
+        "attitudeNoiseDeg": 0.1,
+        "gyroNoiseRadPerSec": 0.006,
+        "accelNoiseMetersPerSec2": 0.03
+      }
+    },
+    {
+      "id": "USV_02",
+      "role": "target_recognition",
+      "start": {
+        "x": 42,
+        "y": -0.06,
+        "z": 0
+      },
+      "headingDeg": 0,
+      "speedMetersPerSecond": 0,
+      "heaveMeters": 0,
+      "rollDeg": 0,
+      "pitchDeg": 0,
+      "motionPeriodSeconds": 3.7,
+      "camera": {
+        "width": 1920,
+        "height": 1080,
+        "verticalFovDeg": 27,
+        "hz": 1,
+        "localPosition": {
+          "x": 0,
+          "y": 2,
+          "z": 2
+        },
+        "yawDeg": 0,
+        "pitchDeg": 2
+      },
+      "gps": {
+        "hz": 5,
+        "altitudeAvailable": true,
+        "localPosition": {
+          "x": 0,
+          "y": 2.05,
+          "z": 0.2
+        }
+      },
+      "imu": {
+        "hz": 25,
+        "attitudeNoiseDeg": 0.08,
+        "gyroNoiseRadPerSec": 0.004,
+        "accelNoiseMetersPerSec2": 0.02
+      }
+    },
+    {
+      "id": "USV_03",
+      "role": "target_tracking",
+      "start": {
+        "x": 60,
+        "y": -0.06,
+        "z": 0
+      },
+      "headingDeg": 0,
+      "speedMetersPerSecond": 0,
+      "heaveMeters": 0,
+      "rollDeg": 0,
+      "pitchDeg": 0,
+      "motionPeriodSeconds": 2.8,
+      "camera": {
+        "width": 800,
+        "height": 450,
+        "verticalFovDeg": 49,
+        "hz": 5,
+        "localPosition": {
+          "x": 0,
+          "y": 2,
+          "z": 2
+        },
+        "yawDeg": 0,
+        "pitchDeg": 2
+      },
+      "gps": {
+        "hz": 5,
+        "altitudeAvailable": true,
+        "localPosition": {
+          "x": 0,
+          "y": 2,
+          "z": 0.2
+        }
+      },
+      "imu": {
+        "hz": 50,
+        "attitudeNoiseDeg": 0.14,
+        "gyroNoiseRadPerSec": 0.008,
+        "accelNoiseMetersPerSec2": 0.04
+      }
+    }
+  ],
+  "search": {
+    "seed": 812,
+    "targetCount": 1,
+    "minObstacles": 1,
+    "maxObstacles": 1,
+    "areaMeters": 400,
+    "detectionRangeMeters": 145,
+    "trial": {
+      "condition": "temporary_occlusion",
+      "roleGroup": "A",
+      "targets": [
+        {
+          "instanceId": "handoff-01",
+          "mode": "temporary_occlusion",
+          "start": {
+            "x": -17,
+            "y": -0.06,
+            "z": 18
+          },
+          "speed": 3,
+          "heading": 90,
+          "acceleration": 0.25,
+          "turnRate": 10
+        }
+      ],
+      "obstacles": [
+        {
+          "instanceId": "blocker",
+          "mode": "stationary",
+          "start": {
+            "x": 0,
+            "y": -0.06,
+            "z": 9
+          },
+          "speed": 0,
+          "heading": 90,
+          "acceleration": 0.25,
+          "turnRate": 10
+        }
+      ],
+      "requestedOcclusionRatio": 0.9
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "version":"MaritimeV1.3",
+  "groups":["survey","endurance"],
+  "period_seconds":{"environment_search":4,"target_recognition":4,"target_tracking":3},
+  "min_gap_seconds":{"environment_search":1.5,"target_recognition":1.5,"target_tracking":1.0},
+  "adjacent_mad":0.012,"selection_mad":0.075,
+  "center_diagonal":0.06, "area_factor":1.65, "heading_delta":18, "aspect_delta":20,
+  "yaw_rate_deg_s":3, "tangential_accel":0.15, "min_turn_speed":0.25,
+  "clear_pixels":100, "clear_ratio":0.8, "small_area_fraction":0.002,
+  "far_m":85,"near_m":40,"min_partial_occlusion":0.2,
+  "dense_static":20,"dense_traffic":6,"low_visibility_m":300,
+  "glint_y_start":0.51,"glint_y_end":0.87,"glint_brightness":215,
+  "glint_fraction":0.004,"glint_contrast":85,
+  "crossing_window_seconds":6,"crossing_time_gap_seconds":6,
+  "interaction_seconds":1,"recognition_bins_deg":45,"size_bands_px":[100,1000,10000]
+}

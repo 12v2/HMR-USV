@@ -1,0 +1,466 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "HMR-USV Dataset_S v1",
+  "type": "object",
+  "properties": {
+    "sample_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "mission_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "scenario_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "experiment_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "batch_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "usv_id": {
+      "enum": [
+        "USV_01",
+        "USV_02",
+        "USV_03"
+      ]
+    },
+    "frame_id": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "simulation_tick": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "timestamp_utc": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d(?:\\.\\d{1,7})?Z$"
+    },
+    "decision_timestamp": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d(?:\\.\\d{1,7})?Z$"
+    },
+    "role": {
+      "const": "environment_search"
+    },
+    "dataset": {
+      "const": "Dataset_S"
+    },
+    "split": {
+      "enum": [
+        "train",
+        "validation",
+        "test",
+        "ood_test"
+      ]
+    },
+    "tasks": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "scene_understanding",
+          "search_region_assessment",
+          "target_discovery",
+          "first_discovery",
+          "duplicate_discovery",
+          "search_coverage"
+        ]
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "provenance_ref": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^(media|evidence)/[^:]+$"
+    },
+    "ground_truth_ref": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^(media|evidence)/[^:]+$"
+    },
+    "local_observation": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/input"
+      },
+      "minItems": 1
+    },
+    "target_id": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 0
+    },
+    "image_ref": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^(media|evidence)/[^:]+$"
+    },
+    "search_region": {
+      "type": "object",
+      "properties": {
+        "area_m": {
+          "type": "number"
+        },
+        "detection_range_m": {
+          "type": "number"
+        },
+        "grid_size": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": [
+        "area_m",
+        "detection_range_m",
+        "grid_size"
+      ],
+      "additionalProperties": false
+    },
+    "visible_targets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "target_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "bbox": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "minItems": 4,
+            "maxItems": 4
+          },
+          "visible_ratio": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "distance": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "target_id",
+          "bbox",
+          "visible_ratio",
+          "distance"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 0
+    },
+    "discovery_event": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "target_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "event": {
+            "enum": [
+              "first_discovery",
+              "duplicate_discovery",
+              "continued_observation"
+            ]
+          }
+        },
+        "required": [
+          "target_id",
+          "event"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 0
+    },
+    "coverage_state": {
+      "type": "object",
+      "properties": {
+        "method": {
+          "const": "camera_frustum_water_plane"
+        },
+        "current_cells": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "minItems": 0
+        },
+        "new_cells": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "minItems": 0
+        },
+        "covered_cells": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "fraction": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      },
+      "required": [
+        "method",
+        "current_cells",
+        "new_cells",
+        "covered_cells",
+        "fraction"
+      ],
+      "additionalProperties": false
+    },
+    "scene_understanding": {
+      "type": "object",
+      "properties": {
+        "visible_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "condition": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "visible_count",
+        "condition"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "sample_id",
+    "mission_id",
+    "scenario_id",
+    "experiment_id",
+    "batch_id",
+    "usv_id",
+    "frame_id",
+    "simulation_tick",
+    "timestamp_utc",
+    "decision_timestamp",
+    "role",
+    "dataset",
+    "split",
+    "tasks",
+    "provenance_ref",
+    "ground_truth_ref",
+    "local_observation",
+    "target_id",
+    "image_ref",
+    "search_region",
+    "visible_targets",
+    "discovery_event",
+    "coverage_state",
+    "scene_understanding"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "input": {
+      "type": "object",
+      "properties": {
+        "source_type": {
+          "enum": [
+            "camera",
+            "simulated_observation",
+            "peer_status"
+          ]
+        },
+        "source_usv": {
+          "enum": [
+            "USV_01",
+            "USV_02",
+            "USV_03"
+          ]
+        },
+        "source_sensor": {
+          "enum": [
+            "rgb",
+            "gps",
+            "imu",
+            "p2p"
+          ]
+        },
+        "observation_timestamp": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d(?:\\.\\d{1,7})?Z$"
+        },
+        "arrival_timestamp": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d(?:\\.\\d{1,7})?Z$"
+        },
+        "decision_timestamp": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d(?:\\.\\d{1,7})?Z$"
+        },
+        "information_scope": {
+          "enum": [
+            "local",
+            "received"
+          ]
+        },
+        "allowed_for_inference": {
+          "const": true
+        },
+        "value": {
+          "oneOf": [
+            {
+              "type": "object",
+              "properties": {
+                "path": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "^(media|evidence)/[^:]+$"
+                },
+                "frame_id": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "role": {
+                  "const": "environment_search"
+                }
+              },
+              "required": [
+                "path",
+                "frame_id",
+                "role"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "longitude_deg": {
+                  "type": "number"
+                },
+                "latitude_deg": {
+                  "type": "number"
+                },
+                "altitude_wgs84_m": {
+                  "anyOf": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "longitude_deg",
+                "latitude_deg",
+                "altitude_wgs84_m"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "qx": {
+                  "type": "number"
+                },
+                "qy": {
+                  "type": "number"
+                },
+                "qz": {
+                  "type": "number"
+                },
+                "qw": {
+                  "type": "number"
+                },
+                "gyro_body_x_rad_s": {
+                  "type": "number"
+                },
+                "gyro_body_y_rad_s": {
+                  "type": "number"
+                },
+                "gyro_body_z_rad_s": {
+                  "type": "number"
+                },
+                "linear_accel_body_x_m_s2": {
+                  "type": "number"
+                },
+                "linear_accel_body_y_m_s2": {
+                  "type": "number"
+                },
+                "linear_accel_body_z_m_s2": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "qx",
+                "qy",
+                "qz",
+                "qw",
+                "gyro_body_x_rad_s",
+                "gyro_body_y_rad_s",
+                "gyro_body_z_rad_s",
+                "linear_accel_body_x_m_s2",
+                "linear_accel_body_y_m_s2",
+                "linear_accel_body_z_m_s2"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "recipient": {
+                  "enum": [
+                    "USV_01",
+                    "USV_02",
+                    "USV_03"
+                  ]
+                },
+                "speed_m_s": {
+                  "type": "number"
+                },
+                "heading_deg": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "recipient",
+                "speed_m_s",
+                "heading_deg"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        }
+      },
+      "required": [
+        "source_type",
+        "source_usv",
+        "source_sensor",
+        "observation_timestamp",
+        "arrival_timestamp",
+        "decision_timestamp",
+        "information_scope",
+        "allowed_for_inference",
+        "value"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

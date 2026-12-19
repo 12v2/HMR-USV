@@ -1,0 +1,177 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "sample_id",
+    "schema_version",
+    "mission_id",
+    "scenario_id",
+    "usv_id",
+    "role_id",
+    "role_assignment_id",
+    "task_type",
+    "sample_type",
+    "protocol_id",
+    "split",
+    "decision_timestamp_ns",
+    "input",
+    "supervision",
+    "evaluation",
+    "provenance",
+    "quality"
+  ],
+  "properties": {
+    "sample_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "schema_version": {
+      "const": "1.4"
+    },
+    "mission_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "scenario_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "usv_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "role_id": {
+      "const": "environment_search"
+    },
+    "role_assignment_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "task_type": {
+      "enum": [
+        "scene_understanding",
+        "candidate_discovery",
+        "region_assessment",
+        "coverage_estimation",
+        "first_discovery",
+        "duplicate_discovery",
+        "blind_region_assessment",
+        "next_search_region",
+        "recognition_request",
+        "rediscovery",
+        "sensor_availability",
+        "peer_freshness"
+      ]
+    },
+    "sample_type": {
+      "enum": [
+        "common",
+        "role_specific",
+        "collaborative"
+      ]
+    },
+    "protocol_id": {
+      "enum": [
+        "deployment"
+      ]
+    },
+    "split": {
+      "enum": [
+        "train",
+        "val",
+        "test",
+        "ood_test"
+      ]
+    },
+    "decision_timestamp_ns": {
+      "type": "integer"
+    },
+    "input": {
+      "type": "object",
+      "required": [
+        "images",
+        "sensor_records",
+        "history",
+        "received_messages",
+        "instruction"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "images": {
+          "type": "array"
+        },
+        "sensor_records": {
+          "type": "array"
+        },
+        "history": {
+          "type": "array"
+        },
+        "received_messages": {
+          "type": "array"
+        },
+        "instruction": {
+          "type": "string"
+        }
+      }
+    },
+    "supervision": {
+      "type": "object",
+      "required": [
+        "answer",
+        "labels",
+        "evidence_refs"
+      ],
+      "properties": {
+        "labels": {
+          "type": "object"
+        }
+      }
+    },
+    "evaluation": {
+      "type": "object",
+      "required": [
+        "ground_truth_refs",
+        "metric_types"
+      ]
+    },
+    "provenance": {
+      "type": "object",
+      "required": [
+        "source_frame_ids",
+        "source_event_ids",
+        "generator_version",
+        "label_source"
+      ]
+    },
+    "quality": {
+      "type": "object",
+      "required": [
+        "status",
+        "flags"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "if": {
+    "properties": {
+      "sample_type": {
+        "const": "role_specific"
+      }
+    }
+  },
+  "then": {
+    "properties": {
+      "supervision": {
+        "properties": {
+          "labels": {
+            "required": [
+              "search_region_id",
+              "coverage_ratio",
+              "observed_cells"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

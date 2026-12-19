@@ -1,0 +1,119 @@
+{
+  "id": "S10",
+  "version": 1,
+  "seed": 94913,
+  "areaMeters": 382,
+  "difficulty": "Extreme",
+  "distribution": "corridor",
+  "targetCount": 0,
+  "targetMotion": "dynamic_traffic",
+  "minTargetDistance": 42,
+  "maxTargetDistance": 364,
+  "scatterHalfWidth": 111,
+  "scatterHalfDepth": 185,
+  "scatterCount": 0,
+  "scatterTypes": [
+    "rock"
+  ],
+  "laneSpacing": 20,
+  "startZ": -76,
+  "speed": 3.2,
+  "hullRadius": 3,
+  "clearance": 1,
+  "weather": "dense sea fog",
+  "light": "storm dusk",
+  "seaState": "swell",
+  "sunIntensity": 0.68,
+  "waveWeight": 1.05,
+  "visibilityMeters": 128,
+  "pieces": [
+    {
+      "type": "breakwater",
+      "x": -83,
+      "z": -35,
+      "width": 10,
+      "depth": 110,
+      "height": 7,
+      "heading": 0,
+      "jitterX": 0,
+      "jitterZ": 0
+    },
+    {
+      "type": "breakwater",
+      "x": 82,
+      "z": 51,
+      "width": 8,
+      "depth": 98,
+      "height": 8,
+      "heading": 0,
+      "jitterX": 0,
+      "jitterZ": 0
+    },
+    {
+      "type": "rock",
+      "x": -51,
+      "z": 22,
+      "width": 0,
+      "depth": 0,
+      "height": 0,
+      "heading": 0,
+      "jitterX": 2,
+      "jitterZ": 2
+    },
+    {
+      "type": "rock",
+      "x": 68,
+      "z": -18,
+      "width": 0,
+      "depth": 0,
+      "height": 0,
+      "heading": 0,
+      "jitterX": 2,
+      "jitterZ": 2
+    },
+    {
+      "type": "warning_buoy",
+      "x": -36,
+      "z": -33,
+      "width": 0,
+      "depth": 0,
+      "height": 0,
+      "heading": 0,
+      "jitterX": 0,
+      "jitterZ": 0
+    },
+    {
+      "type": "warning_buoy",
+      "x": 37,
+      "z": 7,
+      "width": 0,
+      "depth": 0,
+      "height": 0,
+      "heading": 0,
+      "jitterX": 0,
+      "jitterZ": 0
+    },
+    {
+      "type": "reef",
+      "x": 55,
+      "z": 26,
+      "width": 0,
+      "depth": 0,
+      "height": 0,
+      "heading": 0,
+      "jitterX": 0,
+      "jitterZ": 0
+    },
+    {
+      "type": "island",
+      "x": -51,
+      "z": 102,
+      "width": 72,
+      "depth": 42,
+      "height": 24,
+      "heading": 0,
+      "jitterX": 0,
+      "jitterZ": 0
+    }
+  ]
+}

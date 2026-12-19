@@ -1,0 +1,109 @@
+{
+  "id": "S04",
+  "version": 1,
+  "seed": 28104,
+  "areaMeters": 400,
+  "difficulty": "Hard",
+  "distribution": "corridor",
+  "targetCount": 6,
+  "targetMotion": "stationary",
+  "minTargetDistance": 50,
+  "maxTargetDistance": 360,
+  "scatterHalfWidth": 34,
+  "scatterHalfDepth": 182,
+  "scatterCount": 8,
+  "scatterTypes": [
+    "mooring",
+    "barrel",
+    "driftwood"
+  ],
+  "laneSpacing": 14,
+  "startZ": -190,
+  "speed": 5,
+  "hullRadius": 3,
+  "clearance": 1,
+  "weather": "clear",
+  "light": "day",
+  "seaState": "moderate",
+  "sunIntensity": 1.15,
+  "waveWeight": 0.35,
+  "visibilityMeters": 1200,
+  "pieces": [
+    {
+      "type": "shoreline",
+      "x": -118,
+      "z": 0,
+      "width": 164,
+      "depth": 399
+    },
+    {
+      "type": "shoreline",
+      "x": 118,
+      "z": 0,
+      "width": 164,
+      "depth": 399
+    },
+    {
+      "type": "pier",
+      "x": -24,
+      "z": -102,
+      "width": 5,
+      "depth": 7,
+      "jitterZ": 4
+    },
+    {
+      "type": "pier",
+      "x": 24,
+      "z": -102,
+      "width": 5,
+      "depth": 7,
+      "jitterZ": 4
+    },
+    {
+      "type": "pier",
+      "x": -24,
+      "z": 8,
+      "width": 5,
+      "depth": 7,
+      "jitterZ": 4
+    },
+    {
+      "type": "pier",
+      "x": 24,
+      "z": 8,
+      "width": 5,
+      "depth": 7,
+      "jitterZ": 4
+    },
+    {
+      "type": "pier",
+      "x": -24,
+      "z": 113,
+      "width": 5,
+      "depth": 7,
+      "jitterZ": 4
+    },
+    {
+      "type": "pier",
+      "x": 24,
+      "z": 113,
+      "width": 5,
+      "depth": 7,
+      "jitterZ": 4
+    },
+    {
+      "type": "mooring",
+      "x": 32,
+      "z": 58,
+      "width": 0,
+      "depth": 0
+    },
+    {
+      "type": "mooring",
+      "x": -32,
+      "z": -20,
+      "width": 0,
+      "depth": 0
+    }
+  ]
+}

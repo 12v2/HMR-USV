@@ -1,0 +1,4 @@
+Rail Island - Product Tanker
+https://factory.railisland.com/model/proc-vehicle-ship-product-tanker/
+CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/
+Static mesh from default red livery. No script is shipped or executed by Unity.

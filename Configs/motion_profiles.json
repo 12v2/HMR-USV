@@ -1,0 +1,92 @@
+{
+  "version": 1,
+  "seed": 72051,
+  "currentEast": 0,
+  "currentNorth": 0,
+  "boats": [
+    {
+      "id": "USV_01",
+      "mode": "Turning",
+      "initialSpeed": 4,
+      "commandSpeed": 4,
+      "maxSpeed": 6,
+      "maxAcceleration": 2.2,
+      "maxYawDegPerSec": 22,
+      "minRadius": 10,
+      "steeringSeconds": 0.65,
+      "headingGain": 0.8,
+      "swayDamping": 1.6,
+      "turnSlip": 0.18,
+      "headingDeg": 0,
+      "turnDegPerSec": 10,
+      "waypointTolerance": 3,
+      "accelerationNoise": 0,
+      "yawNoiseDegPerSec": 0,
+      "gpsVelocitySigma": 0.045,
+      "waypoints": []
+    },
+    {
+      "id": "USV_02",
+      "mode": "HeadingHold",
+      "initialSpeed": 2,
+      "commandSpeed": 3.8,
+      "maxSpeed": 5,
+      "maxAcceleration": 1.1,
+      "maxYawDegPerSec": 13,
+      "minRadius": 14,
+      "steeringSeconds": 1,
+      "headingGain": 0.58,
+      "swayDamping": 1.8,
+      "turnSlip": 0.1,
+      "headingDeg": 12,
+      "turnDegPerSec": 0,
+      "waypointTolerance": 3,
+      "accelerationNoise": 0,
+      "yawNoiseDegPerSec": 0,
+      "gpsVelocitySigma": 0.045,
+      "waypoints": []
+    },
+    {
+      "id": "USV_03",
+      "mode": "Waypoint",
+      "initialSpeed": 2,
+      "commandSpeed": 4.5,
+      "maxSpeed": 7,
+      "maxAcceleration": 2.6,
+      "maxYawDegPerSec": 29,
+      "minRadius": 8,
+      "steeringSeconds": 0.45,
+      "headingGain": 1.05,
+      "swayDamping": 2,
+      "turnSlip": 0.15,
+      "headingDeg": 0,
+      "turnDegPerSec": 0,
+      "waypointTolerance": 3,
+      "accelerationNoise": 0,
+      "yawNoiseDegPerSec": 0,
+      "gpsVelocitySigma": 0.045,
+      "waypoints": [
+        {
+          "x": 105,
+          "z": -148
+        },
+        {
+          "x": 84,
+          "z": -100
+        },
+        {
+          "x": 122,
+          "z": -55
+        },
+        {
+          "x": 91,
+          "z": -12
+        },
+        {
+          "x": 118,
+          "z": 18
+        }
+      ]
+    }
+  ]
+}

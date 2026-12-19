@@ -1,0 +1,317 @@
+{
+  "version": 1,
+  "types": [
+    {
+      "type": "island",
+      "visual": "island",
+      "color": "#77965F",
+      "category": "A",
+      "mobility": "fixed",
+      "policy": "blocked",
+      "size": {
+        "x": 34,
+        "y": 9,
+        "z": 54
+      }
+    },
+    {
+      "type": "rock",
+      "visual": "rock",
+      "color": "#777875",
+      "category": "A",
+      "mobility": "fixed",
+      "policy": "blocked",
+      "size": {
+        "x": 7,
+        "y": 4,
+        "z": 6
+      }
+    },
+    {
+      "type": "reef",
+      "visual": "reef",
+      "color": "#534D49",
+      "category": "A",
+      "mobility": "fixed",
+      "policy": "blocked",
+      "size": {
+        "x": 12,
+        "y": 2,
+        "z": 9
+      }
+    },
+    {
+      "type": "shoreline",
+      "visual": "shore",
+      "color": "#879576",
+      "category": "A",
+      "mobility": "fixed",
+      "policy": "blocked",
+      "size": {
+        "x": 40,
+        "y": 6,
+        "z": 250
+      }
+    },
+    {
+      "type": "quay",
+      "visual": "quay",
+      "color": "#9FA6AC",
+      "category": "A",
+      "mobility": "fixed",
+      "policy": "blocked",
+      "size": {
+        "x": 44,
+        "y": 30,
+        "z": 14
+      }
+    },
+    {
+      "type": "pier",
+      "visual": "pier",
+      "color": "#C3C3B7",
+      "category": "A",
+      "mobility": "fixed",
+      "policy": "blocked",
+      "size": {
+        "x": 5,
+        "y": 14,
+        "z": 6
+      }
+    },
+    {
+      "type": "channel_buoy",
+      "visual": "pending",
+      "color": "#00AA77",
+      "category": "B",
+      "mobility": "anchored",
+      "policy": "blocked",
+      "size": {
+        "x": 1,
+        "y": 3,
+        "z": 1
+      }
+    },
+    {
+      "type": "warning_buoy",
+      "visual": "pending",
+      "color": "#EEB647",
+      "category": "B",
+      "mobility": "anchored",
+      "policy": "blocked",
+      "size": {
+        "x": 1,
+        "y": 3,
+        "z": 1
+      }
+    },
+    {
+      "type": "mooring",
+      "visual": "mooring",
+      "color": "#734A34",
+      "category": "B",
+      "mobility": "anchored",
+      "policy": "blocked",
+      "size": {
+        "x": 2,
+        "y": 2,
+        "z": 2
+      }
+    },
+    {
+      "type": "aquaculture",
+      "visual": "pen",
+      "color": "#567B75",
+      "category": "B",
+      "mobility": "anchored",
+      "policy": "blocked",
+      "size": {
+        "x": 14,
+        "y": 1.4,
+        "z": 14
+      }
+    },
+    {
+      "type": "fishing_net",
+      "visual": "net",
+      "color": "#007867",
+      "category": "B",
+      "mobility": "anchored",
+      "policy": "blocked",
+      "size": {
+        "x": 12,
+        "y": 1,
+        "z": 1
+      }
+    },
+    {
+      "type": "driftwood",
+      "visual": "log",
+      "color": "#975A34",
+      "category": "C",
+      "mobility": "floating",
+      "policy": "blocked",
+      "size": {
+        "x": 4,
+        "y": 0.65,
+        "z": 0.65
+      }
+    },
+    {
+      "type": "barrel",
+      "visual": "barrel",
+      "color": "#D46E24",
+      "category": "C",
+      "mobility": "floating",
+      "policy": "blocked",
+      "size": {
+        "x": 0.9,
+        "y": 1.25,
+        "z": 0.9
+      }
+    },
+    {
+      "type": "debris",
+      "visual": "debris",
+      "color": "#C2B785",
+      "category": "C",
+      "mobility": "floating",
+      "policy": "blocked",
+      "size": {
+        "x": 1.5,
+        "y": 0.6,
+        "z": 1
+      }
+    },
+    {
+      "type": "floating_container",
+      "visual": "container",
+      "color": "#A3412C",
+      "category": "C",
+      "mobility": "floating",
+      "policy": "blocked",
+      "size": {
+        "x": 12,
+        "y": 2.6,
+        "z": 2.5
+      }
+    },
+    {
+      "type": "flotsam",
+      "visual": "ring",
+      "color": "#FEF1AD",
+      "category": "C",
+      "mobility": "floating",
+      "policy": "blocked",
+      "size": {
+        "x": 1,
+        "y": 0.32,
+        "z": 1
+      }
+    },
+    {
+      "type": "merchant_ship",
+      "visual": "pending",
+      "color": "#7F8791",
+      "category": "D",
+      "mobility": "vessel",
+      "policy": "blocked",
+      "size": {
+        "x": 16,
+        "y": 16,
+        "z": 90
+      }
+    },
+    {
+      "type": "container_ship",
+      "visual": "pending",
+      "color": "#54667F",
+      "category": "D",
+      "mobility": "vessel",
+      "policy": "blocked",
+      "size": {
+        "x": 24,
+        "y": 25,
+        "z": 155
+      }
+    },
+    {
+      "type": "fishing_boat",
+      "visual": "pending",
+      "color": "#DD9766",
+      "category": "D",
+      "mobility": "vessel",
+      "policy": "blocked",
+      "size": {
+        "x": 6,
+        "y": 6,
+        "z": 20
+      }
+    },
+    {
+      "type": "speedboat",
+      "visual": "pending",
+      "color": "#A6D9DC",
+      "category": "D",
+      "mobility": "vessel",
+      "policy": "blocked",
+      "size": {
+        "x": 3,
+        "y": 2,
+        "z": 9
+      }
+    },
+    {
+      "type": "usv",
+      "visual": "wamv",
+      "color": "#FFFFFF",
+      "category": "D",
+      "mobility": "vessel",
+      "policy": "blocked",
+      "size": {
+        "x": 2.6,
+        "y": 1.5,
+        "z": 5.2
+      }
+    },
+    {
+      "type": "shoal",
+      "visual": "region",
+      "color": "#C8AA5A",
+      "category": "E",
+      "mobility": "region",
+      "policy": "blocked",
+      "size": {
+        "x": 16,
+        "y": 2,
+        "z": 22
+      }
+    },
+    {
+      "type": "low_visibility",
+      "visual": "region",
+      "color": "#B1C8D1",
+      "category": "E",
+      "mobility": "region",
+      "policy": "advisory",
+      "size": {
+        "x": 70,
+        "y": 15,
+        "z": 50
+      }
+    },
+    {
+      "type": "danger_zone",
+      "visual": "region",
+      "color": "#E68137",
+      "category": "E",
+      "mobility": "region",
+      "policy": "blocked",
+      "size": {
+        "x": 10,
+        "y": 2,
+        "z": 25
+      }
+    }
+  ]
+}

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="hmr-review" content="OFFLINE_MODE"><title>HMR-USV · 海事影像人工复核</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eff3f5;color:#152f40;font:14px/1.55 "Microsoft YaHei",system-ui,sans-serif}
+header{background:#102f43;color:white;display:flex;align-items:center;gap:18px;padding:14px 3vw;flex-wrap:wrap}
+h1{font-size:19px;margin:0}h2{font-size:16px;margin:5px 0 12px}small{color:#527082;font-size:12px}
+button,select,input,textarea{background:#fff;border:1px solid #bbcbd3;border-radius:5px;padding:8px 10px;color:inherit;font:inherit;min-width:0}
+button{cursor:pointer;color:#113951;font-weight:600}button:hover{border-color:#087b78}button:disabled{opacity:.5;cursor:default}
+.pri{background:#007b73;border-color:#007b73;color:#fff}.pale{color:#b5e8dc}.push{margin-left:auto}
+nav,.row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}nav{padding:12px 3vw;background:#fff;border-bottom:1px solid #d6e2e7}
+main{margin:18px 3vw;display:grid;grid-template-columns:minmax(0,1.55fr) minmax(370px,1fr);gap:16px;align-items:start}
+article,form{min-width:0;background:white;padding:18px;border-radius:9px;border:1px solid #dbe4e9}article{position:sticky;top:10px}
+#preview{position:relative;background:#112736;margin:12px 0}#preview img{display:block;width:100%}svg{position:absolute;width:100%;height:100%;inset:0;pointer-events:none}
+#labels span{display:inline-block;background:#e2f2f0;color:#00645f;border-radius:3px;font-size:12px;padding:4px 7px;margin:4px 4px 0 0}
+#path{word-break:break-all}#meta{font-weight:bold;font-size:17px}a{color:#076865}label{font-size:13px;display:grid;gap:4px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}fieldset{margin:16px 0;border:1px solid #d3e0e4;border-radius:5px;min-width:0;padding:12px}
+legend{font-weight:bold;color:#134a60}#auto{background:#f0f5f8;padding:10px 12px;border-radius:6px}
+.foot{position:sticky;bottom:0;background:white;padding:12px 0 6px}#hint{font-size:13px;color:#975009;margin:7px 0}
+@media(max-width:950px){main{display:block}article{position:static;margin-bottom:12px}}@media(max-width:510px){.grid{grid-template-columns:1fr}}
+</style>
+<header><h1>HMR-USV　海事影像复核</h1><span class="pale">Maritime V1.3</span><span id="total" class="push"></span>
+<button id="import">载入复核记录</button><input hidden type="file" id="upload" accept=".jsonl"><button class="pri" id="download">归档到标注目录</button></header>
+<nav><select id="scene" aria-label="场景"></select><select id="boat" aria-label="无人艇"></select><select id="tag" aria-label="关键帧标签"></select>
+<select id="group"><option value="">全部航次</option><option value="survey">十场景短航次</option><option value="endurance">长航次</option></select>
+<select id="status"><option value="pending">待复核</option><option value="reviewed">已填写</option><option value="">全部</option></select>
+<button class="push" id="back">上一帧</button><span id="counter"></span><button id="next">下一帧</button></nav>
+<main><article>
+<div class="row"><span id="meta"></span><a class="push" id="open" target="_blank" rel="noopener">查看原图 ↗</a></div>
+<small id="time"></small>
+<div id="preview"><img id="picture" alt="原始艇载相机 RGB"><svg id="boxes" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"></svg></div>
+<div class="row"><label style="display:inline"><input type="checkbox" checked id="show"> 显示自动几何框</label><small class="push" id="resolution"></small></div>
+<div id="labels"></div><p id="auto"></p><small id="path"></small>
+<p>自动提示仅供核对。不可判定的字段请填“未知”或“不适用”。未投影与完全遮挡分别判断。若有漏标，请在备注中写明。</p>
+<small>“保存并继续”暂存草稿。请通过 annotation_workspace.py 启动后点击“归档到标注目录”。看到归档成功提示后再关闭页面。载入时会检查任务、帧和目标 ID，不会合并冲突记录。原始数据和自动标注保持只读。</small>
+</article>
+<form id="review"><h2>人工语义判断</h2><div class="grid" id="base"></div><div id="targets"></div>
+<label>备注<textarea id="note" rows="2" maxlength="2000"></textarea></label><div class="foot">
+<div class="row"><select id="decision" required><option value="">选择复核结果</option><option value="confirmed">确认</option><option value="corrected">已修正</option><option value="uncertain">待进一步判断</option></select><button id="save" class="pri push">保存并继续</button></div></div></form>
+<div id="empty" hidden>当前筛选条件下没有任务。</div></main>
+<div id="hint" style="margin:0 3vw 1rem" role="status"></div>
+<script>
+'use strict';
+const tasks=@@TASKS@@,tags=@@TAGS@@,root=@@ROOT@@,prefix='hmr13.'+@@SIGNATURE@@+'.';
+const $=id=>document.getElementById(id),map=new Map(tasks.map(q=>[q[0],q])),done=new Map(),filters=['scene','boat','tag','group','status'];
+const visibility={visible:'可见',partial:'部分可见',hidden:'不可见',unknown:'未知'},occ={none:'无',light:'轻微',moderate:'中度',severe:'严重',full:'完全',unknown:'未知'};
+const base=[['reviewer','复核人'],['image_clarity','图像清晰度',{clear:'清晰',soft:'轻度模糊',blurred:'模糊',unknown:'未知'}],['environment_class','环境类别'],['weather','天气'],['lighting','光照'],['scene_risk','场景风险']];
+const fields=[['vessel_class','船舶或物体类别'],['fine_class','细分类别'],['attributes','属性'],['visibility','可见性',visibility],['occlusion_degree','遮挡程度',occ],['truncation','截断',{yes:'是',no:'否',unknown:'未知'}],['behavior','目标行为']];
+const options=(id,text,values)=>{const p=$(id);p.add(new Option(text,''));for(const [k,v] of values)p.add(new Option(v,k))};
+for(const [id,label,i] of [['scene','全部场景',2],['boat','全部艇',3]])options(id,label,[...new Set(tasks.map(q=>q[i]))].sort().map(x=>[x,x]));
+options('tag','全部标签',Object.entries(tags).map(([k,v])=>[k,k+'  '+v]));
+let list=[],index=0,current,dirty=false,lastName='',loaded=false;
+function keep(r){done.set(r.task_id,r);try{localStorage.setItem(prefix+r.task_id,JSON.stringify(r))}catch(e){$('hint').textContent='本地草稿不可用，请及时归档。'}}
+function check(r){const q=map.get(r.task_id);if(!q||r.frame_uid!==q[1]||r.source!=='human'||!['confirmed','corrected','uncertain'].includes(r.status)||r.targets.length!==q[9].length||r.targets.some((t,i)=>t.target_id!==q[9][i][0]))throw Error('记录与当前任务不匹配');
+for(const [set,obj] of [[base,r],...r.targets.map(t=>[fields,t])])for(const [k,l,v] of set)if(typeof obj[k]!=='string'||!obj[k].trim()||v&&!Object.hasOwn(v,obj[k]))throw Error('缺少有效人工判断')}
+try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith(prefix)){const r=JSON.parse(localStorage.getItem(k));check(r);done.set(r.task_id,r)}}}catch(e){$('hint').textContent='未能恢复全部浏览器记录，可载入已导出的文件。'}
+function fill(node,defs,pre,data){
+ node.replaceChildren();for(const [name,label,values] of defs){const l=document.createElement('label'),el=document.createElement(values?'select':'input');l.textContent=label;
+ el.id=pre+name;el.required=true;el.maxLength=500;
+ if(values){el.add(new Option('请选择',''));for(const [k,v]of Object.entries(values))el.add(new Option(v,k))}else el.pattern='.*\\S.*';
+ el.value=data?.[name]||(name==='reviewer'?lastName:'');l.append(el);node.append(l)}
+}
+function build(){
+ list=tasks.filter(q=>(!$('scene').value||$('scene').value===q[2])&&(!$('boat').value||$('boat').value===q[3])&&(!$('tag').value||q[7].includes($('tag').value))&&(!$('group').value||q[8]===$('group').value)&&(!$('status').value||($('status').value==='reviewed')===done.has(q[0])));
+ display();
+}
+function display(){
+ index=Math.max(0,Math.min(index,list.length-1));current=list[index];dirty=false;loaded=false;
+ $('total').textContent='已填写 '+done.size+' / '+tasks.length;$('counter').textContent=(current?index+1:0)+' / '+list.length;
+ $('back').disabled=index===0;$('next').disabled=index>=list.length-1;
+ $('review').hidden=!current;document.querySelector('article').hidden=!current;$('empty').hidden=!!current;
+ if(!current)return;
+ const [task,uid,scene,boat,n,stamp,ref,codes,group,objs]=current,r=done.get(task);
+ $('meta').textContent=scene+'　'+boat+'　帧 '+n;$('time').textContent=stamp+'  ·  '+(group==='survey'?'短航次':'长航次')+'  ·  '+(r?'已填写':'待复核');
+ $('path').textContent=ref;$('labels').replaceChildren();for(const code of codes){const s=document.createElement('span');s.textContent=code+' '+tags[code];$('labels').append(s)}
+ $('auto').textContent='自动提示（未人工确认）　'+objs.map(o=>o[0]+' '+o[3]+' / '+o[2]).join('　');
+ const img=$('picture'),boxes=$('boxes');boxes.replaceChildren();$('save').disabled=true;
+ img.onload=()=>{loaded=true;$('save').disabled=false;$('resolution').textContent=img.naturalWidth+' × '+img.naturalHeight;
+ boxes.setAttribute('viewBox','0 0 '+img.naturalWidth+' '+img.naturalHeight);
+ for(const [id,b]of objs){if(!b||b.length!==4)continue;const [x,y,u,v]=b;
+ const rect=document.createElementNS(boxes.namespaceURI,'rect'),label=document.createElementNS(boxes.namespaceURI,'text');
+ for(const [k,val]of Object.entries({x,y,width:u-x,height:v-y,fill:'none',stroke:'#71ffda','stroke-width':img.naturalWidth/700}))rect.setAttribute(k,val);
+ label.setAttribute('x',x);label.setAttribute('y',Math.max(img.naturalWidth/55,y-3));label.setAttribute('font-size',img.naturalWidth/62);label.setAttribute('fill','white');label.setAttribute('stroke','#103143');label.setAttribute('stroke-width',img.naturalWidth/500);label.setAttribute('paint-order','stroke');label.textContent=id;boxes.append(rect,label)}};
+ img.onerror=()=>{$('resolution').textContent='原图不可用，请核对原始数据根目录';$('save').disabled=true};
+ $('open').href='../'+root+'/'+ref;img.src=$('open').href;
+ fill($('base'),base,'',r);$('targets').replaceChildren();objs.forEach(([id],i)=>{const fs=document.createElement('fieldset'),lg=document.createElement('legend'),d=document.createElement('div');lg.textContent=id;d.className='grid';fill(d,fields,'t'+i,r?.targets[i]);fs.append(lg,d);$('targets').append(fs)});
+ $('note').value=r?.note||'';$('decision').value=r?.status||'';window.scrollTo(0,0);
+}
+function read(defs,pre){return Object.fromEntries(defs.map(([k])=>[k,$(pre+k).value.trim()]))}
+$('review').oninput=()=>{dirty=true;for(const k of filters)$(k).disabled=true};
+function allow(){if(dirty&&!confirm('放弃未保存的修改？'))return false;dirty=false;for(const k of filters)$(k).disabled=false;return true}
+$('review').onsubmit=e=>{e.preventDefault();if(!current||!loaded)return;
+ const r={task_id:current[0],frame_uid:current[1],reviewed_utc:new Date().toISOString(),source:'human',status:$('decision').value,...read(base,''),note:$('note').value,targets:current[9].map(([id],i)=>({target_id:id,...read(fields,'t'+i)}))};
+ check(r);keep(r);lastName=r.reviewer;dirty=false;allow();if($('status').value!=='pending')index++;build()};
+$('show').onchange=()=>$('boxes').style.display=$('show').checked?'':'none';
+for(const k of filters)$(k).onchange=()=>{index=0;build()};
+for(const [id,dir]of [['back',-1],['next',1]])$(id).onclick=()=>{if(allow()){index+=dir;display()}};
+$('download').onclick=async()=>{
+ const key=document.querySelector('meta[name="hmr-review"]').content;
+ if(key==='OFFLINE_MODE'){alert('本地文件仅供查看。请从工程根目录启动 python -B Tools/MaritimeV13/annotation_workspace.py 后进行复核和归档。');return}
+ if(!done.size){alert('尚未保存人工判断。');return}
+ if(dirty){alert('请先保存本帧的复核结果。');return}
+ try{
+  const response=await fetch('/archive',{method:'POST',headers:{'X-HMR-Review':key},body:[...done.values()].map(r=>JSON.stringify(r)).join('\n')+'\n'});
+  if(!response.ok)throw Error('校验或写入失败，记录未归档');
+  const receipt=await response.json();alert('已归档 '+receipt.submitted+' 条\n'+receipt.archived)
+ }catch(err){alert('未确认归档成功，请保留页面。'+err.message)}
+};
+$('import').onclick=()=>{if(allow())$('upload').click()};
+$('upload').onchange=async e=>{try{const rs=(await e.target.files[0].text()).trim().split(/\r?\n/).map(s=>JSON.parse(s)),ids=new Set();for(const r of rs){check(r);if(ids.has(r.task_id)||done.has(r.task_id)&&JSON.stringify(done.get(r.task_id))!==JSON.stringify(r))throw Error('任务重复或与本地记录冲突');ids.add(r.task_id)}rs.forEach(keep);index=0;build()}catch(err){alert('导入失败。'+err.message)}finally{e.target.value=''}};
+window.onbeforeunload=e=>{if(dirty){e.preventDefault();e.returnValue=''}};
+build();
+if(document.querySelector('meta[name="hmr-review"]').content==='OFFLINE_MODE'){
+ $('review').style.pointerEvents='none';$('review').setAttribute('inert','');
+ $('import').disabled=true;$('hint').textContent='只读预览。正式复核请从工程根目录启动 python -B Tools/MaritimeV13/annotation_workspace.py';
+}
+</script></html>

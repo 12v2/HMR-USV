@@ -1,0 +1,51 @@
+[
+  {
+    "missionProfile": "occlusion",
+    "research": {
+      "experimentId": "stage2-QA",
+      "batchId": "real-occlusion"
+    },
+    "mission": {
+      "collectionRoot": "@raw/Validation/Stage2Validation/Raw"
+    }
+  },
+  {
+    "missionProfile": "overlap",
+    "mission": {
+      "search": {
+        "seed": 813,
+        "targetCount": 1,
+        "minObstacles": 0,
+        "maxObstacles": 0,
+        "areaMeters": 400,
+        "detectionRangeMeters": 145,
+        "trial": {
+          "condition": "overlap_observation",
+          "roleGroup": "A",
+          "targets": [
+            {
+              "instanceId": "crossing-01",
+              "mode": "crossing_motion",
+              "start": {
+                "x": 0,
+                "y": -0.06,
+                "z": 20
+              },
+              "speed": 0.5,
+              "heading": 90,
+              "acceleration": 0.25,
+              "turnRate": 10
+            }
+          ],
+          "obstacles": [],
+          "requestedOcclusionRatio": 0
+        }
+      },
+      "collectionRoot": "@raw/Validation/Stage2Validation/Raw"
+    },
+    "research": {
+      "experimentId": "stage2-QA",
+      "batchId": "instance-repeat"
+    }
+  }
+]

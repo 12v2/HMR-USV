@@ -1,0 +1,411 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "HMR-USV Dataset_R v1",
+  "type": "object",
+  "properties": {
+    "sample_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "mission_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "scenario_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "experiment_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "batch_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "usv_id": {
+      "enum": [
+        "USV_01",
+        "USV_02",
+        "USV_03"
+      ]
+    },
+    "frame_id": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "simulation_tick": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "timestamp_utc": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d(?:\\.\\d{1,7})?Z$"
+    },
+    "decision_timestamp": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d(?:\\.\\d{1,7})?Z$"
+    },
+    "role": {
+      "const": "target_recognition"
+    },
+    "dataset": {
+      "const": "Dataset_R"
+    },
+    "split": {
+      "enum": [
+        "train",
+        "validation",
+        "test",
+        "ood_test"
+      ]
+    },
+    "tasks": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "object_classification",
+          "fine_grained_recognition",
+          "attribute_recognition",
+          "unknown_object_recognition"
+        ]
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "provenance_ref": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^(media|evidence)/[^:]+$"
+    },
+    "ground_truth_ref": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^(media|evidence)/[^:]+$"
+    },
+    "local_observation": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/input"
+      },
+      "minItems": 1
+    },
+    "image_ref": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^(media|evidence)/[^:]+$"
+    },
+    "target_crop_ref": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^(media|evidence)/[^:]+$"
+    },
+    "target_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "instance_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "class_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "class_name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "attributes": {
+      "type": "object",
+      "properties": {
+        "aspect": {
+          "enum": ["bow", "beam", "stern"]
+        },
+        "asset": {
+          "type": "string",
+          "minLength": 1
+        },
+        "hull": {
+          "type": "string",
+          "minLength": 1
+        },
+        "model": {
+          "type": "string",
+          "minLength": 1
+        },
+        "visual_status": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "aspect",
+        "asset",
+        "hull",
+        "model",
+        "visual_status"
+      ],
+      "additionalProperties": false
+    },
+    "bbox": {
+      "type": "array",
+      "items": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "minItems": 4,
+      "maxItems": 4
+    },
+    "target_pixel_area": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "distance": {
+      "type": "number",
+      "minimum": 0
+    },
+    "view_angle": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 180
+    },
+    "occlusion_ratio": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "truncation": {
+      "type": "boolean"
+    },
+    "annotation_quality": {
+      "enum": [
+        "clear",
+        "limited",
+        "insufficient"
+      ]
+    }
+  },
+  "required": [
+    "sample_id",
+    "mission_id",
+    "scenario_id",
+    "experiment_id",
+    "batch_id",
+    "usv_id",
+    "frame_id",
+    "simulation_tick",
+    "timestamp_utc",
+    "decision_timestamp",
+    "role",
+    "dataset",
+    "split",
+    "tasks",
+    "provenance_ref",
+    "ground_truth_ref",
+    "local_observation",
+    "image_ref",
+    "target_crop_ref",
+    "target_id",
+    "instance_id",
+    "class_id",
+    "class_name",
+    "attributes",
+    "bbox",
+    "target_pixel_area",
+    "distance",
+    "view_angle",
+    "occlusion_ratio",
+    "truncation",
+    "annotation_quality"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "input": {
+      "type": "object",
+      "properties": {
+        "source_type": {
+          "enum": [
+            "camera",
+            "simulated_observation",
+            "peer_status"
+          ]
+        },
+        "source_usv": {
+          "enum": [
+            "USV_01",
+            "USV_02",
+            "USV_03"
+          ]
+        },
+        "source_sensor": {
+          "enum": [
+            "rgb",
+            "gps",
+            "imu",
+            "p2p"
+          ]
+        },
+        "observation_timestamp": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d(?:\\.\\d{1,7})?Z$"
+        },
+        "arrival_timestamp": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d(?:\\.\\d{1,7})?Z$"
+        },
+        "decision_timestamp": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d(?:\\.\\d{1,7})?Z$"
+        },
+        "information_scope": {
+          "enum": [
+            "local",
+            "received"
+          ]
+        },
+        "allowed_for_inference": {
+          "const": true
+        },
+        "value": {
+          "oneOf": [
+            {
+              "type": "object",
+              "properties": {
+                "path": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "^(media|evidence)/[^:]+$"
+                },
+                "frame_id": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "role": {
+                  "const": "target_recognition"
+                }
+              },
+              "required": [
+                "path",
+                "frame_id",
+                "role"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "longitude_deg": {
+                  "type": "number"
+                },
+                "latitude_deg": {
+                  "type": "number"
+                },
+                "altitude_wgs84_m": {
+                  "anyOf": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "longitude_deg",
+                "latitude_deg",
+                "altitude_wgs84_m"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "qx": {
+                  "type": "number"
+                },
+                "qy": {
+                  "type": "number"
+                },
+                "qz": {
+                  "type": "number"
+                },
+                "qw": {
+                  "type": "number"
+                },
+                "gyro_body_x_rad_s": {
+                  "type": "number"
+                },
+                "gyro_body_y_rad_s": {
+                  "type": "number"
+                },
+                "gyro_body_z_rad_s": {
+                  "type": "number"
+                },
+                "linear_accel_body_x_m_s2": {
+                  "type": "number"
+                },
+                "linear_accel_body_y_m_s2": {
+                  "type": "number"
+                },
+                "linear_accel_body_z_m_s2": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "qx",
+                "qy",
+                "qz",
+                "qw",
+                "gyro_body_x_rad_s",
+                "gyro_body_y_rad_s",
+                "gyro_body_z_rad_s",
+                "linear_accel_body_x_m_s2",
+                "linear_accel_body_y_m_s2",
+                "linear_accel_body_z_m_s2"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "recipient": {
+                  "enum": [
+                    "USV_01",
+                    "USV_02",
+                    "USV_03"
+                  ]
+                },
+                "speed_m_s": {
+                  "type": "number"
+                },
+                "heading_deg": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "recipient",
+                "speed_m_s",
+                "heading_deg"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        }
+      },
+      "required": [
+        "source_type",
+        "source_usv",
+        "source_sensor",
+        "observation_timestamp",
+        "arrival_timestamp",
+        "decision_timestamp",
+        "information_scope",
+        "allowed_for_inference",
+        "value"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

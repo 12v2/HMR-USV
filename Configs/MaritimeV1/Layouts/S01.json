@@ -1,0 +1,75 @@
+{
+  "id": "S01",
+  "version": 1,
+  "seed": 23642,
+  "areaMeters": 680,
+  "difficulty": "Easy",
+  "distribution": "corridor",
+  "targetCount": 0,
+  "targetMotion": "dynamic_traffic",
+  "minTargetDistance": 42,
+  "maxTargetDistance": 364,
+  "scatterHalfWidth": 111,
+  "scatterHalfDepth": 185,
+  "scatterCount": 0,
+  "scatterTypes": [
+    "rock"
+  ],
+  "laneSpacing": 24,
+  "startZ": -81,
+  "speed": 3.2,
+  "hullRadius": 3,
+  "clearance": 1,
+  "weather": "clear",
+  "light": "noon",
+  "seaState": "light",
+  "sunIntensity": 1.05,
+  "waveWeight": 0.26,
+  "visibilityMeters": 1600,
+  "pieces": [
+    {
+      "type": "warning_buoy",
+      "x": -47,
+      "z": -5,
+      "width": 0,
+      "depth": 0,
+      "height": 0,
+      "heading": 0,
+      "jitterX": 0,
+      "jitterZ": 0
+    },
+    {
+      "type": "channel_buoy",
+      "x": 70,
+      "z": 24,
+      "width": 0,
+      "depth": 0,
+      "height": 0,
+      "heading": 0,
+      "jitterX": 0,
+      "jitterZ": 0
+    },
+    {
+      "type": "warning_buoy",
+      "x": 122,
+      "z": 145,
+      "width": 0,
+      "depth": 0,
+      "height": 0,
+      "heading": 0,
+      "jitterX": 0,
+      "jitterZ": 0
+    },
+    {
+      "type": "channel_buoy",
+      "x": -125,
+      "z": 132,
+      "width": 0,
+      "depth": 0,
+      "height": 0,
+      "heading": 0,
+      "jitterX": 0,
+      "jitterZ": 0
+    }
+  ]
+}

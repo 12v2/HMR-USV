@@ -1,0 +1,40 @@
+{
+  "grid": 16,
+  "range_m": 150,
+  "interval_ms": 1000,
+  "hash_change": 8,
+  "angle_deg": 10,
+  "small_pixels": 500,
+  "far_m": 80,
+  "window_frames": 5,
+  "window_ms": 0,
+  "stride": 2,
+  "frequency_hz": 0,
+  "future_ms": 1000,
+  "ratios": {
+    "common": 0.2,
+    "role_specific": 0.65,
+    "collaborative": 0.15
+  },
+  "sample_budget": 120,
+  "token_budget": null,
+  "split_mode": "layout",
+  "ood": {
+    "environment": [],
+    "asset": [],
+    "motion": [],
+    "camera": [],
+    "scenario": []
+  },
+  "pairs": {},
+  "replays": {},
+  "linked_events": {},
+  "experiments": [
+    "A_original",
+    "B_mixed",
+    "C_mixed_instruction",
+    "Proposed_S",
+    "Proposed_R",
+    "Proposed_T"
+  ]
+}

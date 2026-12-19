@@ -1,0 +1,26 @@
+{
+  "spans": [
+    {
+      "id": "Bridge_S04_A",
+      "scenario": "S04",
+      "x": 0,
+      "z": -25,
+      "width": 9,
+      "span": 48,
+      "height": 12,
+      "clearance": 13,
+      "asset": "v12-proc-preview-bridge-arch"
+    },
+    {
+      "id": "Bridge_S04_B",
+      "scenario": "S04",
+      "x": 0,
+      "z": 57,
+      "width": 11,
+      "span": 46,
+      "height": 15,
+      "clearance": 13.5,
+      "asset": "v12-proc-preview-bridge-truss"
+    }
+  ]
+}

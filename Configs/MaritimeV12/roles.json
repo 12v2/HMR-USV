@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "roles": [
+    {
+      "id": "environment_search",
+      "objective": "sector survey and initial sightings",
+      "evidence": "wide RGB, own pose and task region",
+      "action": "survey",
+      "minPixels": 12
+    },
+    {
+      "id": "target_recognition",
+      "objective": "inspect distinguishable vessels and cargo",
+      "evidence": "high resolution RGB and per-instance evidence",
+      "action": "inspect",
+      "minPixels": 100
+    },
+    {
+      "id": "target_tracking",
+      "objective": "maintain time ordered contact across gaps",
+      "evidence": "continuous RGB and local observation history",
+      "action": "track",
+      "minPixels": 10
+    }
+  ]
+}

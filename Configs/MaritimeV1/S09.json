@@ -1,0 +1,88 @@
+{
+  "version": 1,
+  "revision": "MaritimeV1.1",
+  "scenario": "S09",
+  "title": "搜索救援区域",
+  "channel": "drift search box",
+  "shoreline": "sheltered bay with outer refuge",
+  "durationSeconds": 18,
+  "region": {
+    "x": 0,
+    "y": -50.5,
+    "width": 56,
+    "height": 49
+  },
+  "sunElevation": 13,
+  "sunAzimuth": 234,
+  "sunColor": "#FFAC76",
+  "reflection": 1.04,
+  "fogColor": "#F1BA8C",
+  "boats": [
+    {
+      "id": "USV_01",
+      "role": "environment_search",
+      "camera": {
+        "width": 960,
+        "height": 540,
+        "verticalFovDeg": 77,
+        "hz": 2,
+        "localPosition": {
+          "x": -0.25,
+          "y": 3.66,
+          "z": 1.6
+        },
+        "yawDeg": 16,
+        "pitchDeg": 5
+      },
+      "goal": {
+        "x": -19,
+        "y": 0,
+        "z": -33
+      }
+    },
+    {
+      "id": "USV_02",
+      "role": "target_recognition",
+      "camera": {
+        "width": 1920,
+        "height": 1080,
+        "verticalFovDeg": 27,
+        "hz": 1,
+        "localPosition": {
+          "x": 0,
+          "y": 3.01,
+          "z": 2.3
+        },
+        "yawDeg": -3,
+        "pitchDeg": 1.5
+      },
+      "goal": {
+        "x": 1,
+        "y": 0,
+        "z": -36
+      }
+    },
+    {
+      "id": "USV_03",
+      "role": "target_tracking",
+      "camera": {
+        "width": 800,
+        "height": 450,
+        "verticalFovDeg": 51,
+        "hz": 5,
+        "localPosition": {
+          "x": 0.25,
+          "y": 2.56,
+          "z": 2
+        },
+        "yawDeg": -14,
+        "pitchDeg": 3
+      },
+      "goal": {
+        "x": 19,
+        "y": 0,
+        "z": -34
+      }
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "sensorHz": [
+    5,
+    10,
+    5
+  ],
+  "viewDeg": [
+    300,
+    260,
+    320
+  ],
+  "boresight": [
+    -8,
+    0,
+    10
+  ],
+  "delayTicks": 16,
+  "dropProbability": 0.09,
+  "occlusionProbability": 0.018,
+  "occlusionTicks": 42,
+  "coastTicks": 105,
+  "rangeNoiseGain": 4,
+  "associationGate": 3.2,
+  "extraMargin": 1.15
+}

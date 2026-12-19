@@ -1,0 +1,52 @@
+{
+  "id": "S06",
+  "version": 1,
+  "seed": 28106,
+  "areaMeters": 400,
+  "difficulty": "Hard",
+  "distribution": "clustered",
+  "targetCount": 6,
+  "targetMotion": "stationary",
+  "minTargetDistance": 47,
+  "maxTargetDistance": 340,
+  "scatterHalfWidth": 162,
+  "scatterHalfDepth": 168,
+  "scatterCount": 28,
+  "scatterTypes": [
+    "fishing_net",
+    "aquaculture",
+    "floating_container",
+    "rock",
+    "flotsam",
+    "debris",
+    "barrel",
+    "driftwood"
+  ],
+  "laneSpacing": 34,
+  "startZ": -190,
+  "speed": 5,
+  "hullRadius": 3,
+  "clearance": 1,
+  "weather": "clear",
+  "light": "day",
+  "seaState": "moderate",
+  "sunIntensity": 1.15,
+  "waveWeight": 0.35,
+  "visibilityMeters": 1200,
+  "pieces": [
+    {
+      "type": "danger_zone",
+      "x": 62,
+      "z": -42,
+      "width": 0,
+      "depth": 0
+    },
+    {
+      "type": "shoal",
+      "x": -73,
+      "z": 18,
+      "width": 0,
+      "depth": 0
+    }
+  ]
+}

@@ -1,0 +1,101 @@
+{
+  "id": "S08",
+  "version": 1,
+  "seed": 28108,
+  "areaMeters": 400,
+  "difficulty": "Extreme",
+  "distribution": "clustered",
+  "targetCount": 6,
+  "targetMotion": "stationary",
+  "minTargetDistance": 50,
+  "maxTargetDistance": 357,
+  "scatterHalfWidth": 155,
+  "scatterHalfDepth": 174,
+  "scatterCount": 20,
+  "scatterTypes": [
+    "usv",
+    "aquaculture",
+    "barrel",
+    "driftwood",
+    "reef",
+    "floating_container"
+  ],
+  "laneSpacing": 26,
+  "startZ": -190,
+  "speed": 5,
+  "hullRadius": 3,
+  "clearance": 1,
+  "weather": "clear",
+  "light": "day",
+  "seaState": "moderate",
+  "sunIntensity": 1.15,
+  "waveWeight": 0.35,
+  "visibilityMeters": 1200,
+  "pieces": [
+    {
+      "type": "shoreline",
+      "x": -171,
+      "z": 0,
+      "width": 58,
+      "depth": 398
+    },
+    {
+      "type": "quay",
+      "x": -106,
+      "z": -102,
+      "width": 72,
+      "depth": 18
+    },
+    {
+      "type": "usv",
+      "x": -94,
+      "z": -85,
+      "width": 0,
+      "depth": 0
+    },
+    {
+      "type": "island",
+      "x": 116,
+      "z": 93,
+      "width": 90,
+      "depth": 98,
+      "jitterZ": 12,
+      "height": 18
+    },
+    {
+      "type": "pier",
+      "x": -44,
+      "z": 8,
+      "width": 0,
+      "depth": 0
+    },
+    {
+      "type": "pier",
+      "x": 44,
+      "z": 8,
+      "width": 0,
+      "depth": 0
+    },
+    {
+      "type": "danger_zone",
+      "x": 72,
+      "z": -124,
+      "width": 0,
+      "depth": 0
+    },
+    {
+      "type": "rock",
+      "x": 132,
+      "z": -67,
+      "width": 0,
+      "depth": 0
+    },
+    {
+      "type": "shoal",
+      "x": -68,
+      "z": 84,
+      "width": 0,
+      "depth": 0
+    }
+  ]
+}

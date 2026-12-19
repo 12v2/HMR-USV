@@ -1,0 +1,192 @@
+{
+  "id": "S02",
+  "version": 1,
+  "seed": 28102,
+  "areaMeters": 400,
+  "difficulty": "Medium",
+  "distribution": "corridor",
+  "targetCount": 6,
+  "targetMotion": "stationary",
+  "minTargetDistance": 42,
+  "maxTargetDistance": 364,
+  "scatterHalfWidth": 111,
+  "scatterHalfDepth": 185,
+  "scatterCount": 7,
+  "scatterTypes": [
+    "mooring",
+    "barrel",
+    "driftwood",
+    "floating_container"
+  ],
+  "laneSpacing": 32,
+  "startZ": -190,
+  "speed": 5,
+  "hullRadius": 3,
+  "clearance": 1,
+  "weather": "clear",
+  "light": "day",
+  "seaState": "moderate",
+  "sunIntensity": 1.15,
+  "waveWeight": 0.35,
+  "visibilityMeters": 1200,
+  "pieces": [
+    {
+      "type": "shoreline",
+      "x": -160,
+      "z": 0,
+      "width": 80,
+      "depth": 399
+    },
+    {
+      "type": "shoreline",
+      "x": 160,
+      "z": 0,
+      "width": 80,
+      "depth": 399
+    },
+    {
+      "type": "quay",
+      "x": -91,
+      "z": -116,
+      "width": 58,
+      "depth": 15,
+      "jitterZ": 3
+    },
+    {
+      "type": "usv",
+      "x": -82,
+      "z": -98,
+      "width": 0,
+      "depth": 0,
+      "heading": 90,
+      "instanceId": "harbor-berthed-0"
+    },
+    {
+      "type": "mooring",
+      "x": -64,
+      "z": -99,
+      "width": 0,
+      "depth": 0
+    },
+    {
+      "type": "quay",
+      "x": -91,
+      "z": -36,
+      "width": 58,
+      "depth": 15,
+      "jitterZ": 3
+    },
+    {
+      "type": "usv",
+      "x": -82,
+      "z": -18,
+      "width": 0,
+      "depth": 0,
+      "heading": 90,
+      "instanceId": "harbor-berthed-1"
+    },
+    {
+      "type": "mooring",
+      "x": -64,
+      "z": -19,
+      "width": 0,
+      "depth": 0
+    },
+    {
+      "type": "quay",
+      "x": -91,
+      "z": 44,
+      "width": 58,
+      "depth": 15,
+      "jitterZ": 3
+    },
+    {
+      "type": "usv",
+      "x": -82,
+      "z": 62,
+      "width": 0,
+      "depth": 0,
+      "heading": 90,
+      "instanceId": "harbor-berthed-2"
+    },
+    {
+      "type": "mooring",
+      "x": -64,
+      "z": 61,
+      "width": 0,
+      "depth": 0
+    },
+    {
+      "type": "quay",
+      "x": -91,
+      "z": 124,
+      "width": 58,
+      "depth": 15,
+      "jitterZ": 3
+    },
+    {
+      "type": "usv",
+      "x": -82,
+      "z": 142,
+      "width": 0,
+      "depth": 0,
+      "heading": 90,
+      "instanceId": "harbor-berthed-3"
+    },
+    {
+      "type": "mooring",
+      "x": -64,
+      "z": 141,
+      "width": 0,
+      "depth": 0
+    },
+    {
+      "type": "quay",
+      "x": 104,
+      "z": -106,
+      "width": 32,
+      "depth": 54,
+      "jitterZ": 6
+    },
+    {
+      "type": "usv",
+      "x": 82,
+      "z": -106,
+      "width": 0,
+      "depth": 0,
+      "heading": 180
+    },
+    {
+      "type": "quay",
+      "x": 104,
+      "z": 2,
+      "width": 32,
+      "depth": 54,
+      "jitterZ": 6
+    },
+    {
+      "type": "usv",
+      "x": 82,
+      "z": 2,
+      "width": 0,
+      "depth": 0,
+      "heading": 180
+    },
+    {
+      "type": "quay",
+      "x": 104,
+      "z": 110,
+      "width": 32,
+      "depth": 54,
+      "jitterZ": 6
+    },
+    {
+      "type": "usv",
+      "x": 82,
+      "z": 110,
+      "width": 0,
+      "depth": 0,
+      "heading": 180
+    }
+  ]
+}

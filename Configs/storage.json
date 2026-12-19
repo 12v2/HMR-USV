@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "root": "E:/HMR_USV",
+  "raw": "02_Raw_Data",
+  "datasets": "03_Dataset",
+  "roles": "04_Role_Datasets",
+  "annotations": "05_Annotations",
+  "experiments": "06_Experiments",
+  "models": "07_Models",
+  "versions": {
+    "V1": "V1",
+    "V1.2": "V1.2",
+    "V1.3": "V1.3/MaritimeV13"
+  },
+  "roleVersion": "V1.3",
+  "legacyRoles": "Phase2",
+  "annotationVersion": "V1.3"
+}

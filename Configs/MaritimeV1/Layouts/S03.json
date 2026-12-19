@@ -1,0 +1,163 @@
+{
+  "id": "S03",
+  "version": 1,
+  "seed": 39480,
+  "areaMeters": 310,
+  "difficulty": "Medium",
+  "distribution": "corridor",
+  "targetCount": 0,
+  "targetMotion": "dynamic_traffic",
+  "minTargetDistance": 42,
+  "maxTargetDistance": 364,
+  "scatterHalfWidth": 111,
+  "scatterHalfDepth": 185,
+  "scatterCount": 0,
+  "scatterTypes": [
+    "rock"
+  ],
+  "laneSpacing": 16,
+  "startZ": -68,
+  "speed": 3.2,
+  "hullRadius": 3,
+  "clearance": 1,
+  "weather": "haze",
+  "light": "dawn",
+  "seaState": "light",
+  "sunIntensity": 0.83,
+  "waveWeight": 0.18,
+  "visibilityMeters": 295,
+  "pieces": [
+    {
+      "type": "shoreline",
+      "x": -118,
+      "z": -27,
+      "width": 66,
+      "depth": 210,
+      "height": 5,
+      "heading": 0,
+      "jitterX": 0,
+      "jitterZ": 0
+    },
+    {
+      "type": "shoreline",
+      "x": 114,
+      "z": 6,
+      "width": 64,
+      "depth": 246,
+      "height": 5,
+      "heading": 0,
+      "jitterX": 0,
+      "jitterZ": 0
+    },
+    {
+      "type": "shoreline",
+      "x": -11,
+      "z": 129,
+      "width": 174,
+      "depth": 30,
+      "height": 5,
+      "heading": 0,
+      "jitterX": 0,
+      "jitterZ": 0
+    },
+    {
+      "type": "quay",
+      "x": -73,
+      "z": 8,
+      "width": 19,
+      "depth": 151,
+      "height": 10,
+      "heading": 0,
+      "jitterX": 0,
+      "jitterZ": 0
+    },
+    {
+      "type": "aquaculture",
+      "x": 55,
+      "z": -23,
+      "width": 22,
+      "depth": 24,
+      "height": 2,
+      "heading": 0,
+      "jitterX": 0,
+      "jitterZ": 0
+    },
+    {
+      "type": "fishing_net",
+      "x": 52,
+      "z": 22,
+      "width": 22,
+      "depth": 4,
+      "height": 2,
+      "heading": 0,
+      "jitterX": 0,
+      "jitterZ": 0
+    },
+    {
+      "type": "breakwater",
+      "x": 22,
+      "z": 90,
+      "width": 9,
+      "depth": 65,
+      "height": 6,
+      "heading": 90,
+      "jitterX": 0,
+      "jitterZ": 0
+    },
+    {
+      "type": "mooring",
+      "x": -45,
+      "z": -30,
+      "width": 0,
+      "depth": 0,
+      "height": 0,
+      "heading": 0,
+      "jitterX": 0,
+      "jitterZ": 0
+    },
+    {
+      "type": "channel_buoy",
+      "x": -29,
+      "z": -44,
+      "width": 0,
+      "depth": 0,
+      "height": 0,
+      "heading": 0,
+      "jitterX": 0,
+      "jitterZ": 0
+    },
+    {
+      "type": "warning_buoy",
+      "x": 29,
+      "z": -44,
+      "width": 0,
+      "depth": 0,
+      "height": 0,
+      "heading": 0,
+      "jitterX": 0,
+      "jitterZ": 0
+    },
+    {
+      "type": "channel_buoy",
+      "x": -29,
+      "z": 25,
+      "width": 0,
+      "depth": 0,
+      "height": 0,
+      "heading": 0,
+      "jitterX": 0,
+      "jitterZ": 0
+    },
+    {
+      "type": "warning_buoy",
+      "x": 29,
+      "z": 25,
+      "width": 0,
+      "depth": 0,
+      "height": 0,
+      "heading": 0,
+      "jitterX": 0,
+      "jitterZ": 0
+    }
+  ]
+}

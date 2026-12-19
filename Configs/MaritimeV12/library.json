@@ -1,0 +1,535 @@
+{
+  "entries": [
+    {
+      "type": "ContainerShip",
+      "visual": "mesh-containership",
+      "hull": "envelope-containership",
+      "drive": "physics-containership"
+    },
+    {
+      "type": "MerchantShip",
+      "visual": "mesh-merchantship",
+      "hull": "envelope-merchantship",
+      "drive": "physics-merchantship"
+    },
+    {
+      "type": "OilTanker",
+      "visual": "mesh-oiltanker",
+      "hull": "envelope-oiltanker",
+      "drive": "physics-oiltanker"
+    },
+    {
+      "type": "FishingBoat",
+      "visual": "mesh-fishingboat",
+      "hull": "envelope-fishingboat",
+      "drive": "physics-fishingboat"
+    },
+    {
+      "type": "SpeedBoat",
+      "visual": "mesh-speedboat",
+      "hull": "envelope-speedboat",
+      "drive": "physics-speedboat"
+    },
+    {
+      "type": "PatrolBoat",
+      "visual": "mesh-patrolboat",
+      "hull": "envelope-patrolboat",
+      "drive": "physics-patrolboat"
+    },
+    {
+      "type": "WorkBoat",
+      "visual": "mesh-workboat",
+      "hull": "envelope-workboat",
+      "drive": "physics-workboat"
+    },
+    {
+      "type": "DriftingContainer",
+      "visual": "mesh-driftingcontainer",
+      "hull": "envelope-driftingcontainer",
+      "drive": "physics-driftingcontainer"
+    },
+    {
+      "type": "DriftingTimber",
+      "visual": "mesh-driftingtimber",
+      "hull": "envelope-driftingtimber",
+      "drive": "physics-driftingtimber"
+    },
+    {
+      "type": "DriftingWaste",
+      "visual": "mesh-driftingwaste",
+      "hull": "envelope-driftingwaste",
+      "drive": "physics-driftingwaste"
+    },
+    {
+      "type": "RowBoat",
+      "visual": "mesh-rowboat",
+      "hull": "envelope-rowboat",
+      "drive": "physics-rowboat"
+    },
+    {
+      "type": "LargeContainer",
+      "visual": "mesh-largecontainer",
+      "hull": "envelope-largecontainer",
+      "drive": "physics-largecontainer"
+    },
+    {
+      "type": "BulkCargo",
+      "visual": "mesh-bulkcargo",
+      "hull": "envelope-bulkcargo",
+      "drive": "physics-bulkcargo"
+    },
+    {
+      "type": "Trawler",
+      "visual": "mesh-trawler",
+      "hull": "envelope-trawler",
+      "drive": "physics-trawler"
+    },
+    {
+      "type": "Tug",
+      "visual": "mesh-tug",
+      "hull": "envelope-tug",
+      "drive": "physics-tug"
+    },
+    {
+      "type": "WaterTaxi",
+      "visual": "mesh-watertaxi",
+      "hull": "envelope-watertaxi",
+      "drive": "physics-watertaxi"
+    },
+    {
+      "type": "Rescue",
+      "visual": "mesh-rescue",
+      "hull": "envelope-rescue",
+      "drive": "physics-rescue"
+    },
+    {
+      "type": "Passenger",
+      "visual": "mesh-passenger",
+      "hull": "envelope-passenger",
+      "drive": "physics-passenger"
+    },
+    {
+      "type": "Yacht",
+      "visual": "mesh-yacht",
+      "hull": "envelope-yacht",
+      "drive": "physics-yacht"
+    },
+    {
+      "type": "HarborService",
+      "visual": "mesh-harborservice",
+      "hull": "envelope-harborservice",
+      "drive": "physics-harborservice"
+    },
+    {
+      "type": "CrewTransfer",
+      "visual": "mesh-crewtransfer",
+      "hull": "envelope-crewtransfer",
+      "drive": "physics-crewtransfer"
+    }
+  ],
+  "visuals": [
+    {
+      "id": "mesh-containership",
+      "mesh": "library/ship-cargo-a",
+      "appearance": "container_vessel",
+      "width": 12,
+      "length": 39,
+      "height": 11
+    },
+    {
+      "id": "mesh-merchantship",
+      "mesh": "library/ship-cargo-c",
+      "appearance": "cargo_vessel",
+      "width": 10,
+      "length": 33,
+      "height": 9
+    },
+    {
+      "id": "mesh-oiltanker",
+      "mesh": "library/product-tanker",
+      "appearance": "product_tanker",
+      "width": 9,
+      "length": 48,
+      "height": 10
+    },
+    {
+      "id": "mesh-fishingboat",
+      "mesh": "library/boat-fishing-small",
+      "appearance": "fishing_boat",
+      "width": 4,
+      "length": 10,
+      "height": 4.6
+    },
+    {
+      "id": "mesh-speedboat",
+      "mesh": "library/boat-speed-j",
+      "appearance": "speedboat",
+      "width": 2.5,
+      "length": 7,
+      "height": 2.2
+    },
+    {
+      "id": "mesh-patrolboat",
+      "mesh": "library/boat-speed-g",
+      "appearance": "motorboat",
+      "width": 3,
+      "length": 8.5,
+      "height": 2.8
+    },
+    {
+      "id": "mesh-workboat",
+      "mesh": "library/boat-tug-b",
+      "appearance": "tugboat",
+      "width": 5,
+      "length": 12,
+      "height": 6
+    },
+    {
+      "id": "mesh-driftingcontainer",
+      "mesh": "library/cargo-container-a",
+      "appearance": "container",
+      "width": 2.5,
+      "length": 6,
+      "height": 2.5
+    },
+    {
+      "id": "mesh-driftingtimber",
+      "mesh": "library/log_large",
+      "appearance": "log",
+      "width": 1,
+      "length": 4,
+      "height": 0.8
+    },
+    {
+      "id": "mesh-driftingwaste",
+      "mesh": "debris",
+      "appearance": "debris_proxy",
+      "width": 2,
+      "length": 2,
+      "height": 0.55
+    },
+    {
+      "id": "mesh-rowboat",
+      "mesh": "library/boat-row-small",
+      "appearance": "rowboat",
+      "width": 1.7,
+      "length": 4,
+      "height": 1.1
+    },
+    {
+      "id": "mesh-largecontainer",
+      "mesh": "library/v12-container-ship",
+      "appearance": "feeder_container",
+      "width": 16,
+      "length": 102,
+      "height": 25
+    },
+    {
+      "id": "mesh-bulkcargo",
+      "mesh": "library/ship-cargo-b",
+      "appearance": "cargo_hold_proxy",
+      "width": 9,
+      "length": 31,
+      "height": 10
+    },
+    {
+      "id": "mesh-trawler",
+      "mesh": "library/v12-fishing-trawler",
+      "appearance": "stern_trawler",
+      "width": 6.8,
+      "length": 20,
+      "height": 11
+    },
+    {
+      "id": "mesh-tug",
+      "mesh": "library/v12-proc-vehicle-ship-harbour-tug",
+      "appearance": "harbour_tug",
+      "width": 7.5,
+      "length": 19,
+      "height": 10
+    },
+    {
+      "id": "mesh-watertaxi",
+      "mesh": "library/v12-proc-vehicle-hydrofoil-ferry",
+      "appearance": "hydrofoil_ferry",
+      "width": 4.3,
+      "length": 19,
+      "height": 4.8
+    },
+    {
+      "id": "mesh-rescue",
+      "mesh": "library/v12-rigid-inflatable-boat",
+      "appearance": "rigid_inflatable",
+      "width": 3.1,
+      "length": 9.5,
+      "height": 4.7
+    },
+    {
+      "id": "mesh-passenger",
+      "mesh": "library/ship-ocean-liner",
+      "appearance": "passenger_ship",
+      "width": 12,
+      "length": 49,
+      "height": 18
+    },
+    {
+      "id": "mesh-yacht",
+      "mesh": "library/v12-sailing-yacht",
+      "appearance": "sailing_yacht",
+      "width": 4.2,
+      "length": 14.7,
+      "height": 22
+    },
+    {
+      "id": "mesh-harborservice",
+      "mesh": "library/boat-tow-a",
+      "appearance": "towboat",
+      "width": 4,
+      "length": 10,
+      "height": 4.7
+    },
+    {
+      "id": "mesh-crewtransfer",
+      "mesh": "library/boat-speed-b",
+      "appearance": "motor_launch",
+      "width": 2.75,
+      "length": 7.8,
+      "height": 2.4
+    }
+  ],
+  "hulls": [
+    {
+      "id": "envelope-containership",
+      "width": 12,
+      "length": 39
+    },
+    {
+      "id": "envelope-merchantship",
+      "width": 10,
+      "length": 33
+    },
+    {
+      "id": "envelope-oiltanker",
+      "width": 9,
+      "length": 48
+    },
+    {
+      "id": "envelope-fishingboat",
+      "width": 4,
+      "length": 10
+    },
+    {
+      "id": "envelope-speedboat",
+      "width": 2.5,
+      "length": 7
+    },
+    {
+      "id": "envelope-patrolboat",
+      "width": 3,
+      "length": 8.5
+    },
+    {
+      "id": "envelope-workboat",
+      "width": 5,
+      "length": 12
+    },
+    {
+      "id": "envelope-driftingcontainer",
+      "width": 2.5,
+      "length": 6
+    },
+    {
+      "id": "envelope-driftingtimber",
+      "width": 1,
+      "length": 4
+    },
+    {
+      "id": "envelope-driftingwaste",
+      "width": 2,
+      "length": 2
+    },
+    {
+      "id": "envelope-rowboat",
+      "width": 1.7,
+      "length": 4
+    },
+    {
+      "id": "envelope-largecontainer",
+      "width": 16,
+      "length": 102
+    },
+    {
+      "id": "envelope-bulkcargo",
+      "width": 9,
+      "length": 31
+    },
+    {
+      "id": "envelope-trawler",
+      "width": 6.8,
+      "length": 20
+    },
+    {
+      "id": "envelope-tug",
+      "width": 7.5,
+      "length": 19
+    },
+    {
+      "id": "envelope-watertaxi",
+      "width": 4.3,
+      "length": 19
+    },
+    {
+      "id": "envelope-rescue",
+      "width": 3.1,
+      "length": 9.5
+    },
+    {
+      "id": "envelope-passenger",
+      "width": 12,
+      "length": 49
+    },
+    {
+      "id": "envelope-yacht",
+      "width": 4.2,
+      "length": 14.7
+    },
+    {
+      "id": "envelope-harborservice",
+      "width": 4,
+      "length": 10
+    },
+    {
+      "id": "envelope-crewtransfer",
+      "width": 2.75,
+      "length": 7.8
+    }
+  ],
+  "drives": [
+    {
+      "id": "physics-containership",
+      "maxSpeed": 5,
+      "acceleration": 0.45,
+      "maxTurnDeg": 6
+    },
+    {
+      "id": "physics-merchantship",
+      "maxSpeed": 5,
+      "acceleration": 0.5,
+      "maxTurnDeg": 7
+    },
+    {
+      "id": "physics-oiltanker",
+      "maxSpeed": 4,
+      "acceleration": 0.35,
+      "maxTurnDeg": 4
+    },
+    {
+      "id": "physics-fishingboat",
+      "maxSpeed": 5,
+      "acceleration": 1,
+      "maxTurnDeg": 24
+    },
+    {
+      "id": "physics-speedboat",
+      "maxSpeed": 9,
+      "acceleration": 2.3,
+      "maxTurnDeg": 34
+    },
+    {
+      "id": "physics-patrolboat",
+      "maxSpeed": 7,
+      "acceleration": 1.5,
+      "maxTurnDeg": 28
+    },
+    {
+      "id": "physics-workboat",
+      "maxSpeed": 4,
+      "acceleration": 0.8,
+      "maxTurnDeg": 19
+    },
+    {
+      "id": "physics-driftingcontainer",
+      "maxSpeed": 1,
+      "acceleration": 0.8,
+      "maxTurnDeg": 35
+    },
+    {
+      "id": "physics-driftingtimber",
+      "maxSpeed": 1,
+      "acceleration": 1,
+      "maxTurnDeg": 35
+    },
+    {
+      "id": "physics-driftingwaste",
+      "maxSpeed": 1,
+      "acceleration": 1,
+      "maxTurnDeg": 32
+    },
+    {
+      "id": "physics-rowboat",
+      "maxSpeed": 2,
+      "acceleration": 0.6,
+      "maxTurnDeg": 21
+    },
+    {
+      "id": "physics-largecontainer",
+      "maxSpeed": 6,
+      "acceleration": 0.4,
+      "maxTurnDeg": 5
+    },
+    {
+      "id": "physics-bulkcargo",
+      "maxSpeed": 4,
+      "acceleration": 0.55,
+      "maxTurnDeg": 7
+    },
+    {
+      "id": "physics-trawler",
+      "maxSpeed": 4.8,
+      "acceleration": 0.82,
+      "maxTurnDeg": 14
+    },
+    {
+      "id": "physics-tug",
+      "maxSpeed": 4,
+      "acceleration": 0.75,
+      "maxTurnDeg": 16
+    },
+    {
+      "id": "physics-watertaxi",
+      "maxSpeed": 8,
+      "acceleration": 1.5,
+      "maxTurnDeg": 18
+    },
+    {
+      "id": "physics-rescue",
+      "maxSpeed": 8,
+      "acceleration": 2,
+      "maxTurnDeg": 35
+    },
+    {
+      "id": "physics-passenger",
+      "maxSpeed": 5,
+      "acceleration": 0.54,
+      "maxTurnDeg": 6
+    },
+    {
+      "id": "physics-yacht",
+      "maxSpeed": 4,
+      "acceleration": 0.64,
+      "maxTurnDeg": 12
+    },
+    {
+      "id": "physics-harborservice",
+      "maxSpeed": 4,
+      "acceleration": 0.8,
+      "maxTurnDeg": 21
+    },
+    {
+      "id": "physics-crewtransfer",
+      "maxSpeed": 6,
+      "acceleration": 1.6,
+      "maxTurnDeg": 24
+    }
+  ]
+}

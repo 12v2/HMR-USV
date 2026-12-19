@@ -1,0 +1,119 @@
+{
+  "id": "S01",
+  "version": 1,
+  "seed": 23642,
+  "areaMeters": 680,
+  "difficulty": "Easy",
+  "distribution": "corridor",
+  "targetCount": 0,
+  "targetMotion": "dynamic_traffic",
+  "minTargetDistance": 42,
+  "maxTargetDistance": 364,
+  "scatterHalfWidth": 111,
+  "scatterHalfDepth": 185,
+  "scatterCount": 0,
+  "scatterTypes": [
+    "rock"
+  ],
+  "laneSpacing": 24,
+  "startZ": -81,
+  "speed": 3.2,
+  "hullRadius": 3,
+  "clearance": 1,
+  "weather": "clear",
+  "light": "noon",
+  "seaState": "light",
+  "sunIntensity": 1.05,
+  "waveWeight": 0.26,
+  "visibilityMeters": 1600,
+  "pieces": [
+    {
+      "type": "channel_buoy",
+      "x": -166,
+      "z": -80,
+      "width": 0,
+      "depth": 0,
+      "height": 0,
+      "heading": 0,
+      "jitterX": 0,
+      "jitterZ": 0
+    },
+    {
+      "type": "warning_buoy",
+      "x": 166,
+      "z": -80,
+      "width": 0,
+      "depth": 0,
+      "height": 0,
+      "heading": 0,
+      "jitterX": 0,
+      "jitterZ": 0
+    },
+    {
+      "type": "channel_buoy",
+      "x": -166,
+      "z": 65,
+      "width": 0,
+      "depth": 0,
+      "height": 0,
+      "heading": 0,
+      "jitterX": 0,
+      "jitterZ": 0
+    },
+    {
+      "type": "warning_buoy",
+      "x": 166,
+      "z": 65,
+      "width": 0,
+      "depth": 0,
+      "height": 0,
+      "heading": 0,
+      "jitterX": 0,
+      "jitterZ": 0
+    },
+    {
+      "type": "channel_buoy",
+      "x": -166,
+      "z": 205,
+      "width": 0,
+      "depth": 0,
+      "height": 0,
+      "heading": 0,
+      "jitterX": 0,
+      "jitterZ": 0
+    },
+    {
+      "type": "warning_buoy",
+      "x": 166,
+      "z": 205,
+      "width": 0,
+      "depth": 0,
+      "height": 0,
+      "heading": 0,
+      "jitterX": 0,
+      "jitterZ": 0
+    },
+    {
+      "type": "warning_buoy",
+      "x": -130,
+      "z": 38,
+      "width": 0,
+      "depth": 0,
+      "height": 0,
+      "heading": 0,
+      "jitterX": 0,
+      "jitterZ": 0
+    },
+    {
+      "type": "channel_buoy",
+      "x": 130,
+      "z": 32,
+      "width": 0,
+      "depth": 0,
+      "height": 0,
+      "heading": 0,
+      "jitterX": 0,
+      "jitterZ": 0
+    }
+  ]
+}

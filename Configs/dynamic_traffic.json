@@ -1,0 +1,460 @@
+{
+  "version": 1,
+  "current": {
+    "x": 0.36,
+    "y": 0.12
+  },
+  "rules": {
+    "buffer": 1.1,
+    "range": 145,
+    "positionSigma": 0.025,
+    "velocitySigma": 0.025,
+    "criticalSeconds": 3,
+    "highSeconds": 8,
+    "lookahead": 14,
+    "cooldown": 6,
+    "blockedSeconds": 3,
+    "turnDeg": 34,
+    "slowFraction": 0.48,
+    "nearMargin": 1,
+    "decisionHz": 5,
+    "preferStarboard": true,
+    "horizons": [
+      1,
+      3,
+      5,
+      10,
+      15,
+      20
+    ]
+  },
+  "types": [
+    {
+      "obstacle_type": "CommercialShip",
+      "length": 13,
+      "width": 4,
+      "maxSpeed": 4,
+      "acceleration": 0.55,
+      "maxTurnDeg": 5,
+      "visual_asset": "wamv",
+      "collision_profile": "circumscribed_disk"
+    },
+    {
+      "obstacle_type": "FishingBoat",
+      "length": 7,
+      "width": 3,
+      "maxSpeed": 4,
+      "acceleration": 1,
+      "maxTurnDeg": 13,
+      "visual_asset": "wamv",
+      "collision_profile": "circumscribed_disk"
+    },
+    {
+      "obstacle_type": "SpeedBoat",
+      "length": 4.5,
+      "width": 1.8,
+      "maxSpeed": 9,
+      "acceleration": 2.7,
+      "maxTurnDeg": 36,
+      "visual_asset": "wamv",
+      "collision_profile": "circumscribed_disk"
+    },
+    {
+      "obstacle_type": "WorkBoat",
+      "length": 6,
+      "width": 2.6,
+      "maxSpeed": 5,
+      "acceleration": 1,
+      "maxTurnDeg": 15,
+      "visual_asset": "wamv",
+      "collision_profile": "circumscribed_disk"
+    },
+    {
+      "obstacle_type": "PatrolBoat",
+      "length": 6.8,
+      "width": 2.3,
+      "maxSpeed": 7,
+      "acceleration": 1.7,
+      "maxTurnDeg": 24,
+      "visual_asset": "wamv",
+      "collision_profile": "circumscribed_disk"
+    },
+    {
+      "obstacle_type": "FloatingDebris",
+      "length": 1.4,
+      "width": 1,
+      "maxSpeed": 0.9,
+      "acceleration": 0.4,
+      "maxTurnDeg": 30,
+      "visual_asset": "debris",
+      "collision_profile": "circumscribed_disk"
+    },
+    {
+      "obstacle_type": "DriftingContainer",
+      "length": 5,
+      "width": 2.3,
+      "maxSpeed": 1.2,
+      "acceleration": 0.5,
+      "maxTurnDeg": 25,
+      "visual_asset": "container",
+      "collision_profile": "circumscribed_disk"
+    },
+    {
+      "obstacle_type": "OtherUSV",
+      "length": 5.2,
+      "width": 2.6,
+      "maxSpeed": 6,
+      "acceleration": 1.2,
+      "maxTurnDeg": 20,
+      "visual_asset": "wamv",
+      "collision_profile": "circumscribed_disk"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "D01",
+      "map": "S01",
+      "obstacles": [
+        {
+          "type": "FishingBoat",
+          "x": -103,
+          "z": -137,
+          "heading": 90,
+          "speed": 2.9,
+          "mode": "StraightMotion"
+        },
+        {
+          "type": "FloatingDebris",
+          "x": 23,
+          "z": -166,
+          "heading": 0,
+          "speed": 0,
+          "mode": "Stationary",
+          "variantFrom": 1
+        },
+        {
+          "type": "FloatingDebris",
+          "x": -24,
+          "z": -64,
+          "heading": 82,
+          "speed": 0.3,
+          "mode": "DriftMotion",
+          "variantFrom": 2
+        }
+      ]
+    },
+    {
+      "id": "D02",
+      "map": "S01",
+      "obstacles": [
+        {
+          "type": "OtherUSV",
+          "x": -73,
+          "z": -105,
+          "heading": 180,
+          "speed": 2.5,
+          "mode": "StraightMotion"
+        },
+        {
+          "type": "PatrolBoat",
+          "x": 71,
+          "z": -88,
+          "heading": 180,
+          "speed": 3,
+          "mode": "StraightMotion"
+        },
+        {
+          "type": "FloatingDebris",
+          "x": 23,
+          "z": -166,
+          "heading": 0,
+          "speed": 0,
+          "mode": "Stationary",
+          "variantFrom": 1
+        },
+        {
+          "type": "FloatingDebris",
+          "x": -24,
+          "z": -64,
+          "heading": 82,
+          "speed": 0.3,
+          "mode": "DriftMotion",
+          "variantFrom": 2
+        }
+      ]
+    },
+    {
+      "id": "D03",
+      "map": "S01",
+      "obstacles": [
+        {
+          "type": "WorkBoat",
+          "x": -74,
+          "z": -150,
+          "heading": 1,
+          "speed": 1.8,
+          "mode": "StraightMotion"
+        },
+        {
+          "type": "DriftingContainer",
+          "x": 67,
+          "z": -94,
+          "heading": 90,
+          "speed": 0.3,
+          "mode": "DriftMotion"
+        },
+        {
+          "type": "FloatingDebris",
+          "x": 23,
+          "z": -166,
+          "heading": 0,
+          "speed": 0,
+          "mode": "Stationary",
+          "variantFrom": 1
+        },
+        {
+          "type": "FloatingDebris",
+          "x": -24,
+          "z": -64,
+          "heading": 82,
+          "speed": 0.3,
+          "mode": "DriftMotion",
+          "variantFrom": 2
+        }
+      ]
+    },
+    {
+      "id": "D04",
+      "map": "S02",
+      "obstacles": [
+        {
+          "type": "FishingBoat",
+          "x": -53,
+          "z": -127,
+          "heading": 90,
+          "speed": 2,
+          "mode": "StraightMotion"
+        },
+        {
+          "type": "WorkBoat",
+          "x": 53,
+          "z": -154,
+          "heading": 270,
+          "speed": 2.7,
+          "mode": "StraightMotion"
+        },
+        {
+          "type": "SpeedBoat",
+          "x": -19,
+          "z": -82,
+          "heading": 90,
+          "speed": 2,
+          "mode": "WaypointMotion",
+          "points": [
+            {
+              "x": 28,
+              "y": -82
+            },
+            {
+              "x": 40,
+              "y": -54
+            }
+          ]
+        },
+        {
+          "type": "FloatingDebris",
+          "x": 23,
+          "z": -166,
+          "heading": 0,
+          "speed": 0,
+          "mode": "Stationary",
+          "variantFrom": 1
+        },
+        {
+          "type": "FloatingDebris",
+          "x": -24,
+          "z": -64,
+          "heading": 82,
+          "speed": 0.3,
+          "mode": "DriftMotion",
+          "variantFrom": 2
+        }
+      ]
+    },
+    {
+      "id": "D05",
+      "map": "S01",
+      "obstacles": [
+        {
+          "type": "SpeedBoat",
+          "x": -106,
+          "z": -164,
+          "heading": 0,
+          "speed": 3,
+          "mode": "VariableSpeed",
+          "changeAt": 3,
+          "newHeading": 83,
+          "newSpeed": 5.8
+        },
+        {
+          "type": "FloatingDebris",
+          "x": 23,
+          "z": -166,
+          "heading": 0,
+          "speed": 0,
+          "mode": "Stationary",
+          "variantFrom": 1
+        },
+        {
+          "type": "FloatingDebris",
+          "x": -24,
+          "z": -64,
+          "heading": 82,
+          "speed": 0.3,
+          "mode": "DriftMotion",
+          "variantFrom": 2
+        }
+      ]
+    },
+    {
+      "id": "D06",
+      "map": "S01",
+      "obstacles": [
+        {
+          "type": "SpeedBoat",
+          "x": 98,
+          "z": -147,
+          "heading": 270,
+          "speed": 0.4,
+          "mode": "VariableSpeed",
+          "changeAt": 3,
+          "newHeading": 270,
+          "newSpeed": 7
+        },
+        {
+          "type": "FloatingDebris",
+          "x": -72,
+          "z": -119,
+          "heading": 90,
+          "speed": 0.3,
+          "mode": "DriftMotion"
+        },
+        {
+          "type": "FloatingDebris",
+          "x": 23,
+          "z": -166,
+          "heading": 0,
+          "speed": 0,
+          "mode": "Stationary",
+          "variantFrom": 1
+        },
+        {
+          "type": "FloatingDebris",
+          "x": -24,
+          "z": -64,
+          "heading": 82,
+          "speed": 0.3,
+          "mode": "DriftMotion",
+          "variantFrom": 2
+        }
+      ]
+    },
+    {
+      "id": "D07",
+      "map": "S04",
+      "obstacles": [
+        {
+          "type": "OtherUSV",
+          "x": -13,
+          "z": -82,
+          "heading": 180,
+          "speed": 2.3,
+          "mode": "StraightMotion"
+        },
+        {
+          "type": "FloatingDebris",
+          "x": 7,
+          "z": -133,
+          "heading": 0,
+          "speed": 0,
+          "mode": "Stationary",
+          "variantFrom": 1
+        },
+        {
+          "type": "FloatingDebris",
+          "x": -7,
+          "z": -81,
+          "heading": 82,
+          "speed": 0.3,
+          "mode": "DriftMotion",
+          "variantFrom": 2
+        }
+      ]
+    },
+    {
+      "id": "D08",
+      "map": "S01",
+      "obstacles": [
+        {
+          "type": "CommercialShip",
+          "x": -111,
+          "z": -127,
+          "heading": 90,
+          "speed": 3,
+          "mode": "StraightMotion"
+        },
+        {
+          "type": "FishingBoat",
+          "x": -2,
+          "z": -123,
+          "heading": 180,
+          "speed": 2,
+          "mode": "StraightMotion"
+        },
+        {
+          "type": "PatrolBoat",
+          "x": 105,
+          "z": -143,
+          "heading": 270,
+          "speed": 3.8,
+          "mode": "StraightMotion"
+        },
+        {
+          "type": "WorkBoat",
+          "x": 42,
+          "z": -102,
+          "heading": 135,
+          "speed": 1.9,
+          "mode": "ConstantTurn",
+          "turnDeg": 4
+        },
+        {
+          "type": "OtherUSV",
+          "x": -41,
+          "z": -91,
+          "heading": 180,
+          "speed": 2,
+          "mode": "RandomManeuver"
+        },
+        {
+          "type": "FloatingDebris",
+          "x": 23,
+          "z": -166,
+          "heading": 0,
+          "speed": 0,
+          "mode": "Stationary",
+          "variantFrom": 1
+        },
+        {
+          "type": "FloatingDebris",
+          "x": -24,
+          "z": -64,
+          "heading": 82,
+          "speed": 0.3,
+          "mode": "DriftMotion",
+          "variantFrom": 2
+        }
+      ]
+    }
+  ]
+}

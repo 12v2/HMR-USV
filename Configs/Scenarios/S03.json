@@ -1,0 +1,81 @@
+{
+  "id": "S03",
+  "version": 1,
+  "seed": 28103,
+  "areaMeters": 400,
+  "difficulty": "Hard",
+  "distribution": "clustered",
+  "targetCount": 6,
+  "targetMotion": "stationary",
+  "minTargetDistance": 48,
+  "maxTargetDistance": 357,
+  "scatterHalfWidth": 179,
+  "scatterHalfDepth": 176,
+  "scatterCount": 15,
+  "scatterTypes": [
+    "reef",
+    "rock",
+    "shoal",
+    "driftwood"
+  ],
+  "laneSpacing": 38,
+  "startZ": -190,
+  "speed": 5,
+  "hullRadius": 3,
+  "clearance": 1,
+  "weather": "clear",
+  "light": "day",
+  "seaState": "moderate",
+  "sunIntensity": 1.15,
+  "waveWeight": 0.35,
+  "visibilityMeters": 1200,
+  "pieces": [
+    {
+      "type": "island",
+      "x": -112,
+      "z": 45,
+      "width": 76,
+      "depth": 118,
+      "jitterZ": 20,
+      "height": 19
+    },
+    {
+      "type": "island",
+      "x": 107,
+      "z": -76,
+      "width": 70,
+      "depth": 98,
+      "jitterZ": 15,
+      "height": 15
+    },
+    {
+      "type": "island",
+      "x": 127,
+      "z": 105,
+      "width": 105,
+      "depth": 66,
+      "jitterX": 10
+    },
+    {
+      "type": "reef",
+      "x": -93,
+      "z": -62,
+      "width": 0,
+      "depth": 0
+    },
+    {
+      "type": "rock",
+      "x": 88,
+      "z": 44,
+      "width": 0,
+      "depth": 0
+    },
+    {
+      "type": "shoal",
+      "x": -118,
+      "z": -101,
+      "width": 0,
+      "depth": 0
+    }
+  ]
+}

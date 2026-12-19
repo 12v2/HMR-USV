@@ -1,0 +1,41 @@
+{
+  "id": "S07",
+  "version": 1,
+  "seed": 28107,
+  "areaMeters": 440,
+  "difficulty": "Extreme",
+  "distribution": "uniform",
+  "targetCount": 6,
+  "targetMotion": "stationary",
+  "minTargetDistance": 66,
+  "maxTargetDistance": 390,
+  "scatterHalfWidth": 180,
+  "scatterHalfDepth": 199,
+  "scatterCount": 12,
+  "scatterTypes": [
+    "rock",
+    "driftwood",
+    "barrel",
+    "usv"
+  ],
+  "laneSpacing": 43,
+  "startZ": -190,
+  "speed": 5,
+  "hullRadius": 3,
+  "clearance": 1,
+  "weather": "overcast",
+  "light": "dim",
+  "seaState": "rough",
+  "sunIntensity": 0.58,
+  "waveWeight": 0.86,
+  "visibilityMeters": 118,
+  "pieces": [
+    {
+      "type": "low_visibility",
+      "x": -22,
+      "z": 55,
+      "width": 183,
+      "depth": 102
+    }
+  ]
+}

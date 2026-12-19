@@ -1,0 +1,252 @@
+{
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "sources": [
+    {
+      "title": "Watercraft Kit",
+      "author": "Kenney",
+      "url": "https://opengameart.org/content/watercraft-kit",
+      "license": "CC0-1.0",
+      "sha256": "149e303de27b7eeb7b6b6ae3471649175b6ff6ad8b8e4afc8fc4b47a6e2940bb",
+      "bytes": 1884801
+    },
+    {
+      "title": "City Kit Industrial",
+      "author": "Kenney",
+      "url": "https://opengameart.org/content/city-kit-industrial",
+      "license": "CC0-1.0",
+      "sha256": "5b381164e5760f3830a2dbee43b972deee38b2a695d091b56e238ab2910c96d2",
+      "bytes": 5045077
+    },
+    {
+      "title": "lighthouse",
+      "url": "https://tevy.dev/models/lighthouse",
+      "source": "https://tevy.dev/models/lighthouse/v2/lod2.glb",
+      "sha256": "debb098a37c28037857bc47c55865ef356b91997dba1df7782ef438ac37a11fc",
+      "license": "CC0-1.0",
+      "bytes": 205640,
+      "author": "tevy"
+    },
+    {
+      "title": "container-ship",
+      "url": "https://tevy.dev/models/container-ship",
+      "source": "https://tevy.dev/models/container-ship/v1/lod2.glb",
+      "sha256": "bb35e86d84e8002c14addacb46e7692b5291e4d9e8f47ad79f044f43a5716726",
+      "license": "CC0-1.0",
+      "bytes": 223032,
+      "author": "tevy"
+    },
+    {
+      "title": "fishing-trawler",
+      "url": "https://tevy.dev/models/fishing-trawler",
+      "source": "https://tevy.dev/models/fishing-trawler/v1/lod2.glb",
+      "sha256": "9545fc565a582a84db0b00069239ef12b6ee8c4dbd74765b0321974dc312d87a",
+      "license": "CC0-1.0",
+      "bytes": 246492,
+      "author": "tevy"
+    },
+    {
+      "title": "rigid-inflatable-boat",
+      "url": "https://tevy.dev/models/rigid-inflatable-boat",
+      "source": "https://tevy.dev/models/rigid-inflatable-boat/v1/lod2.glb",
+      "sha256": "6fc927996a7662a156b10de431429f63328c1a4eb0e8a8bd8f5f6024239bcb73",
+      "license": "CC0-1.0",
+      "bytes": 150792,
+      "author": "tevy"
+    },
+    {
+      "title": "sailing-yacht",
+      "url": "https://tevy.dev/models/sailing-yacht",
+      "source": "https://tevy.dev/models/sailing-yacht/v1/lod2.glb",
+      "sha256": "de90c60e63375b8c89082895ff9255d54636f9f981785d4c705945dcca21a57f",
+      "license": "CC0-1.0",
+      "bytes": 207244,
+      "author": "tevy"
+    },
+    {
+      "title": "harbour-crane",
+      "url": "https://tevy.dev/models/harbour-crane",
+      "source": "https://tevy.dev/models/harbour-crane/v2/lod2.glb",
+      "sha256": "12bfba21e5b662d480f06ba8555d1cdc7c71c500cf2f36dd76ce31be45947dc9",
+      "license": "CC0-1.0",
+      "bytes": 211144,
+      "author": "tevy"
+    },
+    {
+      "title": "proc-building-industry-offshore-platform",
+      "url": "https://factory.railisland.com/model/proc-building-industry-offshore-platform/",
+      "source": "https://factory.railisland.com/js/proc-building-industry-offshore-platform.js",
+      "sha256": "bc58acefeecce49c885dac5afa0e759531d460663a8f936545f3a84f50bbbd5b",
+      "license": "CC0-1.0",
+      "bytes": 52479,
+      "author": "Rail Island"
+    },
+    {
+      "title": "proc-preview-bridge-arch",
+      "url": "https://factory.railisland.com/model/proc-preview-bridge-arch/",
+      "source": "https://factory.railisland.com/js/proc-preview-bridge-arch.js",
+      "sha256": "759b889940bc7f6de775551191f36749901386d6afce2e5045cab3d02a3420e0",
+      "license": "CC0-1.0",
+      "bytes": 81003,
+      "author": "Rail Island"
+    },
+    {
+      "title": "proc-preview-bridge-truss",
+      "url": "https://factory.railisland.com/model/proc-preview-bridge-truss/",
+      "source": "https://factory.railisland.com/js/proc-preview-bridge-truss.js",
+      "sha256": "833f63914f99483bd1bd5dce06613bb200793545ff7130d49e356c1f3d01ff5d",
+      "license": "CC0-1.0",
+      "bytes": 81032,
+      "author": "Rail Island"
+    },
+    {
+      "title": "proc-prop-port-crane",
+      "url": "https://factory.railisland.com/model/proc-prop-port-crane/",
+      "source": "https://factory.railisland.com/js/proc-prop-port-crane.js",
+      "sha256": "f611e5b20e546596169eee938e09f39a52f044d855a2a3fe13b11200de340d54",
+      "license": "CC0-1.0",
+      "bytes": 21263,
+      "author": "Rail Island"
+    },
+    {
+      "title": "proc-vehicle-hydrofoil-ferry",
+      "url": "https://factory.railisland.com/model/proc-vehicle-hydrofoil-ferry/",
+      "source": "https://factory.railisland.com/js/proc-vehicle-hydrofoil-ferry.js",
+      "sha256": "96b56d52e0756decaddf83afbc39d04f48e50725d9c403fcdf914855933deba4",
+      "license": "CC0-1.0",
+      "bytes": 44657,
+      "author": "Rail Island"
+    },
+    {
+      "title": "proc-vehicle-ship-harbour-tug",
+      "url": "https://factory.railisland.com/model/proc-vehicle-ship-harbour-tug/",
+      "source": "https://factory.railisland.com/js/proc-vehicle-ship-harbour-tug.js",
+      "sha256": "feec5ade380d1a1e52288d51dc6244ba9c58b939281e03616b36372c1feadcef",
+      "license": "CC0-1.0",
+      "bytes": 72152,
+      "author": "Rail Island"
+    }
+  ],
+  "exports": [
+    {
+      "mesh": "ship-ocean-liner",
+      "source": "Watercraft Kit",
+      "sha256": "8c222d468b0e5438069f8405eaa698d7f46153709eb76d8dc5c6b78315ff6616",
+      "triangles": 5592
+    },
+    {
+      "mesh": "ship-cargo-b",
+      "source": "Watercraft Kit",
+      "sha256": "200acfa1ff2e0bd27f55b8e6b9246f077ecde16037edd27ca8c2b417b3549cb4",
+      "triangles": 1348
+    },
+    {
+      "mesh": "boat-tow-a",
+      "source": "Watercraft Kit",
+      "sha256": "5c24026b8d80ab5bbeabdcc3d9c6fef722e4dd1cdbeac0a480e4d4c823079079",
+      "triangles": 1152
+    },
+    {
+      "mesh": "cargo-pile-a",
+      "source": "Watercraft Kit",
+      "sha256": "83ba7c17ecfec3b30a4e2e9b18de3b73e3f15e090fa0d3b082d3a6aee8c36c3d",
+      "triangles": 352
+    },
+    {
+      "mesh": "cargo-pile-b",
+      "source": "Watercraft Kit",
+      "sha256": "25f71fcb90c98f2e2ed1e8135e1ceea7ef0dba1bc84fdab83fc630aec665331a",
+      "triangles": 704
+    },
+    {
+      "mesh": "boat-speed-b",
+      "source": "Watercraft Kit",
+      "sha256": "02dd76bebbe219ef887eb733bf5df96a87cebed26ea98523a678f96a1a8c24a6",
+      "triangles": 296
+    },
+    {
+      "mesh": "shipping-container-b",
+      "source": "City Kit Industrial",
+      "sha256": "48beaf4781d1801744634c9762f4bbec7920ca70c205dc51b41eba93a122d3ef",
+      "triangles": 804
+    },
+    {
+      "mesh": "building-f",
+      "source": "City Kit Industrial",
+      "sha256": "36d9ef7f3b71fa506fd9816025fcb4ec969442af799c9b463562433437d424f4",
+      "triangles": 3104
+    },
+    {
+      "mesh": "v12-lighthouse",
+      "source": "tevy",
+      "sha256": "4c22fb5901d3f55d135ab8cb66976d969e0f0eab911e70e8a94a034d660b52ac",
+      "triangles": 4289
+    },
+    {
+      "mesh": "v12-container-ship",
+      "source": "tevy",
+      "sha256": "86b6067332e481b59217d4e6696a28035983fbcd50b6113a25c74e630bcfe82e",
+      "triangles": 4828
+    },
+    {
+      "mesh": "v12-fishing-trawler",
+      "source": "tevy",
+      "sha256": "cd2dc6c868721d1b92ffb94ba75a2a049390d210609422b1a9cd27cbe1674e2c",
+      "triangles": 7354
+    },
+    {
+      "mesh": "v12-rigid-inflatable-boat",
+      "source": "tevy",
+      "sha256": "e6df2aa63d5bb0fdf4043d484f4eba6471b3b419684db4e532d8673dc015fa48",
+      "triangles": 3479
+    },
+    {
+      "mesh": "v12-sailing-yacht",
+      "source": "tevy",
+      "sha256": "4006a2d563636791d11e435eeb9acb4c13e791c85701d23867b583cfbd3730dc",
+      "triangles": 5283
+    },
+    {
+      "mesh": "v12-harbour-crane",
+      "source": "tevy",
+      "sha256": "7b8f9a5b234e3ecccec6adddc6ad87841e5d2a85e7babfca71259b11786c201d",
+      "triangles": 5488
+    },
+    {
+      "mesh": "v12-proc-building-industry-offshore-platform",
+      "source": "Rail Island",
+      "sha256": "24370f2e598f7153bb1179386e5ab603f3428e8787c14c515705cbcd9e3d9828",
+      "triangles": 6954
+    },
+    {
+      "mesh": "v12-proc-preview-bridge-arch",
+      "source": "Rail Island",
+      "sha256": "26788e2ac08c10c2f6ef0c2ad80a3118c6abe9564a18db351c1dea5f0034e6b0",
+      "triangles": 1992
+    },
+    {
+      "mesh": "v12-proc-preview-bridge-truss",
+      "source": "Rail Island",
+      "sha256": "c27456258a43b4fa3abb61b058b57455d06e0e866408f0c8168456a7b9dd69d9",
+      "triangles": 2308
+    },
+    {
+      "mesh": "v12-proc-prop-port-crane",
+      "source": "Rail Island",
+      "sha256": "2fe515051ae11d4c5d72344bfa7d0117735ffea9d22bdab8a6b80a56c76aa353",
+      "triangles": 172
+    },
+    {
+      "mesh": "v12-proc-vehicle-hydrofoil-ferry",
+      "source": "Rail Island",
+      "sha256": "067a0cac05fa8397dcfadbce90dcabc6d6640d84b5b371850a67371d45c7c3cb",
+      "triangles": 1670
+    },
+    {
+      "mesh": "v12-proc-vehicle-ship-harbour-tug",
+      "source": "Rail Island",
+      "sha256": "f16bbc686bdd0a79b205cddcb4e2143addd530f45bbf2c4193329604012afea6",
+      "triangles": 6754
+    }
+  ]
+}

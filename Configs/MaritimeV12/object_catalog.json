@@ -1,0 +1,538 @@
+{
+  "version": 1,
+  "types": [
+    {
+      "type": "island",
+      "visual": "library/rock_largeC",
+      "color": "#77965F",
+      "category": "A",
+      "mobility": "fixed",
+      "policy": "blocked",
+      "size": {
+        "x": 45,
+        "y": 15,
+        "z": 32
+      }
+    },
+    {
+      "type": "rock",
+      "visual": "library/rock_largeA",
+      "color": "#777875",
+      "category": "A",
+      "mobility": "fixed",
+      "policy": "blocked",
+      "size": {
+        "x": 7,
+        "y": 5,
+        "z": 9
+      }
+    },
+    {
+      "type": "reef",
+      "visual": "library/rock_largeE",
+      "color": "#534D49",
+      "category": "A",
+      "mobility": "fixed",
+      "policy": "blocked",
+      "size": {
+        "x": 10,
+        "y": 2,
+        "z": 7
+      }
+    },
+    {
+      "type": "shoreline",
+      "visual": "shore",
+      "color": "#879576",
+      "category": "A",
+      "mobility": "fixed",
+      "policy": "blocked",
+      "size": {
+        "x": 40,
+        "y": 6,
+        "z": 250
+      }
+    },
+    {
+      "type": "quay",
+      "visual": "quay",
+      "color": "#9FA6AC",
+      "category": "A",
+      "mobility": "fixed",
+      "policy": "blocked",
+      "size": {
+        "x": 44,
+        "y": 30,
+        "z": 14
+      }
+    },
+    {
+      "type": "pier",
+      "visual": "pier",
+      "color": "#C3C3B7",
+      "category": "A",
+      "mobility": "fixed",
+      "policy": "blocked",
+      "size": {
+        "x": 5,
+        "y": 14,
+        "z": 6
+      }
+    },
+    {
+      "type": "channel_buoy",
+      "visual": "library/buoy",
+      "color": "#00AA77",
+      "category": "B",
+      "mobility": "anchored",
+      "policy": "blocked",
+      "size": {
+        "x": 1.7,
+        "y": 3,
+        "z": 1.7
+      }
+    },
+    {
+      "type": "warning_buoy",
+      "visual": "library/buoy-flag",
+      "color": "#EEB647",
+      "category": "B",
+      "mobility": "anchored",
+      "policy": "blocked",
+      "size": {
+        "x": 2,
+        "y": 4,
+        "z": 2
+      }
+    },
+    {
+      "type": "mooring",
+      "visual": "mooring",
+      "color": "#734A34",
+      "category": "B",
+      "mobility": "anchored",
+      "policy": "blocked",
+      "size": {
+        "x": 2,
+        "y": 2,
+        "z": 2
+      }
+    },
+    {
+      "type": "aquaculture",
+      "visual": "pen",
+      "color": "#567B75",
+      "category": "B",
+      "mobility": "anchored",
+      "policy": "blocked",
+      "size": {
+        "x": 14,
+        "y": 1.4,
+        "z": 14
+      }
+    },
+    {
+      "type": "fishing_net",
+      "visual": "net",
+      "color": "#007867",
+      "category": "B",
+      "mobility": "anchored",
+      "policy": "blocked",
+      "size": {
+        "x": 12,
+        "y": 1,
+        "z": 1
+      }
+    },
+    {
+      "type": "driftwood",
+      "visual": "library/log_large",
+      "color": "#975A34",
+      "category": "C",
+      "mobility": "floating",
+      "policy": "blocked",
+      "size": {
+        "x": 1,
+        "y": 1,
+        "z": 5
+      }
+    },
+    {
+      "type": "barrel",
+      "visual": "barrel",
+      "color": "#D46E24",
+      "category": "C",
+      "mobility": "floating",
+      "policy": "blocked",
+      "size": {
+        "x": 0.9,
+        "y": 1.25,
+        "z": 0.9
+      }
+    },
+    {
+      "type": "debris",
+      "visual": "debris",
+      "color": "#C2B785",
+      "category": "C",
+      "mobility": "floating",
+      "policy": "blocked",
+      "size": {
+        "x": 1.5,
+        "y": 0.6,
+        "z": 1
+      }
+    },
+    {
+      "type": "floating_container",
+      "visual": "library/cargo-container-a",
+      "color": "#A3412C",
+      "category": "C",
+      "mobility": "floating",
+      "policy": "blocked",
+      "size": {
+        "x": 2.5,
+        "y": 2.5,
+        "z": 6
+      }
+    },
+    {
+      "type": "flotsam",
+      "visual": "ring",
+      "color": "#FEF1AD",
+      "category": "C",
+      "mobility": "floating",
+      "policy": "blocked",
+      "size": {
+        "x": 1,
+        "y": 0.32,
+        "z": 1
+      }
+    },
+    {
+      "type": "merchant_ship",
+      "visual": "library/ship-cargo-c",
+      "color": "#7F8791",
+      "category": "D",
+      "mobility": "vessel",
+      "policy": "blocked",
+      "size": {
+        "x": 10,
+        "y": 9,
+        "z": 33
+      }
+    },
+    {
+      "type": "container_ship",
+      "visual": "library/ship-cargo-a",
+      "color": "#54667F",
+      "category": "D",
+      "mobility": "vessel",
+      "policy": "blocked",
+      "size": {
+        "x": 12,
+        "y": 11,
+        "z": 39
+      }
+    },
+    {
+      "type": "fishing_boat",
+      "visual": "library/boat-fishing-small",
+      "color": "#DD9766",
+      "category": "D",
+      "mobility": "vessel",
+      "policy": "blocked",
+      "size": {
+        "x": 4,
+        "y": 4.6,
+        "z": 10
+      }
+    },
+    {
+      "type": "speedboat",
+      "visual": "library/boat-speed-j",
+      "color": "#A6D9DC",
+      "category": "D",
+      "mobility": "vessel",
+      "policy": "blocked",
+      "size": {
+        "x": 2.5,
+        "y": 2.2,
+        "z": 7
+      }
+    },
+    {
+      "type": "usv",
+      "visual": "wamv",
+      "color": "#FFFFFF",
+      "category": "D",
+      "mobility": "vessel",
+      "policy": "blocked",
+      "size": {
+        "x": 2.6,
+        "y": 1.5,
+        "z": 5.2
+      }
+    },
+    {
+      "type": "shoal",
+      "visual": "region",
+      "color": "#C8AA5A",
+      "category": "E",
+      "mobility": "region",
+      "policy": "blocked",
+      "size": {
+        "x": 16,
+        "y": 2,
+        "z": 22
+      }
+    },
+    {
+      "type": "low_visibility",
+      "visual": "region",
+      "color": "#B1C8D1",
+      "category": "E",
+      "mobility": "region",
+      "policy": "advisory",
+      "size": {
+        "x": 70,
+        "y": 15,
+        "z": 50
+      }
+    },
+    {
+      "type": "danger_zone",
+      "visual": "region",
+      "color": "#E68137",
+      "category": "E",
+      "mobility": "region",
+      "policy": "blocked",
+      "size": {
+        "x": 10,
+        "y": 2,
+        "z": 25
+      }
+    },
+    {
+      "type": "breakwater",
+      "category": "A",
+      "mobility": "fixed",
+      "color": "#867A71",
+      "policy": "blocked",
+      "visual": "library/cliff_blockSlope_stone",
+      "size": {
+        "x": 9,
+        "y": 5,
+        "z": 45
+      }
+    },
+    {
+      "type": "offshore_wind",
+      "category": "A",
+      "mobility": "fixed",
+      "color": "#867A71",
+      "policy": "blocked",
+      "visual": "library/windmill",
+      "size": {
+        "x": 22,
+        "y": 52,
+        "z": 9
+      }
+    },
+    {
+      "type": "warehouse",
+      "category": "A",
+      "mobility": "fixed",
+      "color": "#867A71",
+      "policy": "blocked",
+      "visual": "library/building-k",
+      "size": {
+        "x": 32,
+        "y": 16,
+        "z": 23
+      }
+    },
+    {
+      "type": "chimney",
+      "category": "A",
+      "mobility": "fixed",
+      "color": "#867A71",
+      "policy": "blocked",
+      "visual": "library/chimney-large",
+      "size": {
+        "x": 14,
+        "y": 38,
+        "z": 14
+      }
+    },
+    {
+      "type": "tank",
+      "category": "A",
+      "mobility": "fixed",
+      "color": "#867A71",
+      "policy": "blocked",
+      "visual": "library/detail-tank-large",
+      "size": {
+        "x": 14,
+        "y": 18,
+        "z": 14
+      }
+    },
+    {
+      "type": "oil_tanker",
+      "category": "D",
+      "mobility": "anchored",
+      "color": "#867A71",
+      "policy": "blocked",
+      "visual": "library/product-tanker",
+      "size": {
+        "x": 9,
+        "y": 10,
+        "z": 48
+      }
+    },
+    {
+      "type": "patrol_boat",
+      "category": "D",
+      "mobility": "anchored",
+      "color": "#867A71",
+      "policy": "blocked",
+      "visual": "library/boat-speed-g",
+      "size": {
+        "x": 3,
+        "y": 2.8,
+        "z": 8.5
+      }
+    },
+    {
+      "type": "work_boat",
+      "category": "D",
+      "mobility": "anchored",
+      "color": "#867A71",
+      "policy": "blocked",
+      "visual": "library/boat-tug-b",
+      "size": {
+        "x": 5,
+        "y": 6,
+        "z": 12
+      }
+    },
+    {
+      "type": "lighthouse",
+      "visual": "library/v12-lighthouse",
+      "category": "A",
+      "mobility": "fixed",
+      "color": "#7A837F",
+      "policy": "blocked",
+      "size": {
+        "x": 18,
+        "y": 28,
+        "z": 15
+      }
+    },
+    {
+      "type": "gantry",
+      "visual": "library/v12-harbour-crane",
+      "category": "A",
+      "mobility": "fixed",
+      "color": "#7A837F",
+      "policy": "blocked",
+      "size": {
+        "x": 27,
+        "y": 39,
+        "z": 44
+      }
+    },
+    {
+      "type": "jib_crane",
+      "visual": "library/v12-proc-prop-port-crane",
+      "category": "A",
+      "mobility": "fixed",
+      "color": "#7A837F",
+      "policy": "blocked",
+      "size": {
+        "x": 22,
+        "y": 31,
+        "z": 9
+      }
+    },
+    {
+      "type": "platform",
+      "visual": "library/v12-proc-building-industry-offshore-platform",
+      "category": "A",
+      "mobility": "fixed",
+      "color": "#7A837F",
+      "policy": "blocked",
+      "size": {
+        "x": 70,
+        "y": 48,
+        "z": 38
+      }
+    },
+    {
+      "type": "yard_a",
+      "visual": "library/cargo-pile-a",
+      "category": "A",
+      "mobility": "fixed",
+      "color": "#7A837F",
+      "policy": "blocked",
+      "size": {
+        "x": 27,
+        "y": 8,
+        "z": 16
+      }
+    },
+    {
+      "type": "yard_b",
+      "visual": "library/cargo-pile-b",
+      "category": "A",
+      "mobility": "fixed",
+      "color": "#7A837F",
+      "policy": "blocked",
+      "size": {
+        "x": 31,
+        "y": 12,
+        "z": 18
+      }
+    },
+    {
+      "type": "containers",
+      "visual": "library/shipping-container-b",
+      "category": "A",
+      "mobility": "fixed",
+      "color": "#7A837F",
+      "policy": "blocked",
+      "size": {
+        "x": 16,
+        "y": 6,
+        "z": 8
+      }
+    },
+    {
+      "type": "workshop",
+      "visual": "library/building-f",
+      "category": "A",
+      "mobility": "fixed",
+      "color": "#7A837F",
+      "policy": "blocked",
+      "size": {
+        "x": 24,
+        "y": 18,
+        "z": 19
+      }
+    },
+    {
+      "type": "islet",
+      "visual": "library/rock_largeF",
+      "category": "A",
+      "mobility": "fixed",
+      "color": "#7A837F",
+      "policy": "blocked",
+      "size": {
+        "x": 36,
+        "y": 9,
+        "z": 25
+      }
+    }
+  ]
+}

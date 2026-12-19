@@ -1,0 +1,141 @@
+{
+  "id": "S08",
+  "version": 1,
+  "seed": 79075,
+  "areaMeters": 478,
+  "difficulty": "Hard",
+  "distribution": "corridor",
+  "targetCount": 0,
+  "targetMotion": "dynamic_traffic",
+  "minTargetDistance": 42,
+  "maxTargetDistance": 364,
+  "scatterHalfWidth": 111,
+  "scatterHalfDepth": 185,
+  "scatterCount": 0,
+  "scatterTypes": [
+    "rock"
+  ],
+  "laneSpacing": 23,
+  "startZ": -80,
+  "speed": 3.2,
+  "hullRadius": 3,
+  "clearance": 1,
+  "weather": "clear",
+  "light": "afternoon",
+  "seaState": "light",
+  "sunIntensity": 1.07,
+  "waveWeight": 0.34,
+  "visibilityMeters": 800,
+  "pieces": [
+    {
+      "type": "shoreline",
+      "x": -176,
+      "z": -121,
+      "width": 115,
+      "depth": 175,
+      "height": 5,
+      "heading": 0,
+      "jitterX": 0,
+      "jitterZ": 0
+    },
+    {
+      "type": "shoreline",
+      "x": 173,
+      "z": 133,
+      "width": 122,
+      "depth": 162,
+      "height": 5,
+      "heading": 0,
+      "jitterX": 0,
+      "jitterZ": 0
+    },
+    {
+      "type": "breakwater",
+      "x": -107,
+      "z": -72,
+      "width": 9,
+      "depth": 107,
+      "height": 0,
+      "heading": 0,
+      "jitterX": 0,
+      "jitterZ": 0
+    },
+    {
+      "type": "breakwater",
+      "x": 101,
+      "z": 124,
+      "width": 10,
+      "depth": 119,
+      "height": 0,
+      "heading": 0,
+      "jitterX": 0,
+      "jitterZ": 0
+    },
+    {
+      "type": "warning_buoy",
+      "x": -90,
+      "z": 46,
+      "width": 0,
+      "depth": 0,
+      "height": 0,
+      "heading": 0,
+      "jitterX": 0,
+      "jitterZ": 0
+    },
+    {
+      "type": "channel_buoy",
+      "x": 110,
+      "z": -28,
+      "width": 0,
+      "depth": 0,
+      "height": 0,
+      "heading": 0,
+      "jitterX": 0,
+      "jitterZ": 0
+    },
+    {
+      "type": "channel_buoy",
+      "x": -49,
+      "z": -83,
+      "width": 0,
+      "depth": 0,
+      "height": 0,
+      "heading": 0,
+      "jitterX": 0,
+      "jitterZ": 0
+    },
+    {
+      "type": "warning_buoy",
+      "x": 49,
+      "z": -83,
+      "width": 0,
+      "depth": 0,
+      "height": 0,
+      "heading": 0,
+      "jitterX": 0,
+      "jitterZ": 0
+    },
+    {
+      "type": "channel_buoy",
+      "x": -49,
+      "z": 116,
+      "width": 0,
+      "depth": 0,
+      "height": 0,
+      "heading": 0,
+      "jitterX": 0,
+      "jitterZ": 0
+    },
+    {
+      "type": "warning_buoy",
+      "x": 49,
+      "z": 116,
+      "width": 0,
+      "depth": 0,
+      "height": 0,
+      "heading": 0,
+      "jitterX": 0,
+      "jitterZ": 0
+    }
+  ]
+}
