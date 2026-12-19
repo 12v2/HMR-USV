@@ -24,7 +24,8 @@ namespace HmrUsv {
         internal struct Hit {public Vector2 pos,vel;public int sample;}
         sealed class Agent {
             public string state="INITIALIZE",correlation="",parent="",local="";
-            public int serial,started,observations,misses,stage,lastUpdate,requestTick;
+            public int serial,started,observations,misses,stage,lastUpdate,requestTick,lastReportTick=-10000,completedTick=-10000;
+            public Vector2 lastReportedPos;
             public float yaw,range,bearing,approachYaw;
             public bool valid,hasCue,handoff;
             public string ackParent="";
@@ -35,10 +36,11 @@ namespace HmrUsv {
                 var data=JsonUtility.FromJson<Cue>(p.payload);
                 if(data.sample>tick || !float.IsFinite(data.x+data.z+data.vx+data.vz))throw new InvalidDataException("Noncausal cue");
                 if(p.message_type=="HANDOFF_ACK"||p.message_type=="HANDOFF_FAILED"){
-                    if(p.correlation_id==correlation)state=p.message_type=="HANDOFF_ACK"?"RETURN_TO_PATROL":"HANDOFF_FAILED";
+                    if(p.correlation_id==correlation){state=p.message_type=="HANDOFF_ACK"?"RETURN_TO_PATROL":"HANDOFF_FAILED";completedTick=tick;}
                     return;
                 }
                 if(p.message_type=="HANDOFF_REQUEST"){handoff=true;ackParent=p.message_id;return;}
+                if(p.message_type=="RECOGNITION_REQUEST" && stage>0 && stage<5)return;
                 if(p.message_type=="RECOGNITION_REQUEST"||p.message_type=="TRACKING_REQUEST"){
                     misses=observations=0;valid=false;local="";
                 }
@@ -86,7 +88,7 @@ namespace HmrUsv {
         }
         public AvoidanceCommand Guide(int i,int t,float heading,AvoidanceCommand safety){
             var a=tasks[i];
-            if(!Port || safety.enabled || !a.valid || t-a.lastUpdate>22 || t>440)return safety;
+            if(!Port || safety.enabled || !a.valid || t-a.lastUpdate>22 || (opt.guideMaxTick>0 && t>opt.guideMaxTick))return safety;
             string r=peers[i].role.role_id;
             if(r=="environment_search" || a.stage!=2)return safety;
             return new AvoidanceCommand{enabled=true,steer=true,speedLimit=a.range<opt.approachRange?.6f:2.3f,
@@ -97,13 +99,17 @@ namespace HmrUsv {
             bool search=r=="environment_search",recognize=r=="target_recognition";
             int frame=log.Counts.rgb;
             if((frame==0 && opt.Images) || t%10!=0)return;
+            if(recognize && a.stage==5 && t-a.completedTick>=opt.recognitionResetTicks){
+                a.stage=0;a.state="STANDBY";a.hasCue=false;a.valid=false;a.local="";a.box=null;a.parent="";a.correlation="";
+            }
+            bool rescan=search && a.stage==1 && t-a.lastReportTick>=opt.searchReportCooldownTicks;
             if(a.hasCue){
                 var estimate=new Vector2(a.cue.x,a.cue.z)-log.Measured;
                 a.bearing=Mathf.DeltaAngle(log.Yaw,Mathf.Atan2(estimate.x,estimate.y)*Mathf.Rad2Deg);
             }
             var self=log.Measured;float heading=log.Yaw;
             Vector2 predicted=Vector2.zero;
-            if(a.hasCue)predicted=new Vector2(a.cue.x,a.cue.z)+new Vector2(a.cue.vx,a.cue.vz)*((t-a.cue.sample)*.02f);
+            if(a.hasCue && !rescan)predicted=new Vector2(a.cue.x,a.cue.z)+new Vector2(a.cue.vx,a.cue.vz)*((t-a.cue.sample)*.02f);
             float best=float.MaxValue;
             Hit? match=null;
             foreach(var h in hits){
@@ -111,50 +117,63 @@ namespace HmrUsv {
                 if(h.sample>t||d.magnitude>opt.range||h.vel.magnitude<.45f)continue;
                 float az=Mathf.Atan2(d.x,d.y)*Mathf.Rad2Deg;
                 if(Mathf.Abs(Mathf.DeltaAngle(az,heading+a.yaw))>opt.scanArc*.5f)continue;
-                float score=a.hasCue?(predicted-h.pos).magnitude:d.magnitude;
-                if(a.hasCue && score>opt.associationGate)continue;
+                if(rescan && Vector2.Distance(h.pos,a.lastReportedPos)<=opt.associationGate)continue;
+                float score=a.hasCue && !rescan?(predicted-h.pos).magnitude:d.magnitude;
+                if(a.hasCue && !rescan && score>opt.associationGate)continue;
                 if(score<best){best=score;match=h;}
             }
+            bool newContact=false;
             a.valid=match.HasValue && (search||a.stage>0);
             a.box=null;
             if(a.valid){
                 var h=match.Value;
                 var d=h.pos-self;a.range=d.magnitude;
                 a.bearing=Mathf.DeltaAngle(heading,Mathf.Atan2(d.x,d.y)*Mathf.Rad2Deg);
-                a.cue=new Cue{x=h.pos.x,z=h.pos.y,vx=h.vel.x,vz=h.vel.y,sample=h.sample,candidate=a.hasCue?a.cue.candidate:"cue-"+t};
+                if(rescan){newContact=true;a.parent="";a.correlation="";a.local=ep.id+"-L"+t;}
+                a.cue=new Cue{x=h.pos.x,z=h.pos.y,vx=h.vel.x,vz=h.vel.y,sample=h.sample,candidate=a.hasCue&&!rescan?a.cue.candidate:"cue-"+t};
                 a.hasCue=true;a.lastUpdate=t;
                 // Bound the complete approach relative to the first measured course. Do not add another turn every tick.
                 if(a.local==""){a.approachYaw=heading;a.local=ep.id+"-L"+t;}
                 var cam=b.camera;
-                float f=.5f*cam.height/Mathf.Tan(cam.verticalFovDeg*Mathf.Deg2Rad*.5f);
-                float angle=Mathf.DeltaAngle(a.yaw,a.bearing);
-                int x=(int)(cam.width*.5f+f*Mathf.Tan(angle*Mathf.Deg2Rad));
-                int y=(int)(cam.height*.5f+f*Mathf.Tan(Mathf.Atan2(cam.localPosition.y-1.5f,d.magnitude)-cam.pitchDeg*Mathf.Deg2Rad));
-                int pad=Mathf.CeilToInt(f*7/Mathf.Max(5,d.magnitude));
-                if(Mathf.Abs(angle)<85 && x>=0&&x<cam.width&&y>=0&&y<cam.height)
-                    a.box=new[]{Math.Max(0,x-pad),Math.Max(0,y-pad),Math.Min(cam.width,x+pad),Math.Min(cam.height,y+pad)};
+                Quaternion camWorldRot=log.Attitude*Quaternion.Euler(cam.pitchDeg,a.yaw,0);
+                Vector3 camPos=new Vector3(self.x,log.Altitude,self.y)+log.Attitude*cam.localPosition;
+                Vector3 worldDelta=new Vector3(h.pos.x,1.5f,h.pos.y)-camPos;
+                Vector3 localDir=Quaternion.Inverse(camWorldRot)*worldDelta;
+                if(localDir.z>1f){
+                    float f=0.5f*cam.height/Mathf.Tan(cam.verticalFovDeg*Mathf.Deg2Rad*0.5f);
+                    int x=(int)(cam.width*0.5f+f*(localDir.x/localDir.z));
+                    int y=(int)(cam.height*0.5f-f*(localDir.y/localDir.z));
+                    int pad=Mathf.CeilToInt(f*7f/Mathf.Max(5f,localDir.z));
+                    if(x>=0&&x<cam.width&&y>=0&&y<cam.height){
+                        int x0=Math.Max(0,x-pad),y0=Math.Max(0,y-pad);
+                        int x1=Math.Min(cam.width,x+pad),y1=Math.Min(cam.height,y+pad);
+                        if(x0<x1&&y0<y1)a.box=new[]{x0,y0,x1,y1};
+                    }
+                }
                 a.observations++;a.misses=0;
             }else if(a.hasCue)a.misses++;
             if(search){
                 if(a.stage==0 && t>0)a.state="PATROL";
-                if(a.valid && a.stage==0){
-                    a.stage=1;a.state="REPORT_CANDIDATE";
+                if(a.valid && (a.stage==0 || newContact)){
+                    a.stage=1;a.state="REPORT_CANDIDATE";a.parent="";a.correlation="";
+                    a.lastReportTick=t;a.lastReportedPos=new Vector2(a.cue.x,a.cue.z);
                     SendTask(i,"target_recognition","CANDIDATE_DISCOVERED",t,utc,frame,"moving_contact");
                     SendTask(i,"target_recognition","RECOGNITION_REQUEST",t,utc,frame,"unclassified");
                 }else if(a.stage==1)a.state="CONTINUE_SEARCH";
                 if(a.stage==4 && a.valid){a.stage=1;a.state="REDISCOVERED";
+                    a.lastReportTick=t;a.lastReportedPos=new Vector2(a.cue.x,a.cue.z);
                     SendTask(i,"target_recognition","RECOGNITION_REQUEST",t,utc,frame,"recheck");}
             }else if(recognize && a.stage>0 && a.stage<5){
                 if(a.valid && a.stage==1){a.stage=2;a.started=t;a.state="APPROACH_CANDIDATE";}
                 if(a.stage==2 && t-a.started>=80)a.state="CHANGE_VIEWPOINT";
                 if(a.stage==2 && t-a.started>=160)a.state="OBSERVE_TARGET";
                 if(a.stage==2 && a.valid && a.box!=null && t-a.started>=220){
-                    a.stage=5;a.state="REQUEST_TRACKING";
+                    a.stage=5;a.completedTick=t;a.state="REQUEST_TRACKING";
                     SendTask(i,"environment_search","RECOGNITION_RESPONSE",t,utc,frame,"moving_contact_type_unknown");
                     SendTask(i,"target_tracking","HANDOFF_REQUEST",t,utc,frame,"track_unclassified_contact");
                     SendTask(i,"target_tracking","TRACKING_REQUEST",t,utc,frame,"track_unclassified_contact");
                 }else if(t-a.requestTick>450){
-                    a.stage=5;a.state="FAILED";
+                    a.stage=5;a.completedTick=t;a.state="FAILED";
                     SendTask(i,"environment_search","RECOGNITION_RESPONSE",t,utc,frame,"insufficient_evidence");
                 }
             }else if(!recognize && !search && a.stage>0){

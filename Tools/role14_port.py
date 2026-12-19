@@ -25,6 +25,11 @@ def unblocked(camera,cells,region,n,static,labels):
         ok &= np.maximum(1e-6,np.minimum(a,b).max(axis=1))>np.minimum(.999999,np.maximum(a,b).min(axis=1))
     return {j for j,visible in zip(keys,ok) if visible}
 
+def select_tick_event(events,tick):
+    exact=[x for x in events if x['simulation_tick']==tick]
+    if not exact:return None
+    return next((x for x in reversed(exact) if x.get('candidate_bbox')),exact[-1])
+
 def export(archives,out):
     stats=Counter()
     for a in archives:
@@ -55,7 +60,7 @@ def export(archives,out):
         with (folder/'role_windows.jsonl').open('x',encoding='utf8') as f:
             for (u,i),ev in sorted(a.port_events.items()):
                 rgb=a.sensors[u,'rgb'][i-1]
-                x=next((x for x in ev if x['simulation_tick']==int(rgb['simulation_tick'])),None)
+                x=select_tick_event(ev,int(rgb['simulation_tick']))
                 if x is None:continue
                 y=dict(x);y['image_ref']=u+'/RGB/'+rgb['file']
                 y['scope']='evaluation_only';y['crop_ref']=None

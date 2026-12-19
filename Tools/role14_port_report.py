@@ -105,29 +105,48 @@ def main():
     ap=argparse.ArgumentParser()
     ap.add_argument('--pair',nargs=2,metavar=('BASELINE','COLLECTION'))
     ap.add_argument('--derive',action='store_true')
+    ap.add_argument('--scenario',default='S02')
+    ap.add_argument('--historical',nargs='*')
+    ap.add_argument('--baseline-release')
     args=ap.parse_args()
-    root=paths().raw/'MaritimeV12/S02'
-    old=[Archive(next(root.glob('Mission_'+stamp+'_*'))) for stamp in ('20261216T020650688Z','20261218T080824384Z')]
-    view=old[-1];when=datetime.now().strftime('%Y%m%d_%H%M%S_%f')
+    default_root=paths().raw/'MaritimeV12'/args.scenario
+    def resolve_mission(name,base_root):
+        raw_root=paths().raw
+        if '/' in name or '\\' in name:
+            return Archive(safe_join(raw_root,name))
+        cand=safe_join(base_root,name)
+        if cand.exists():return Archive(cand)
+        return Archive(safe_join(raw_root/'MaritimeV12'/args.scenario,name))
+    old=[]
+    if args.historical:
+        old=[resolve_mission(m,default_root) for m in args.historical]
+    elif default_root.is_dir():
+        for stamp in ('20261216T020650688Z','20261218T080824384Z'):
+            matches=sorted(default_root.glob('Mission_'+stamp+'_*'))
+            if matches:old.append(Archive(matches[0]))
+    view=old[-1] if old else None
+    when=datetime.now().strftime('%Y%m%d_%H%M%S_%f')
     out=paths().experiments/'Reports'/('Role14_Port_'+when)
     out.mkdir(parents=True,exist_ok=False)
     proof='';perf=[{},{}];fresh=False;release=None
     check(not args.derive or args.pair,'explicit pair required')
     if args.pair:
-        A,B=[Archive(safe_join(root,mid)) for mid in args.pair]
+        A,B=[resolve_mission(mid,default_root) for mid in args.pair]
         check(A.settings['mode']=='Baseline' and B.settings['mode']=='Collection','A/B order')
         proof=compare(A,B)
         perf=[read(a.p/'performance.json') for a in (A,B)]
         view=B;fresh=True
         if args.derive:
-            dest=paths().roles/'Role14'/('S02_Port_'+when)
+            dest=paths().roles/'Role14'/(B.sc+'_Port_'+when)
             release=build([B.p],dest,read(ROOT/'Configs/role_build.json'))
             obj=Release(dest)
             for ds in ('S','R','T','Mixed'):
                 check(next(obj.checked(ds,'train',preview=True),None) is not None,'empty '+ds)
             proof+='<p>新预览 '+h(dest)+'</p>'
+    check(view is not None,'No mission available: pass --pair or --historical')
+    sc_label=view.sc
     status='短航次数据复核 · 详见指标' if fresh else '增量代码已部署 · 新版 Unity 实跑待验'
-    page=['''<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Role14 · S02 商业港口开发与验收</title><style>
+    page=['''<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Role14 · '''+h(sc_label)+''' 开发与验收</title><style>
     body{font:16px/1.75 "Microsoft YaHei",sans-serif;color:#163248;margin:0;background:#f0f5f7}
     main{max-width:1130px;margin:auto;padding:3vw}header,section{padding:28px 3%;background:white;margin-bottom:22px;border-radius:16px}
     header{background:#08283d;color:#fff;border-top:6px solid #24c4aa}small{letter-spacing:2px;color:#7ee5de}
@@ -136,10 +155,10 @@ def main():
     .gallery{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}figure{margin:8px 0}img{width:100%;border-radius:7px}figcaption{font-size:13px;color:#375b6b}
     code{color:#006963}a{color:#047975}.note{border-left:4px solid #eba13a;padding:8px 15px;background:#fff6e7}
     @media print{section,figure,tr{break-inside:avoid}main{padding:0}}
-    </style><main><header><small>HMR-USV　 /　 ROLE14　 /　 S02　 •　 1.4.1</small><h1>商业港口多角色采集系统</h1>'''+status+'　｜　Unity 6000.3.23f1　｜　'+when[:8]+'</header>']
+    </style><main><header><small>HMR-USV　 /　 ROLE14　 /　 '''+h(sc_label)+'''　 •　 1.4.1</small><h1>多角色协同采集系统</h1>'''+status+'　｜　Unity 6000.3.23f1　｜　'+when[:8]+'</header>']
     def sec(title,body):page.append('<section><h2>'+title+'</h2>'+body+'</section>')
     sec('01　交付范围与启动方式','''<p>使用原工程 MainOcean 和 Built-in 渲染管线。保留 Crest、三自由度运动、路径跟随、规划、安全联锁、Maritime V1.2 与 Role14 原始协议。没有改写场景、导入新模型、训练或批量采集。</p>
-    <p>打开原工程中已保存的 MainOcean，退出播放，按 Ctrl+R 等待编译。通过 <b>HMR-USV → Role14 Port → Collection</b> 启动 S02。普通播放沿用上次场景选择。Config 为 Configs/role14_port.json。</p>'''+table('模式 显示 数据',[
+    <p>打开原工程中已保存的 MainOcean，退出播放，按 Ctrl+R 等待编译。通过 <b>HMR-USV → Role14 Port → Collection</b> 启动 S02（批处理也可通过 -hmrV12 选择其它场景）。普通播放沿用上次场景选择。Config 为 Configs/role14_port.json。</p>'''+table('模式 显示 数据',[
     ['Collection','默认单全景，轨迹与任务状态','后台三路 RGB、掩膜及日志。仅保留一次 MainOcean.png，saveOverview 可开连续全景'],
     ['Demo','单全景与角色状态','默认关闭重型图像输出，仍写任务和导航日志。demoCapture 可开启图片'],
     ['Debug','Map / 01 / 02 / 03 / Quad','Layers 打开视锥、几何覆盖、通信、轨迹、候选、框或首个可见实例掩膜'],
@@ -152,7 +171,7 @@ def main():
     ['FPS','P95 间隔 ms','最大间隔 ms','P95 主线程独占耗时','GPU ms','读回累计 ms','异步提交至复制累计 ms','编码累计 ms','磁盘写累计 ms','掩膜累计 ms','主线程分配 B','进程峰值采样 B','最大队列','背压次数','提交数','完成数','仿真 s','墙钟 s','RTF'],
     'fps p95FrameMs maxFrameMs cpuOnly gpuMs readMs asyncCompletionMs encodeMs writeMs maskMs allocatedMainBytes peakWorkingSet peakQueue backpressure submitted finished simulation elapsed rtf'.split())])+
     ('<p>两组 RTF 相对变化 %.1f%%。</p>'%((perf[1]['rtf']/perf[0]['rtf']-1)*100) if fresh else '<p class="note">未取得配对实跑数据。此前两个航次的分段墙钟分别为 42.80 s 和 48.86 s，含初始化且角色不同，不能用于计算提速。新截图、队列、丢帧、同步和任务结果均待验。</p>'))
-    sec('03　首帧为何五个目标都在画面中','<p>旧版三艇在 x = −18、0、18 m，z = −72 m 朝北出发，初速约 2 m/s。既有航线、相机朝向和五船布局使目标方位集中于搜索相机视场内。下表按原相机世界四元数与目标位置计算，非零掩膜证明无遮挡或部分可见。两次均为历史记录。</p>'+''.join(map(details,old)))
+    sec('03　首帧为何五个目标都在画面中','<p>旧版三艇在 x = −18、0、18 m，z = −72 m 朝北出发，初速约 2 m/s。既有航线、相机朝向和五船布局使目标方位集中于搜索相机视场内。下表按原相机世界四元数与目标位置计算，非零掩膜证明无遮挡或部分可见。</p>'+(''.join(map(details,old)) if old else '<p class="note">未提供历史对照航次。</p>'))
     static=Counter(x['object_type'] for x in lines(view.p/'GroundTruth/objects.jsonl'))
     sec('04　港区结构与任务变化','''<p>沿用 370 × 370 m 港区和中心 (0, 7) 的 146 × 155 m 任务区。岸线、五段码头与防波堤限制通行。货场、仓库与吊机提供复杂背景。五个目标包含三艘多段航行船与两艘停泊船。晴朗早晨、轻海况，波浪权重 0.2，反射 0.76。</p>
     <p>Medium 按布局种子扰动航标，交通种子平移船舶和整条航线，任务种子偏移搜索终点，环境种子改变太阳方位。搜索云台以 22 s 为周期扫视，默认映射 A 首帧偏航由 +14° 调为 −56°。理论右边界约 −2.2°，右侧目标应延后出现，实际可见性以掩膜为准。</p>
@@ -166,18 +185,25 @@ def main():
     '''<p>角色动作读取带噪本艇位置、姿态、匿名雷达和已到达消息。与实际视觉检测有区别，雷达没有完整视觉遮挡建模。低层规划安全否决仍可用仿真真值，可能间接影响轨迹。不可用于声称纯感知自主避碰。R/T 的有限航向修正只在前 8.8 s 且安全控制未接管时生效。完整往复、未覆盖区域优先、真实船型确认与拒绝、长期持续追随尚未完成。</p>
     <p>普通采集标记 sensor_based。scripted_oracle 归档由普通加载器拒绝，未新增真值驱动的脚本交接编排。Oracle_R 裁剪单独存储。任务消息、估计框和未来轨迹不进入默认推理投影。未人工确认的属性仍标未知。</p>''')
     taskrows=[[m['send_tick'],m['sender'],m['recipient'],m['message_type'],m['message_id'].split('/')[-1],m['parent_message_id'].split('/')[-1],view.receipts.get(k,{}).get('simulation_tick',m['delivery_status'])] for k,m in sorted(view.tasks.items(),key=lambda x:x[1]['send_tick'])]
+    baseline_path=Path(args.baseline_release)/'manifest.json' if args.baseline_release else paths().roles/'Role14/S02_20261218/manifest.json'
+    baseline_manifest=read(baseline_path) if baseline_path.is_file() else None
     sec('07　通信、交接与数据量','''<p>通信路径为候选上报 → 请求识别 → 识别反馈 → 交接与跟踪请求 → 关联应答或失败 → 跟踪更新或丢失与重搜。此为可执行分支，实际记录见下。主键为任务、消息、父消息和关联 ID。状态广播不计任务成功。</p>'''+
         (table('发送tick 从 到 类型 尾号 父尾号 接收tick或状态',taskrows) if taskrows else '<p>当前展示航次无任务级消息。没有可供确认的实跑交接。</p>')+
         table('艇 角色 RGB分辨率 RGB频率 RGB张 GPS条 IMU条',[[u,view.mapping[u],str(b['camera']['width'])+' × '+str(b['camera']['height']),b['camera']['hz']]+[len(view.sensors[u,k]) for k in ('rgb','gps','imu')] for u,b in view.boats.items()])+
-        '<p>历史 Role14 预览统计和新预览结果分列，Mixed 仅索引，不增加图片。</p>'+table('集合 历史预览 本次新预览',[[k,m['mixed'] if k=='Mixed' else m['counts'].get(k,0),('未生成' if not release else release['mixed'] if k=='Mixed' else release['counts'].get(k,0))] for m in [read(paths().roles/'Role14/S02_20261218/manifest.json')] for k in ['Dataset_S','Dataset_R','Dataset_T','Mixed','Oracle_R']])+
+        '<p>历史 Role14 预览统计和新预览结果分列，Mixed 仅索引，不增加图片。</p>'+table('集合 历史预览 本次新预览',[[k,('无历史基线' if baseline_manifest is None else baseline_manifest['mixed'] if k=='Mixed' else baseline_manifest['counts'].get(k,0)),('未生成' if not release else release['mixed'] if k=='Mixed' else release['counts'].get(k,0))] for k in ['Dataset_S','Dataset_R','Dataset_T','Mixed','Oracle_R']])+
         '<p>TaskEvents.jsonl 绑定 measurement_tick、rgb_tick、simulation_tick、frame_id、候选框与来源、云台角和本地关联。PortEvidence 中 task_chain 与 role_windows 回溯原始相机、控制、消息和监督。时间不重合的事件不生成裁剪。按 Mission、布局种子、实例及配对绑定分组，空集合保持空。</p>')
     data=read(ROOT/'Configs/MaritimeV12/assets.json')
     sec('08　已有资产与授权','<p>本轮没有下载素材。沿用 VRX WAM-V、Crest 及以下 46 个网格。船型包括货船、集装箱船、渔船、快艇、拖轮、游艇和客船。代理货舱和同源外观不可视为新增细分类别。巡逻艇专用船体尚未单独确认。资产映射见 library.json，源包摘要见 assets.json，分发前请复核 ExternalAssets/LICENSES。</p>'+table('本地来源 作者 许可 关联网格',[[s['title'],s.get('author','见清单'),s['license'],', '.join(m['mesh'] for m in data['meshes'] if m['source']==s['title'])] for s in data['sources']]))
     sec('09　质量门与后续','''<p>本轮开发检查通过 Unity 安装目录自带的 Roslyn 编译运行时和编辑器程序集。历史四类入口各读取一个预览样本。内存测试覆盖合法消息链、任务隔离、未来测量、晚到父消息、真实 ID 与类别注入拒绝、历史原图裁剪往返、旋转遮挡盒。修复历史归档没有 protocol_id 时的派生兼容问题。用历史轮换 B 原始数据在内存中复核 R 首帧分类、T 连续五帧运动理解和 S 首帧区域评估，并用临时任务状态检查新增监督字段可通过 Schema。测试包未写入正式数据。</p>
     <p class="note">暂缓正式采集。须核实新截图、首帧子集与后续首见、转向和遮挡、任务日志、RGB 方向与色彩、掩膜边缘、同步与写盘排空，以及安全联锁记录。任何失败都保留原始航次。尚未进行完整回归、长时压测、模型训练或基准评测。</p>''')
-    manifest=read(ROOT/'Docs/Role14/PortFiles.json')
-    files=[[k,kind,digest(ROOT/k)] for k,kind in manifest.items()]
-    sec('10　文件清单与 SHA-256',table('工程相对路径 操作 SHA-256',files))
+    manifest_path=ROOT/'Docs/Role14/PortFiles.json'
+    if manifest_path.is_file():
+        manifest=read(manifest_path)
+        files=[[k,kind,digest(ROOT/k)] for k,kind in manifest.items() if (ROOT/k).is_file()]
+        sec('10　文件清单与 SHA-256',table('工程相对路径 操作 SHA-256',files))
+    else:
+        files=[]
+        sec('10　文件清单与 SHA-256','<p class="note">未找到 Docs/Role14/PortFiles.json。</p>')
     dest=out/'HMR-USV-Role14-Port-Implementation-Report.html'
     dest.write_text(''.join(page)+'</main></html>',encoding='utf8')
     (out/'sha256.json').write_text(encode(dict(files=files,report=digest(dest),source_mission=view.mid)),encoding='utf8')

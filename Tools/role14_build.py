@@ -64,7 +64,7 @@ def inspect(a):
             gt=rows(a.p/u/'GroundTruth'/(sensor+'.csv'))
             check([r['timestamp_utc'] for r in gt]==[r['timestamp_utc'] for r in a.sensors[u,sensor]],'ideal sync')
     a.port_events=defaultdict(list);a.static=[]
-    if a.settings.get('portTask') and a.sc=='S02' and a.new:
+    if a.settings.get('portTask') and a.new and (a.p/'GroundTruth/objects.jsonl').is_file() and all((a.p/u/'TaskEvents.jsonl').is_file() for u in BOATS):
         a.static=list(lines(a.p/'GroundTruth/objects.jsonl'))
         for u in sorted(BOATS):
             for event in lines(a.p/u/'TaskEvents.jsonl'):
@@ -238,10 +238,13 @@ def samples(a,u,cfg,out,stats):
                         candidate_local_id=local['local_track_id'] if local else None,
                         recognition_request=[m['message_id'] for m in linked if m['message_type']=='RECOGNITION_REQUEST'],
                         never_visible_at_end=sorted(set(a.labels[u,i])-set(seen)) if i==len(a.sensors[u,'rgb']) else None)
-                elif ds=='R' and local and local['simulation_tick']==tick and local.get('candidate_bbox'):
-                    label.update(candidate_bbox=local['candidate_bbox'],candidate_source=local['bbox_source'],
-                        candidate_local_id=local['local_track_id'],candidate_crop_ref=f'PortEvidence/{a.split}/{a.mid}/candidate_{i:06d}.png',
-                        verification_result='unverified')
+                elif ds=='R':
+                    from role14_port import select_tick_event
+                    exact=select_tick_event(a.port_events.get((u,i),[]),tick)
+                    if exact and exact.get('candidate_bbox'):
+                        label.update(candidate_bbox=exact['candidate_bbox'],candidate_source=exact['bbox_source'],
+                            candidate_local_id=exact['local_track_id'],candidate_crop_ref=f'PortEvidence/{a.split}/{a.mid}/candidate_{i:06d}.png',
+                            verification_result='unverified')
                 elif ds=='T':
                     label.update(local_track_id=local['local_track_id'] if local else None,
                         estimated_motion=[x['observation'] for x in task_events if x.get('observation')],
@@ -375,6 +378,12 @@ def build(dirs,out,cfg):
          natural=dict(Counter(x['sample_type'] for x in index)),policy_digest=sha(POLICY),model_results=None)
     from role14_port import export
     report['task_events']=export(archives,out)
+    for split_name in ('train','val','test','ood_test'):
+        r_path=out/'Dataset_R'/(split_name+'.jsonl')
+        if not r_path.is_file():continue
+        for row in lines(r_path):
+            ref=row['supervision']['labels'].get('candidate_crop_ref')
+            if ref:check(trusted_file(out,ref).is_file(),'missing candidate crop '+ref)
     write(out/'manifest.json',report)
     return report
 

@@ -6,21 +6,34 @@ namespace HmrUsv
 {
     internal sealed class RgbCapture : IDisposable
     {
+        private const int PoolSize = 3;
         private readonly Camera camera;
-        private readonly RenderTexture target;
+        private readonly RenderTexture[] targets;
         private readonly Texture2D pixels;
+        private int slot;
 
         public RgbCapture(Camera camera, int width, int height)
         {
             this.camera = camera;
-            target = new RenderTexture(width, height, 24, RenderTextureFormat.ARGB32)
-                { name = camera.name + " RGB" };
-            if (!target.Create())
-            {
-                UnityEngine.Object.Destroy(target);
-                throw new InvalidOperationException("Could not allocate render target for " + camera.name);
-            }
+            targets = new RenderTexture[PoolSize];
             pixels = new Texture2D(width, height, TextureFormat.RGB24, false);
+            for (int i = 0; i < PoolSize; i++)
+            {
+                var rt = new RenderTexture(width, height, 24, RenderTextureFormat.ARGB32)
+                    { name = $"{camera.name} RGB {i}" };
+                if (!rt.Create())
+                {
+                    UnityEngine.Object.Destroy(rt);
+                    for (int j = 0; j < i; j++)
+                    {
+                        targets[j].Release();
+                        UnityEngine.Object.Destroy(targets[j]);
+                    }
+                    UnityEngine.Object.Destroy(pixels);
+                    throw new InvalidOperationException("Could not allocate render target for " + camera.name);
+                }
+                targets[i] = rt;
+            }
         }
 
         public void Save(string path)
@@ -29,16 +42,22 @@ namespace HmrUsv
             float previousAspect = camera.aspect;
             RenderTexture previousTarget = camera.targetTexture;
             RenderTexture previousActive = RenderTexture.active;
+            var p=CapturePipeline.Current;
+            bool asyncMode=p!=null && !p.options.Baseline && SystemInfo.supportsAsyncGPUReadback;
+            RenderTexture target=targets[asyncMode?slot:0];
+            if(asyncMode){
+                slot=(slot+1)%targets.Length;
+                p.WaitForRenderTexture(target);
+            }
             try
             {
                 camera.targetTexture = target;
                 camera.rect = new Rect(0, 0, 1, 1);
                 camera.aspect = (float)target.width / target.height;
-                var p=CapturePipeline.Current;
                 long t=CapturePipeline.Now;
                 camera.Render();
                 if(p!=null){p.renders++;p.renderMs+=CapturePipeline.Ms(t);}
-                if(p!=null && !p.options.Baseline && SystemInfo.supportsAsyncGPUReadback){
+                if(asyncMode){
                     p.AsyncRgb(path,target);return;
                 }
                 RenderTexture.active = target;
@@ -58,9 +77,18 @@ namespace HmrUsv
 
         public void Dispose()
         {
-            target.Release();
-            UnityEngine.Object.Destroy(target);
-            UnityEngine.Object.Destroy(pixels);
+            var p = CapturePipeline.Current;
+            if (targets != null)
+            {
+                foreach (var rt in targets)
+                {
+                    if (!rt) continue;
+                    p?.WaitForRenderTexture(rt);
+                    rt.Release();
+                    UnityEngine.Object.Destroy(rt);
+                }
+            }
+            if (pixels) UnityEngine.Object.Destroy(pixels);
         }
     }
 }

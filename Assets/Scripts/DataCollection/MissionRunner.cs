@@ -229,7 +229,7 @@ namespace HmrUsv
                     demoFrameLimit = true;
                     Application.targetFrameRate = previousFrameRate > 0 ? Math.Min(60, previousFrameRate) : 60;
                 }
-                port=extended&&seaCode=="S02"&&view.portTask;
+                port=extended&&view.portTask&&view.AllowsScenario(seaCode);
                 var storage = StoragePaths.Load();
                 config.collectionRoot = storage.Collection(config.collectionRoot);
                 if(seaCode.Length>0){

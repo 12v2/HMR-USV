@@ -31,6 +31,8 @@ namespace HmrUsv
 
         public Vector2 Measured;
         public float Yaw;
+        public Quaternion Attitude = Quaternion.identity;
+        public float Altitude;
         public BoatCounts Counts { get; }
 
         public BoatLog(string missionDirectory, string missionId, BoatConfig config,
@@ -87,6 +89,7 @@ namespace HmrUsv
                 idealGps.WriteLine(common+$"{research.scenarioId},gps_truth,{Counts.gps+1},"+FormattableString.Invariant($"{truth.longitudeDeg:R},{truth.latitudeDeg:R},{truth.altitudeMeters:R}"));
                 var noisy=antenna+new Vector3(Gaussian()*research.gpsHorizontalSigma,Gaussian()*research.gpsVerticalSigma,Gaussian()*research.gpsHorizontalSigma);
                 Measured=new Vector2(noisy.x,noisy.z);
+                Altitude=noisy.y;
                 var fix=gps.Sample(noisy);
                 string altitude = config.gps.altitudeAvailable ?
                     fix.altitudeMeters.ToString("F4", CultureInfo.InvariantCulture) : "";
@@ -101,7 +104,7 @@ namespace HmrUsv
                 var r=truth.attitude;
                 idealImu.WriteLine(common+$"{research.scenarioId},imu_truth,{Counts.imu+1},"+ResearchRecorder.Numbers(r.x,r.y,r.z,r.w)+","+Components(truth.gyro)+","+Components(truth.acceleration)+","+Components(truth.specificForce));
                 var sample = imu.Sample(platform, config);
-                Quaternion q = sample.attitude; Yaw=q.eulerAngles.y;
+                Quaternion q = sample.attitude; Attitude=q; Yaw=q.eulerAngles.y;
                 imuRows.WriteLine(prefix + FormattableString.Invariant($"SIM_IMU,{q.x:R},{q.y:R},{q.z:R},{q.w:R},") +
                     $"{Components(sample.gyro)},{Components(sample.acceleration)},{Components(sample.specificForce)}");
                 Counts.imu++;

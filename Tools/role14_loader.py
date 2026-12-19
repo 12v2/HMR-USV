@@ -35,6 +35,7 @@ class Release:
             seen.add(sid)
             a=self.archive(mid)
             authorize(row,a)
+            check('instance_id' not in row['supervision']['labels'],'deployment row must not carry instance_id')
             check(sid==sha([mid,row['usv_id'],row['task_type'],row['provenance']['source_frame_ids'],'deployment',None]),'sample identity')
             yield row,a
 

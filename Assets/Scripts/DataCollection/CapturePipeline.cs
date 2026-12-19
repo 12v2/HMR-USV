@@ -15,10 +15,13 @@ namespace HmrUsv {
         public string revision,mode,protocol_id,difficulty;
         public bool saveOverview,demoCapture,portTask;
         public int queueLimit,layoutSeed,trafficSeed,missionSeed,environmentSeed;
+        public int guideMaxTick,searchReportCooldownTicks=150,recognitionResetTicks=100;
+        public string[] scenarios;
         public float sweepDeg,periodSeconds,approachRange,associationGate,range,scanArc;
         public Level[] levels;
         public bool Images=>mode!="Demo"||demoCapture;
         public bool Baseline=>mode=="Baseline";
+        public bool AllowsScenario(string code)=>scenarios==null||scenarios.Length==0||scenarios.Contains(code);
         public static PortOptions Load(string root){
             var p=JsonUtility.FromJson<PortOptions>(File.ReadAllText(Path.Combine(root,"Configs/role14_port.json")));
             string choice=ResearchRecorder.Argument("-hmrView","");
@@ -27,7 +30,8 @@ namespace HmrUsv {
 #endif
             if(choice!="")p.mode=choice;
             if(!new[]{"Collection","Demo","Debug","Baseline"}.Contains(p.mode)||p.queueLimit<2||p.queueLimit>32||
-                p.periodSeconds<4||p.associationGate<=0||!new[]{"sensor_based","scripted_oracle"}.Contains(p.protocol_id))
+                p.periodSeconds<4||p.associationGate<=0||!new[]{"sensor_based","scripted_oracle"}.Contains(p.protocol_id)||
+                p.guideMaxTick<0||p.searchReportCooldownTicks<0||p.recognitionResetTicks<0)
                 throw new InvalidDataException("Bad Role14 port options");
             return p;
         }
@@ -44,10 +48,10 @@ namespace HmrUsv {
             foreach(var o in config.scenarios[0].obstacles){
                 float offset=(float)(2*rng.NextDouble()-1)*Selected.trafficShift;
                 o.x+=offset;
-                if(o.mode!="Voyage")continue;
+                if(o.mode!="Voyage"||o.points==null)continue;
                 for(int j=0;j<o.points.Length;j++){
                     o.points[j].x+=offset;
-                    o.legSpeeds[j]*=Selected.speedFactor;
+                    if(o.legSpeeds!=null&&j<o.legSpeeds.Length)o.legSpeeds[j]*=Selected.speedFactor;
                 }
                 o.speed*=Selected.speedFactor;
             }
@@ -76,6 +80,8 @@ namespace HmrUsv {
         class Work {
             public string path;
             public int width,height;
+            public RenderTexture rt;
+            public bool flipY;
             public AsyncGPUReadbackRequest request;
             public long posted;
             public Task task;
@@ -117,9 +123,13 @@ namespace HmrUsv {
             else rgb++;
         }
         public void AsyncRgb(string path,RenderTexture rt){
-            Room();var w=new Work{path=path,width=rt.width,height=rt.height,posted=Now};
+            Room();var w=new Work{path=path,width=rt.width,height=rt.height,rt=rt,flipY=SystemInfo.graphicsUVStartsAtTop,posted=Now};
             w.request=AsyncGPUReadback.Request(rt,0,TextureFormat.RGBA32);
             asyncRequests++;Add(w);
+        }
+        public void WaitForRenderTexture(RenderTexture rt){
+            if(rt==null)return;
+            foreach(var w in work)if(w.task==null && w.rt==rt)Copy(w);
         }
         public void QueuePixels(string path,int width,int height,byte[] data){
             Room();var w=new Work{path=path,width=width,height=height,bytes=data};
@@ -134,6 +144,16 @@ namespace HmrUsv {
         void StartWorker(Work w){
             w.task=Task.Run(()=>{
                 long t=Now;
+                if(w.flipY && w.height>1){
+                    int stride=w.width*4;
+                    var row=new byte[stride];
+                    for(int y=0,half=w.height/2;y<half;y++){
+                        int top=y*stride,bot=(w.height-1-y)*stride;
+                        Buffer.BlockCopy(w.bytes,top,row,0,stride);
+                        Buffer.BlockCopy(w.bytes,bot,w.bytes,top,stride);
+                        Buffer.BlockCopy(row,0,w.bytes,bot,stride);
+                    }
+                }
                 var png=ImageConversion.EncodeArrayToPNG(w.bytes,GraphicsFormat.R8G8B8A8_UNorm,(uint)w.width,(uint)w.height);
                 if(png==null||png.Length==0)throw new IOException(w.path);
                 double enc=Ms(t);t=Now;
@@ -145,15 +165,20 @@ namespace HmrUsv {
         void Copy(Work w){
             long t=Now;
             if(!w.request.done)w.request.WaitForCompletion();
-            if(w.request.hasError)throw new IOException("GPU readback "+w.path);
+            if(w.request.hasError){w.rt=null;throw new IOException("GPU readback "+w.path);}
             var bytes=w.request.GetData<byte>();
-            w.bytes=Rent(bytes.Length);bytes.CopyTo(w.bytes);
+            w.bytes=Rent(bytes.Length);bytes.CopyTo(w.bytes);w.rt=null;
             asyncCompletionMs+=Ms(w.posted);readMs+=Ms(t);reads++;StartWorker(w);
         }
         void CompleteOne(){
             var w=work.Dequeue();
-            if(w.task==null)Copy(w);
-            w.task.GetAwaiter().GetResult();Return(w.bytes);
+            try{
+                if(w.task==null)Copy(w);
+                w.task.GetAwaiter().GetResult();
+            }finally{
+                w.rt=null;
+                if(w.bytes!=null){Return(w.bytes);w.bytes=null;}
+            }
         }
         public void Pump(bool drain){
             foreach(var w in work)if(w.task==null && (drain||w.request.done))Copy(w);

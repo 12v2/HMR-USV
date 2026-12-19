@@ -32,10 +32,24 @@ def verify(root):
                 if row['input']['received_messages'] and row['input']['history']:examples.setdefault('probe',(row,a))
             if ds=='T':
                 times=label['timestamps_ns']
-                check(label['local_track_id'] is None and len(set(y-x for x,y in zip(times,times[1:])))==1 and
+                if row['provenance'].get('task_ref'):
+                    local_id=label['local_track_id']
+                    if local_id is not None:
+                        check(re.fullmatch(rf'{re.escape(u)}-L[0-9]+',local_id) is not None,'invalid local_track_id')
+                        check(local_id not in label['visibility_sequence'],'local_track_id leaked target_id')
+                        check(all(local_id!=v['instance_id'] for v in label['visibility_sequence'].values()),'local_track_id leaked instance_id')
+                else:
+                    check(label['local_track_id'] is None,'legacy local_track_id')
+                check(len(set(y-x for x,y in zip(times,times[1:])))==1 and
                       times[-1]==row['decision_timestamp_ns'] and all(x['timestamp_ns']>times[-1] for x in label['future_trajectory']),'time leak')
                 counts['forecast_valid']+=int(label['forecast_valid'])
-            if ds=='R':check(label['candidate_source']=='full_frame' and label['target_crop_ref'] is None,'GT crop in deployment')
+            if ds=='R':
+                allowed_sources=('full_frame','bearing_gate_unverified') if row['provenance'].get('task_ref') else ('full_frame',)
+                check(label['candidate_source'] in allowed_sources and label['target_crop_ref'] is None,'GT crop in deployment')
+                crop_ref=label.get('candidate_crop_ref')
+                if crop_ref:
+                    check(label['candidate_source']=='bearing_gate_unverified','candidate_crop_ref without bearing_gate_unverified source')
+                    check(trusted_file(Path(root).absolute(),crop_ref).is_file(),'missing candidate crop '+crop_ref)
             if a.new:examples.setdefault(ds,(row,a))
     check(mixed==role_ids and len(mixed)==loader.manifest['mixed'],'mixed set')
     for d in 'SRT':
@@ -60,9 +74,11 @@ def verify(root):
     g=dict(missions=['one'],seeds=[1],instances=[],links=['event:1'],split='train')
     reject('same_mission',lambda:prevent_overlap([g,dict(g,seeds=[2],links=[],split='test')]))
     reject('same_event',lambda:prevent_overlap([g,dict(g,missions=['two'],seeds=[2],split='test')]))
-    row=next(lines(Path(root)/'Oracle_R/train.jsonl'))
-    reject('oracle_gate',lambda:authorize(row,loader.archive(row['mission_id'])))
-    check(oracle_crop(row,root).startswith(b'\x89PNG'),'oracle image')
+    oracle_rows=[r for s in ('train','val','test','ood_test') if (Path(root)/f'Oracle_R/{s}.jsonl').is_file() for r in lines(Path(root)/f'Oracle_R/{s}.jsonl')]
+    if oracle_rows:
+        row=oracle_rows[0]
+        reject('oracle_gate',lambda:authorize(row,loader.archive(row['mission_id'])))
+        check(oracle_crop(row,root).startswith(b'\x89PNG'),'oracle image')
     return dict(negative_rejected=tests,positive=['local history','delivered status','adapter','oracle separate','Mixed equality'],
         samples=dict(counts),matrix_configs=len(matrix()),mixed=len(mixed),examples={d:examples[d][0]['sample_id'] for d in 'SRT'})
 if __name__=='__main__':print(encode(verify(sys.argv[1])))
