@@ -1,0 +1,106 @@
+{
+  "matches": [
+    {
+      "pair": [
+        "library/platform_beach",
+        "library/platform_stone"
+      ],
+      "flags": [
+        "shared_geometry",
+        "material_only_variant"
+      ]
+    }
+  ],
+  "shared_prefabs": {
+    "wamv": [
+      "USV_01",
+      "USV_02",
+      "USV_03"
+    ]
+  },
+  "catalog_aliases": {
+    "library/boat-fishing-small": [
+      "FishingBoat",
+      "fishing_boat"
+    ],
+    "library/boat-speed-g": [
+      "PatrolBoat",
+      "patrol_boat"
+    ],
+    "library/boat-speed-j": [
+      "SpeedBoat",
+      "speedboat"
+    ],
+    "library/boat-tug-b": [
+      "WorkBoat",
+      "work_boat"
+    ],
+    "library/cargo-container-a": [
+      "DriftingContainer",
+      "floating_container"
+    ],
+    "library/log_large": [
+      "DriftingTimber",
+      "driftwood"
+    ],
+    "library/product-tanker": [
+      "OilTanker",
+      "oil_tanker"
+    ],
+    "library/ship-cargo-a": [
+      "ContainerShip",
+      "container_ship"
+    ],
+    "library/ship-cargo-c": [
+      "MerchantShip",
+      "merchant_ship"
+    ]
+  },
+  "independent_asset": [
+    "ContainerShip",
+    "MerchantShip",
+    "OilTanker",
+    "FishingBoat",
+    "SpeedBoat",
+    "PatrolBoat",
+    "WorkBoat",
+    "DriftingContainer",
+    "DriftingTimber",
+    "RowBoat",
+    "LargeContainer",
+    "BulkCargo",
+    "Trawler",
+    "Tug",
+    "WaterTaxi",
+    "Rescue",
+    "Passenger",
+    "Yacht",
+    "HarborService",
+    "CrewTransfer",
+    "library/building-f",
+    "library/building-k",
+    "library/buoy-flag",
+    "library/buoy",
+    "library/cargo-pile-a",
+    "library/cargo-pile-b",
+    "library/chimney-large",
+    "library/cliff_blockSlope_stone",
+    "library/detail-tank-large",
+    "library/platform_grass",
+    "library/rock_largeA",
+    "library/rock_largeC",
+    "library/rock_largeE",
+    "library/rock_largeF",
+    "library/shipping-container-b",
+    "library/tree_palmBend",
+    "library/tree_palmDetailedTall",
+    "library/v12-harbour-crane",
+    "library/v12-lighthouse",
+    "library/v12-proc-building-industry-offshore-platform",
+    "library/v12-proc-preview-bridge-arch",
+    "library/v12-proc-preview-bridge-truss",
+    "library/v12-proc-prop-port-crane",
+    "library/windmill",
+    "wamv"
+  ]
+}

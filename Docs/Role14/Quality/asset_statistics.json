@@ -1,0 +1,17 @@
+{
+  "scenarios": 10,
+  "traffic_types": 21,
+  "vessel_types": 18,
+  "traffic_visual_classes": 21,
+  "traffic_geometry": 20,
+  "procedural_proxies": 1,
+  "library_files": 46,
+  "unique_library_geometry": 45,
+  "unique_with_wamv": 46,
+  "prefabs": 6,
+  "prefab_guids": 6,
+  "review_rows": 48,
+  "variants": 21,
+  "similar_pairs": 149,
+  "approved": 0
+}

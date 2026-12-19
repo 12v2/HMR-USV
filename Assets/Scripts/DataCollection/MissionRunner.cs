@@ -236,6 +236,8 @@ namespace HmrUsv
                     sea=SeaProfile.Load(root,seaCode,config,extended);
                     if(extended)plan12=CapturePlan.Apply(sea,config,ResearchRecorder.Argument("-hmrWindow",
                         selection.Length==3 && selection[0]=="Sea12"?selection[2]:"survey"));
+                    if(plan12?.duration!=null && plan12.duration.timeout_policy!="complete_window" && !port)
+                        throw new InvalidDataException("Event-driven duration requires enabled Role14 tasks");
                     if(extended)channel=new RoleChannel(root,config,plan12);
                     config=MissionConfig.Parse(config.ToReplayJson());
                 }
@@ -544,7 +546,7 @@ namespace HmrUsv
                             b.camera.width, b.camera.height);
                     }
                     if(tick==0) recorder.Event(b.id,b.role,1,utc,"assigned");
-                    if(tick==totalTicks-1) recorder.Event(b.id,b.role,2,utc,
+                    if(plan12?.duration==null && tick==totalTicks-1) recorder.Event(b.id,b.role,2,utc,
                         navigation!=null && !platforms[i].State.arrived?"navigation_timeout":"finished");
                 }
                 int trajectoryInterval = config.simulationHz / research.trajectoryHz;
@@ -568,7 +570,20 @@ namespace HmrUsv
                 if(plan12!=null && tick+1==plan12.stopAfter){
                     tick++;Finish("Stopped");Interrupted=true;return;
                 }
-                if (++tick >= totalTicks){
+                ++tick;
+                if(plan12?.duration!=null){
+                    string outcome=plan12.duration.Step(tick,channel);
+                    if(outcome==null)return;
+                    if(fleet?.audit!=null && fleet.audit.infringements>0)
+                        throw new InvalidDataException("Autonomous safety violation. See SafetyEvaluation.");
+                    for(int i=0;i<config.usvs.Length;i++){
+                        var boat=config.usvs[i];
+                        recorder.Event(boat.id,boat.role,2,utc,plan12.duration.end_reason??outcome);
+                    }
+                    if(outcome!="Completed")Error=plan12.duration.end_reason??outcome;
+                    Finish(outcome);return;
+                }
+                if (tick >= totalTicks){
                     if(navigation!=null)for(int i=0;i<platforms.Length;i++)
                         if(!platforms[i].State.arrived)throw new InvalidDataException(
                             $"{Phase} timeout {config.usvs[i].id} after W{platforms[i].State.waypoint}, terminal stop not confirmed");
@@ -617,6 +632,24 @@ namespace HmrUsv
                 try { if(sea==null)LatestMission.Publish(config.collectionRoot, MissionDirectory, missionId, config.usvs); }
                 catch (IOException exception) { report.latestPublicationError = exception.Message; }
                 catch (UnauthorizedAccessException exception) { report.latestPublicationError = exception.Message; }
+            }
+            if(plan12!=null && fleet?.audit!=null){
+                int count=fleet.audit.intercepts;
+                string code=view.protocol_id=="sensor_based" && count>0?"sensor_based_with_safety_shield":view.protocol_id;
+                // A veto aborts before commit. There is no measured override interval.
+                string impact=count==0?"0":"null";
+                var auditJson="{\"mission_id\":\""+missionId+"\",\"protocol_id\":\""+code+
+                    "\",\"oracle_intervention_count\":"+count+
+                    ",\"oracle_intervention_duration_s\":"+impact+
+                    ",\"oracle_intervention_ratio\":"+(tick==0?"null":impact)+
+                    ",\"oracle_affected_frame_count\":"+impact+
+                    ",\"oracle_affected_event_count\":"+impact+
+                    ",\"oracle_control_override_count\":0,\"oracle_high_level_dependency_count\":null}";
+                File.WriteAllText(Path.Combine(MissionDirectory,"oracle_intervention_report.json"),auditJson);
+            }
+            if(plan12?.duration!=null){
+                plan12.duration.end_reason=plan12.duration.end_reason??status;
+                File.WriteAllText(Path.Combine(MissionDirectory,"duration_profile.json"),JsonUtility.ToJson(plan12.duration,true));
             }
             File.WriteAllText(Path.Combine(MissionDirectory, "mission_report.json"), JsonUtility.ToJson(report, true));
             if (!string.IsNullOrEmpty(report.latestPublicationError))

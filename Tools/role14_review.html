@@ -1,0 +1,82 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><title>Role14 · 证据复核</title>
+<style>
+body{margin:3vw;background:#f1f5f8;color:#163449;font:15px/1.6 system-ui}
+header,main{display:flex;gap:16px;flex-wrap:wrap}main{margin-top:16px}
+section{flex:2;min-width:330px}article{flex:1;min-width:330px}
+section,article,header{background:white;padding:20px;border-radius:15px}
+button,input,select{padding:8px;max-width:100%;border:1px solid #b8c8d4;border-radius:6px;background:white}
+button{cursor:pointer}button:hover,#save{background:#006c70;color:white}label{display:flex;justify-content:space-between;margin:6px 0;gap:8px}
+img{max-width:100%;max-height:480px}#sheet{width:min(100%,440px);aspect-ratio:1;background-size:300% 200%;margin:auto}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px}output{color:#006c70}#detail{color:#48637a}
+</style><h1>HMR-USV　/　证据复核</h1>
+<header><select id="mode"><option value="asset">资产审核</option><option value="image">实例复核</option></select>
+<input id="user" placeholder="审核人 ID（必填）"><input id="filter" placeholder="类别或分层条件">
+<select id="state"><option value="">全部状态</option><option>unreviewed</option><option>approved</option><option>ambiguous</option><option>needs_correction</option><option>rejected</option></select>
+<label><input id="conflict" type="checkbox">冲突或相似</label><output id="progress"></output></header>
+<main><section><button id="prev">← 上一个</button> <button id="next">下一个 →</button>
+<h2 id="name"></h2><div id="asset"><div id="sheet"></div><div id="angles"></div></div>
+<div id="image"><label>隐藏真实类别<input id="blind" type="checkbox" checked></label><label>目标框<input id="box" type="checkbox" checked></label><label>掩膜<input id="mask" type="checkbox"></label><img id="raw"><br><img id="crop"></div><pre id="detail"></pre></section>
+<article><div id="form"></div><button id="save">保存审核</button> <button id="undo">撤销上次保存</button> <output id="status"></output></article></main>
+<script>
+const $=id=>document.getElementById(id),el=t=>document.createElement(t)
+let data=[],schema,pos=0,mode='asset',angle=4
+const key=()=>mode+'-'+$('user').value
+function orient(i){angle=i;$('sheet').style.backgroundPosition=(i%3*50)+'% '+Math.floor(i/3)*100+'%'}
+;['正面 +Z','背面','左','右','斜侧','俯视'].forEach((v,i)=>{let b=el('button');b.textContent=v;b.onclick=()=>orient(i);$('angles').append(b)})
+async function load(){
+ mode=$('mode').value
+ let result=await (await fetch('/list/'+mode+'?user='+encodeURIComponent($('user').value.trim()))).json()
+ schema=result.schema.properties
+ data=result.rows.filter(x=>(!$('conflict').checked||x.conflict)&&(!$('state').value||$('state').value===(x.saved.semantic_review_status||'unreviewed'))&&JSON.stringify(x.meta).toLowerCase().includes($('filter').value.toLowerCase()))
+ pos=Math.max(0,data.findIndex(x=>x.i===Number(localStorage.getItem(key()))))
+ $('progress').textContent='已复核 '+result.rows.filter(x=>x.saved.semantic_review_status&&x.saved.semantic_review_status!='unreviewed').length+' / '+result.rows.length
+ show()
+}
+function media(){
+ let x=data[pos];if(!x)return
+ let m=structuredClone(x.meta),url='/media/'+mode+'/'+x.i
+ if(mode==='asset'){
+ $('sheet').hidden=!m.preview;$('sheet').style.backgroundImage=m.preview?'url('+url+')':'none';orient(angle)
+ }else{
+ if($('blind').checked)m.tags[1]='已隐藏'
+ $('raw').src=url+'?box='+Number($('box').checked)+'&mask='+Number($('mask').checked)
+ $('crop').hidden=!m.visible_pixels;if(m.visible_pixels)$('crop').src=url+'?crop=1'
+ }
+ $('detail').textContent=JSON.stringify(m,null,2)
+}
+function show(){
+ $('asset').hidden=mode!=='asset'||!data.length;$('image').hidden=mode!=='image'||!data.length
+ $('form').replaceChildren();$('detail').textContent=''
+ if(!data.length){$('name').textContent='暂无匹配记录';return}
+ let x=data[pos];localStorage.setItem(key(),x.i)
+ $('name').textContent=(pos+1)+' / '+data.length+'　'+(x.meta.asset_id||'观测帧 '+x.meta.frame)
+ media()
+ for(let [k,s] of Object.entries(schema)){
+ if(k==='reviewed_by')continue
+ let label=el('label'),input=el(s.enum?'select':'input')
+ label.textContent=k
+ if(s.enum)for(let v of s.enum)input.add(new Option(v,v))
+ let value=x.saved[k]??x.meta[k]??s.enum?.[0]??''
+ if(s.type==='boolean'){input.type='checkbox';input.checked=!!value}
+ else input.value=Array.isArray(value)?value.join(','):value
+ input.id='v_'+k;label.append(input);$('form').append(label)
+ }
+}
+async function save(undo){
+ if(!data.length)return
+ let fields={reviewed_by:$('user').value.trim()}
+ for(let [k,s] of Object.entries(schema)){
+ if(k==='reviewed_by')continue
+ let v=$('v_'+k)
+ fields[k]=s.type==='boolean'?v.checked:s.type==='array'?v.value.split(/[,，]/).map(x=>x.trim()).filter(Boolean):v.value===''&&Array.isArray(s.type)?null:v.value
+ }
+ let result=await (await fetch('/edit/'+mode+'/'+data[pos].i,{method:'POST',headers:{'Content-Type':'application/json','X-Review':'__TOKEN__'},body:JSON.stringify({undo,data:fields})})).json()
+ $('status').textContent=result.error||(undo?'已撤销':'已保存');if(result.ok)await load()
+}
+$('save').onclick=()=>save(false);$('undo').onclick=()=>save(true)
+for(let id of ['user','filter','state','conflict','mode'])$(id).onchange=load
+for(let id of ['box','mask','blind'])$(id).onchange=media
+$('prev').onclick=()=>{if(data.length)pos=(pos+data.length-1)%data.length;show()}
+$('next').onclick=()=>{if(data.length)pos=(pos+1)%data.length;show()}
+load()
+</script>

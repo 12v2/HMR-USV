@@ -1,0 +1,35 @@
+{
+  "scope": "github_only",
+  "real_mission_count": 0,
+  "oracle_intervention_count": null,
+  "oracle_intervention_duration_s": null,
+  "oracle_intervention_ratio": null,
+  "oracle_affected_frame_count": null,
+  "oracle_affected_event_count": null,
+  "oracle_control_override_count": null,
+  "oracle_high_level_dependency_count": null,
+  "missions": [],
+  "fixture_only": {
+    "vetoes": 1,
+    "unknown_duration_ratio": null,
+    "intervals": [
+      [
+        10,
+        20
+      ],
+      [
+        15,
+        23
+      ],
+      [
+        28,
+        50
+      ]
+    ],
+    "window": [
+      0,
+      30
+    ],
+    "union_length": 15
+  }
+}

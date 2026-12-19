@@ -1,0 +1,5037 @@
+[
+  {
+    "instruction_id": "environment_understanding.zh.1",
+    "template_family_id": "zh.1",
+    "role_id": "environment_search",
+    "group": "S",
+    "task_type": "environment_understanding",
+    "task_definition": "当前交通目标是否分布在至少两个图像水平三等分区",
+    "language": "zh",
+    "instruction": "请根据本艇可用观测，判断当前交通目标是否分布在至少两个图像水平三等分区。",
+    "required_observations": [
+      "rgb",
+      "gps",
+      "imu"
+    ],
+    "required_history": "current",
+    "required_messages": [],
+    "output_schema": "environment_understanding",
+    "supervision_source": "simulation_geometry",
+    "eligibility_conditions": [
+      "authorized",
+      "evidence_required",
+      "bool"
+    ],
+    "template_split": "standard",
+    "template_version": "1.0"
+  },
+  {
+    "instruction_id": "environment_understanding.zh.2",
+    "template_family_id": "zh.2",
+    "role_id": "environment_search",
+    "group": "S",
+    "task_type": "environment_understanding",
+    "task_definition": "当前交通目标是否分布在至少两个图像水平三等分区",
+    "language": "zh",
+    "instruction": "值班记录需要填写以下内容。请报告当前交通目标是否分布在至少两个图像水平三等分区。",
+    "required_observations": [
+      "rgb",
+      "gps",
+      "imu"
+    ],
+    "required_history": "current",
+    "required_messages": [],
+    "output_schema": "environment_understanding",
+    "supervision_source": "simulation_geometry",
+    "eligibility_conditions": [
+      "authorized",
+      "evidence_required",
+      "bool"
+    ],
+    "template_split": "standard",
+    "template_version": "1.0"
+  },
+  {
+    "instruction_id": "environment_understanding.zh.3",
+    "template_family_id": "zh.3",
+    "role_id": "environment_search",
+    "group": "S",
+    "task_type": "environment_understanding",
+    "task_definition": "当前交通目标是否分布在至少两个图像水平三等分区",
+    "language": "zh",
+    "instruction": "仅使用所给证据，回答关于当前交通目标是否分布在至少两个图像水平三等分区的问题。",
+    "required_observations": [
+      "rgb",
+      "gps",
+      "imu"
+    ],
+    "required_history": "current",
+    "required_messages": [],
+    "output_schema": "environment_understanding",
+    "supervision_source": "simulation_geometry",
+    "eligibility_conditions": [
+      "authorized",
+      "evidence_required",
+      "bool"
+    ],
+    "template_split": "standard",
+    "template_version": "1.0"
+  },
+  {
+    "instruction_id": "environment_understanding.zh.4",
+    "template_family_id": "zh.4",
+    "role_id": "environment_search",
+    "group": "S",
+    "task_type": "environment_understanding",
+    "task_definition": "当前交通目标是否分布在至少两个图像水平三等分区",
+    "language": "zh",
+    "instruction": "请核对传感器记录并给出当前交通目标是否分布在至少两个图像水平三等分区。",
+    "required_observations": [
+      "rgb",
+      "gps",
+      "imu"
+    ],
+    "required_history": "current",
+    "required_messages": [],
+    "output_schema": "environment_understanding",
+    "supervision_source": "simulation_geometry",
+    "eligibility_conditions": [
+      "authorized",
+      "evidence_required",
+      "bool"
+    ],
+    "template_split": "standard",
+    "template_version": "1.0"
+  },
+  {
+    "instruction_id": "environment_understanding.zh.5",
+    "template_family_id": "zh.5",
+    "role_id": "environment_search",
+    "group": "S",
+    "task_type": "environment_understanding",
+    "task_definition": "当前交通目标是否分布在至少两个图像水平三等分区",
+    "language": "zh",
+    "instruction": "为本次海事观测生成一项结构化结论。待核查的内容为当前交通目标是否分布在至少两个图像水平三等分区。",
+    "required_observations": [
+      "rgb",
+      "gps",
+      "imu"
+    ],
+    "required_history": "current",
+    "required_messages": [],
+    "output_schema": "environment_understanding",
+    "supervision_source": "simulation_geometry",
+    "eligibility_conditions": [
+      "authorized",
+      "evidence_required",
+      "bool"
+    ],
+    "template_split": "heldout",
+    "template_version": "1.0"
+  },
+  {
+    "instruction_id": "candidate_discovery.zh.1",
+    "template_family_id": "zh.1",
+    "role_id": "environment_search",
+    "group": "S",
+    "task_type": "candidate_discovery",
+    "task_definition": "当前图像是否存在可见交通目标",
+    "language": "zh",
+    "instruction": "请根据本艇可用观测，判断当前图像是否存在可见交通目标。",
+    "required_observations": [
+      "rgb",
+      "gps",
+      "imu"
+    ],
+    "required_history": "current",
+    "required_messages": [],
+    "output_schema": "candidate_discovery",
+    "supervision_source": "simulation_geometry",
+    "eligibility_conditions": [
+      "authorized",
+      "evidence_required",
+      "bool"
+    ],
+    "template_split": "standard",
+    "template_version": "1.0"
+  },
+  {
+    "instruction_id": "candidate_discovery.zh.2",
+    "template_family_id": "zh.2",
+    "role_id": "environment_search",
+    "group": "S",
+    "task_type": "candidate_discovery",
+    "task_definition": "当前图像是否存在可见交通目标",
+    "language": "zh",
+    "instruction": "值班记录需要填写以下内容。请报告当前图像是否存在可见交通目标。",
+    "required_observations": [
+      "rgb",
+      "gps",
+      "imu"
+    ],
+    "required_history": "current",
+    "required_messages": [],
+    "output_schema": "candidate_discovery",
+    "supervision_source": "simulation_geometry",
+    "eligibility_conditions": [
+      "authorized",
+      "evidence_required",
+      "bool"
+    ],
+    "template_split": "standard",
+    "template_version": "1.0"
+  },
+  {
+    "instruction_id": "candidate_discovery.zh.3",
+    "template_family_id": "zh.3",
+    "role_id": "environment_search",
+    "group": "S",
+    "task_type": "candidate_discovery",
+    "task_definition": "当前图像是否存在可见交通目标",
+    "language": "zh",
+    "instruction": "仅使用所给证据，回答关于当前图像是否存在可见交通目标的问题。",
+    "required_observations": [
+      "rgb",
+      "gps",
+      "imu"
+    ],
+    "required_history": "current",
+    "required_messages": [],
+    "output_schema": "candidate_discovery",
+    "supervision_source": "simulation_geometry",
+    "eligibility_conditions": [
+      "authorized",
+      "evidence_required",
+      "bool"
+    ],
+    "template_split": "standard",
+    "template_version": "1.0"
+  },
+  {
+    "instruction_id": "candidate_discovery.zh.4",
+    "template_family_id": "zh.4",
+    "role_id": "environment_search",
+    "group": "S",
+    "task_type": "candidate_discovery",
+    "task_definition": "当前图像是否存在可见交通目标",
+    "language": "zh",
+    "instruction": "请核对传感器记录并给出当前图像是否存在可见交通目标。",
+    "required_observations": [
+      "rgb",
+      "gps",
+      "imu"
+    ],
+    "required_history": "current",
+    "required_messages": [],
+    "output_schema": "candidate_discovery",
+    "supervision_source": "simulation_geometry",
+    "eligibility_conditions": [
+      "authorized",
+      "evidence_required",
+      "bool"
+    ],
+    "template_split": "standard",
+    "template_version": "1.0"
+  },
+  {
+    "instruction_id": "candidate_discovery.zh.5",
+    "template_family_id": "zh.5",
+    "role_id": "environment_search",
+    "group": "S",
+    "task_type": "candidate_discovery",
+    "task_definition": "当前图像是否存在可见交通目标",
+    "language": "zh",
+    "instruction": "为本次海事观测生成一项结构化结论。待核查的内容为当前图像是否存在可见交通目标。",
+    "required_observations": [
+      "rgb",
+      "gps",
+      "imu"
+    ],
+    "required_history": "current",
+    "required_messages": [],
+    "output_schema": "candidate_discovery",
+    "supervision_source": "simulation_geometry",
+    "eligibility_conditions": [
+      "authorized",
+      "evidence_required",
+      "bool"
+    ],
+    "template_split": "heldout",
+    "template_version": "1.0"
+  },
+  {
+    "instruction_id": "candidate_counting.zh.1",
+    "template_family_id": "zh.1",
+    "role_id": "environment_search",
+    "group": "S",
+    "task_type": "candidate_counting",
+    "task_definition": "此刻可见的独立交通目标数量",
+    "language": "zh",
+    "instruction": "请根据本艇可用观测，判断此刻可见的独立交通目标数量。",
+    "required_observations": [
+      "rgb",
+      "gps",
+      "imu"
+    ],
+    "required_history": "current",
+    "required_messages": [],
+    "output_schema": "candidate_counting",
+    "supervision_source": "simulation_geometry",
+    "eligibility_conditions": [
+      "authorized",
+      "evidence_required",
+      "count"
+    ],
+    "template_split": "standard",
+    "template_version": "1.0"
+  },
+  {
+    "instruction_id": "candidate_counting.zh.2",
+    "template_family_id": "zh.2",
+    "role_id": "environment_search",
+    "group": "S",
+    "task_type": "candidate_counting",
+    "task_definition": "此刻可见的独立交通目标数量",
+    "language": "zh",
+    "instruction": "值班记录需要填写以下内容。请报告此刻可见的独立交通目标数量。",
+    "required_observations": [
+      "rgb",
+      "gps",
+      "imu"
+    ],
+    "required_history": "current",
+    "required_messages": [],
+    "output_schema": "candidate_counting",
+    "supervision_source": "simulation_geometry",
+    "eligibility_conditions": [
+      "authorized",
+      "evidence_required",
+      "count"
+    ],
+    "template_split": "standard",
+    "template_version": "1.0"
+  },
+  {
+    "instruction_id": "candidate_counting.zh.3",
+    "template_family_id": "zh.3",
+    "role_id": "environment_search",
+    "group": "S",
+    "task_type": "candidate_counting",
+    "task_definition": "此刻可见的独立交通目标数量",
+    "language": "zh",
+    "instruction": "仅使用所给证据，回答关于此刻可见的独立交通目标数量的问题。",
+    "required_observations": [
+      "rgb",
+      "gps",
+      "imu"
+    ],
+    "required_history": "current",
+    "required_messages": [],
+    "output_schema": "candidate_counting",
+    "supervision_source": "simulation_geometry",
+    "eligibility_conditions": [
+      "authorized",
+      "evidence_required",
+      "count"
+    ],
+    "template_split": "standard",
+    "template_version": "1.0"
+  },
+  {
+    "instruction_id": "candidate_counting.zh.4",
+    "template_family_id": "zh.4",
+    "role_id": "environment_search",
+    "group": "S",
+    "task_type": "candidate_counting",
+    "task_definition": "此刻可见的独立交通目标数量",
+    "language": "zh",
+    "instruction": "请核对传感器记录并给出此刻可见的独立交通目标数量。",
+    "required_observations": [
+      "rgb",
+      "gps",
+      "imu"
+    ],
+    "required_history": "current",
+    "required_messages": [],
+    "output_schema": "candidate_counting",
+    "supervision_source": "simulation_geometry",
+    "eligibility_conditions": [
+      "authorized",
+      "evidence_required",
+      "count"
+    ],
+    "template_split": "standard",
+    "template_version": "1.0"
+  },
+  {
+    "instruction_id": "candidate_counting.zh.5",
+    "template_family_id": "zh.5",
+    "role_id": "environment_search",
+    "group": "S",
+    "task_type": "candidate_counting",
+    "task_definition": "此刻可见的独立交通目标数量",
+    "language": "zh",
+    "instruction": "为本次海事观测生成一项结构化结论。待核查的内容为此刻可见的独立交通目标数量。",
+    "required_observations": [
+      "rgb",
+      "gps",
+      "imu"
+    ],
+    "required_history": "current",
+    "required_messages": [],
+    "output_schema": "candidate_counting",
+    "supervision_source": "simulation_geometry",
+    "eligibility_conditions": [
+      "authorized",
+      "evidence_required",
+      "count"
+    ],
+    "template_split": "heldout",
+    "template_version": "1.0"
+  },
+  {
+    "instruction_id": "relative_direction.zh.1",
+    "template_family_id": "zh.1",
+    "role_id": "environment_search",
+    "group": "S",
+    "task_type": "relative_direction",
+    "task_definition": "当前候选中心所在的图像水平三等分区集合",
+    "language": "zh",
+    "instruction": "请根据本艇可用观测，判断当前候选中心所在的图像水平三等分区集合。",
+    "required_observations": [
+      "rgb",
+      "gps",
+      "imu"
+    ],
+    "required_history": "current",
+    "required_messages": [],
+    "output_schema": "relative_direction",
+    "supervision_source": "simulation_geometry",
+    "eligibility_conditions": [
+      "authorized",
+      "evidence_required",
+      "sectors"
+    ],
+    "template_split": "standard",
+    "template_version": "1.0"
+  },
+  {
+    "instruction_id": "relative_direction.zh.2",
+    "template_family_id": "zh.2",
+    "role_id": "environment_search",
+    "group": "S",
+    "task_type": "relative_direction",
+    "task_definition": "当前候选中心所在的图像水平三等分区集合",
+    "language": "zh",
+    "instruction": "值班记录需要填写以下内容。请报告当前候选中心所在的图像水平三等分区集合。",
+    "required_observations": [
+      "rgb",
+      "gps",
+      "imu"
+    ],
+    "required_history": "current",
+    "required_messages": [],
+    "output_schema": "relative_direction",
+    "supervision_source": "simulation_geometry",
+    "eligibility_conditions": [
+      "authorized",
+      "evidence_required",
+      "sectors"
+    ],
+    "template_split": "standard",
+    "template_version": "1.0"
+  },
+  {
+    "instruction_id": "relative_direction.zh.3",
+    "template_family_id": "zh.3",
+    "role_id": "environment_search",
+    "group": "S",
+    "task_type": "relative_direction",
+    "task_definition": "当前候选中心所在的图像水平三等分区集合",
+    "language": "zh",
+    "instruction": "仅使用所给证据，回答关于当前候选中心所在的图像水平三等分区集合的问题。",
+    "required_observations": [
+      "rgb",
+      "gps",
+      "imu"
+    ],
+    "required_history": "current",
+    "required_messages": [],
+    "output_schema": "relative_direction",
+    "supervision_source": "simulation_geometry",
+    "eligibility_conditions": [
+      "authorized",
+      "evidence_required",
+      "sectors"
+    ],
+    "template_split": "standard",
+    "template_version": "1.0"
+  },
+  {
+    "instruction_id": "relative_direction.zh.4",
+    "template_family_id": "zh.4",
+    "role_id": "environment_search",
+    "group": "S",
+    "task_type": "relative_direction",
+    "task_definition": "当前候选中心所在的图像水平三等分区集合",
+    "language": "zh",
+    "instruction": "请核对传感器记录并给出当前候选中心所在的图像水平三等分区集合。",
+    "required_observations": [
+      "rgb",
+      "gps",
+      "imu"
+    ],
+    "required_history": "current",
+    "required_messages": [],
+    "output_schema": "relative_direction",
+    "supervision_source": "simulation_geometry",
+    "eligibility_conditions": [
+      "authorized",
+      "evidence_required",
+      "sectors"
+    ],
+    "template_split": "standard",
+    "template_version": "1.0"
+  },
+  {
+    "instruction_id": "relative_direction.zh.5",
+    "template_family_id": "zh.5",
+    "role_id": "environment_search",
+    "group": "S",
+    "task_type": "relative_direction",
+    "task_definition": "当前候选中心所在的图像水平三等分区集合",
+    "language": "zh",
+    "instruction": "为本次海事观测生成一项结构化结论。待核查的内容为当前候选中心所在的图像水平三等分区集合。",
+    "required_observations": [
+      "rgb",
+      "gps",
+      "imu"
+    ],
+    "required_history": "current",
+    "required_messages": [],
+    "output_schema": "relative_direction",
+    "supervision_source": "simulation_geometry",
+    "eligibility_conditions": [
+      "authorized",
+      "evidence_required",
+      "sectors"
+    ],
+    "template_split": "heldout",
+    "template_version": "1.0"
+  },
+  {
+    "instruction_id": "region_assessment.zh.1",
+    "template_family_id": "zh.1",
+    "role_id": "environment_search",
+    "group": "S",
+    "task_type": "region_assessment",
+    "task_definition": "任务区累计重复覆盖比例（海平面视锥网格）",
+    "language": "zh",
+    "instruction": "观察时段为{seconds}秒。请根据本艇可用观测，判断任务区累计重复覆盖比例（海平面视锥网格）。",
+    "required_observations": [
+      "rgb",
+      "gps",
+      "imu"
+    ],
+    "required_history": "window",
+    "required_messages": [],
+    "output_schema": "region_assessment",
+    "supervision_source": "simulation_geometry",
+    "eligibility_conditions": [
+      "authorized",
+      "evidence_required",
+      "ratio"
+    ],
+    "template_split": "standard",
+    "template_version": "1.0"
+  },
+  {
+    "instruction_id": "region_assessment.zh.2",
+    "template_family_id": "zh.2",
+    "role_id": "environment_search",
+    "group": "S",
+    "task_type": "region_assessment",
+    "task_definition": "任务区累计重复覆盖比例（海平面视锥网格）",
+    "language": "zh",
+    "instruction": "观察时段为{seconds}秒。值班记录需要填写以下内容。请报告任务区累计重复覆盖比例（海平面视锥网格）。",
+    "required_observations": [
+      "rgb",
+      "gps",
+      "imu"
+    ],
+    "required_history": "window",
+    "required_messages": [],
+    "output_schema": "region_assessment",
+    "supervision_source": "simulation_geometry",
+    "eligibility_conditions": [
+      "authorized",
+      "evidence_required",
+      "ratio"
+    ],
+    "template_split": "standard",
+    "template_version": "1.0"
+  },
+  {
+    "instruction_id": "region_assessment.zh.3",
+    "template_family_id": "zh.3",
+    "role_id": "environment_search",
+    "group": "S",
+    "task_type": "region_assessment",
+    "task_definition": "任务区累计重复覆盖比例（海平面视锥网格）",
+    "language": "zh",
+    "instruction": "观察时段为{seconds}秒。仅使用所给证据，回答关于任务区累计重复覆盖比例（海平面视锥网格）的问题。",
+    "required_observations": [
+      "rgb",
+      "gps",
+      "imu"
+    ],
+    "required_history": "window",
+    "required_messages": [],
+    "output_schema": "region_assessment",
+    "supervision_source": "simulation_geometry",
+    "eligibility_conditions": [
+      "authorized",
+      "evidence_required",
+      "ratio"
+    ],
+    "template_split": "standard",
+    "template_version": "1.0"
+  },
+  {
+    "instruction_id": "region_assessment.zh.4",
+    "template_family_id": "zh.4",
+    "role_id": "environment_search",
+    "group": "S",
+    "task_type": "region_assessment",
+    "task_definition": "任务区累计重复覆盖比例（海平面视锥网格）",
+    "language": "zh",
+    "instruction": "观察时段为{seconds}秒。请核对传感器记录并给出任务区累计重复覆盖比例（海平面视锥网格）。",
+    "required_observations": [
+      "rgb",
+      "gps",
+      "imu"
+    ],
+    "required_history": "window",
+    "required_messages": [],
+    "output_schema": "region_assessment",
+    "supervision_source": "simulation_geometry",
+    "eligibility_conditions": [
+      "authorized",
+      "evidence_required",
+      "ratio"
+    ],
+    "template_split": "standard",
+    "template_version": "1.0"
+  },
+  {
+    "instruction_id": "region_assessment.zh.5",
+    "template_family_id": "zh.5",
+    "role_id": "environment_search",
+    "group": "S",
+    "task_type": "region_assessment",
+    "task_definition": "任务区累计重复覆盖比例（海平面视锥网格）",
+    "language": "zh",
+    "instruction": "观察时段为{seconds}秒。为本次海事观测生成一项结构化结论。待核查的内容为任务区累计重复覆盖比例（海平面视锥网格）。",
+    "required_observations": [
+      "rgb",
+      "gps",
+      "imu"
+    ],
+    "required_history": "window",
+    "required_messages": [],
+    "output_schema": "region_assessment",
+    "supervision_source": "simulation_geometry",
+    "eligibility_conditions": [
+      "authorized",
+      "evidence_required",
+      "ratio"
+    ],
+    "template_split": "heldout",
+    "template_version": "1.0"
+  },
+  {
+    "instruction_id": "coverage_estimation.zh.1",
+    "template_family_id": "zh.1",
+    "role_id": "environment_search",
+    "group": "S",
+    "task_type": "coverage_estimation",
+    "task_definition": "任务区累计覆盖比例（海平面视锥网格）",
+    "language": "zh",
+    "instruction": "观察时段为{seconds}秒。请根据本艇可用观测，判断任务区累计覆盖比例（海平面视锥网格）。",
+    "required_observations": [
+      "rgb",
+      "gps",
+      "imu"
+    ],
+    "required_history": "window",
+    "required_messages": [],
+    "output_schema": "coverage_estimation",
+    "supervision_source": "simulation_geometry",
+    "eligibility_conditions": [
+      "authorized",
+      "evidence_required",
+      "ratio"
+    ],
+    "template_split": "standard",
+    "template_version": "1.0"
+  },
+  {
+    "instruction_id": "coverage_estimation.zh.2",
+    "template_family_id": "zh.2",
+    "role_id": "environment_search",
+    "group": "S",
+    "task_type": "coverage_estimation",
+    "task_definition": "任务区累计覆盖比例（海平面视锥网格）",
+    "language": "zh",
+    "instruction": "观察时段为{seconds}秒。值班记录需要填写以下内容。请报告任务区累计覆盖比例（海平面视锥网格）。",
+    "required_observations": [
+      "rgb",
+      "gps",
+      "imu"
+    ],
+    "required_history": "window",
+    "required_messages": [],
+    "output_schema": "coverage_estimation",
+    "supervision_source": "simulation_geometry",
+    "eligibility_conditions": [
+      "authorized",
+      "evidence_required",
+      "ratio"
+    ],
+    "template_split": "standard",
+    "template_version": "1.0"
+  },
+  {
+    "instruction_id": "coverage_estimation.zh.3",
+    "template_family_id": "zh.3",
+    "role_id": "environment_search",
+    "group": "S",
+    "task_type": "coverage_estimation",
+    "task_definition": "任务区累计覆盖比例（海平面视锥网格）",
+    "language": "zh",
+    "instruction": "观察时段为{seconds}秒。仅使用所给证据，回答关于任务区累计覆盖比例（海平面视锥网格）的问题。",
+    "required_observations": [
+      "rgb",
+      "gps",
+      "imu"
+    ],
+    "required_history": "window",
+    "required_messages": [],
+    "output_schema": "coverage_estimation",
+    "supervision_source": "simulation_geometry",
+    "eligibility_conditions": [
+      "authorized",
+      "evidence_required",
+      "ratio"
+    ],
+    "template_split": "standard",
+    "template_version": "1.0"
+  },
+  {
+    "instruction_id": "coverage_estimation.zh.4",
+    "template_family_id": "zh.4",
+    "role_id": "environment_search",
+    "group": "S",
+    "task_type": "coverage_estimation",
+    "task_definition": "任务区累计覆盖比例（海平面视锥网格）",
+    "language": "zh",
+    "instruction": "观察时段为{seconds}秒。请核对传感器记录并给出任务区累计覆盖比例（海平面视锥网格）。",
+    "required_observations": [
+      "rgb",
+      "gps",
+      "imu"
+    ],
+    "required_history": "window",
+    "required_messages": [],
+    "output_schema": "coverage_estimation",
+    "supervision_source": "simulation_geometry",
+    "eligibility_conditions": [
+      "authorized",
+      "evidence_required",
+      "ratio"
+    ],
+    "template_split": "standard",
+    "template_version": "1.0"
+  },
+  {
+    "instruction_id": "coverage_estimation.zh.5",
+    "template_family_id": "zh.5",
+    "role_id": "environment_search",
+    "group": "S",
+    "task_type": "coverage_estimation",
+    "task_definition": "任务区累计覆盖比例（海平面视锥网格）",
+    "language": "zh",
+    "instruction": "观察时段为{seconds}秒。为本次海事观测生成一项结构化结论。待核查的内容为任务区累计覆盖比例（海平面视锥网格）。",
+    "required_observations": [
+      "rgb",
+      "gps",
+      "imu"
+    ],
+    "required_history": "window",
+    "required_messages": [],
+    "output_schema": "coverage_estimation",
+    "supervision_source": "simulation_geometry",
+    "eligibility_conditions": [
+      "authorized",
+      "evidence_required",
+      "ratio"
+    ],
+    "template_split": "heldout",
+    "template_version": "1.0"
+  },
+  {
+    "instruction_id": "first_discovery.zh.1",
+    "template_family_id": "zh.1",
+    "role_id": "environment_search",
+    "group": "S",
+    "task_type": "first_discovery",
+    "task_definition": "本艇本航次在当前帧首次可见的目标数",
+    "language": "zh",
+    "instruction": "观察时段为{seconds}秒。请根据本艇可用观测，判断本艇本航次在当前帧首次可见的目标数。",
+    "required_observations": [
+      "rgb",
+      "gps",
+      "imu"
+    ],
+    "required_history": "window",
+    "required_messages": [],
+    "output_schema": "first_discovery",
+    "supervision_source": "simulation_geometry",
+    "eligibility_conditions": [
+      "authorized",
+      "evidence_required",
+      "count"
+    ],
+    "template_split": "standard",
+    "template_version": "1.0"
+  },
+  {
+    "instruction_id": "first_discovery.zh.2",
+    "template_family_id": "zh.2",
+    "role_id": "environment_search",
+    "group": "S",
+    "task_type": "first_discovery",
+    "task_definition": "本艇本航次在当前帧首次可见的目标数",
+    "language": "zh",
+    "instruction": "观察时段为{seconds}秒。值班记录需要填写以下内容。请报告本艇本航次在当前帧首次可见的目标数。",
+    "required_observations": [
+      "rgb",
+      "gps",
+      "imu"
+    ],
+    "required_history": "window",
+    "required_messages": [],
+    "output_schema": "first_discovery",
+    "supervision_source": "simulation_geometry",
+    "eligibility_conditions": [
+      "authorized",
+      "evidence_required",
+      "count"
+    ],
+    "template_split": "standard",
+    "template_version": "1.0"
+  },
+  {
+    "instruction_id": "first_discovery.zh.3",
+    "template_family_id": "zh.3",
+    "role_id": "environment_search",
+    "group": "S",
+    "task_type": "first_discovery",
+    "task_definition": "本艇本航次在当前帧首次可见的目标数",
+    "language": "zh",
+    "instruction": "观察时段为{seconds}秒。仅使用所给证据，回答关于本艇本航次在当前帧首次可见的目标数的问题。",
+    "required_observations": [
+      "rgb",
+      "gps",
+      "imu"
+    ],
+    "required_history": "window",
+    "required_messages": [],
+    "output_schema": "first_discovery",
+    "supervision_source": "simulation_geometry",
+    "eligibility_conditions": [
+      "authorized",
+      "evidence_required",
+      "count"
+    ],
+    "template_split": "standard",
+    "template_version": "1.0"
+  },
+  {
+    "instruction_id": "first_discovery.zh.4",
+    "template_family_id": "zh.4",
+    "role_id": "environment_search",
+    "group": "S",
+    "task_type": "first_discovery",
+    "task_definition": "本艇本航次在当前帧首次可见的目标数",
+    "language": "zh",
+    "instruction": "观察时段为{seconds}秒。请核对传感器记录并给出本艇本航次在当前帧首次可见的目标数。",
+    "required_observations": [
+      "rgb",
+      "gps",
+      "imu"
+    ],
+    "required_history": "window",
+    "required_messages": [],
+    "output_schema": "first_discovery",
+    "supervision_source": "simulation_geometry",
+    "eligibility_conditions": [
+      "authorized",
+      "evidence_required",
+      "count"
+    ],
+    "template_split": "standard",
+    "template_version": "1.0"
+  },
+  {
+    "instruction_id": "first_discovery.zh.5",
+    "template_family_id": "zh.5",
+    "role_id": "environment_search",
+    "group": "S",
+    "task_type": "first_discovery",
+    "task_definition": "本艇本航次在当前帧首次可见的目标数",
+    "language": "zh",
+    "instruction": "观察时段为{seconds}秒。为本次海事观测生成一项结构化结论。待核查的内容为本艇本航次在当前帧首次可见的目标数。",
+    "required_observations": [
+      "rgb",
+      "gps",
+      "imu"
+    ],
+    "required_history": "window",
+    "required_messages": [],
+    "output_schema": "first_discovery",
+    "supervision_source": "simulation_geometry",
+    "eligibility_conditions": [
+      "authorized",
+      "evidence_required",
+      "count"
+    ],
+    "template_split": "heldout",
+    "template_version": "1.0"
+  },
+  {
+    "instruction_id": "repeated_discovery.zh.1",
+    "template_family_id": "zh.1",
+    "role_id": "environment_search",
+    "group": "S",
+    "task_type": "repeated_discovery",
+    "task_definition": "本艇当前重新可见且先前已出现的目标数",
+    "language": "zh",
+    "instruction": "观察时段为{seconds}秒。请根据本艇可用观测，判断本艇当前重新可见且先前已出现的目标数。",
+    "required_observations": [
+      "rgb",
+      "gps",
+      "imu"
+    ],
+    "required_history": "window",
+    "required_messages": [],
+    "output_schema": "repeated_discovery",
+    "supervision_source": "simulation_geometry",
+    "eligibility_conditions": [
+      "authorized",
+      "evidence_required",
+      "count"
+    ],
+    "template_split": "standard",
+    "template_version": "1.0"
+  },
+  {
+    "instruction_id": "repeated_discovery.zh.2",
+    "template_family_id": "zh.2",
+    "role_id": "environment_search",
+    "group": "S",
+    "task_type": "repeated_discovery",
+    "task_definition": "本艇当前重新可见且先前已出现的目标数",
+    "language": "zh",
+    "instruction": "观察时段为{seconds}秒。值班记录需要填写以下内容。请报告本艇当前重新可见且先前已出现的目标数。",
+    "required_observations": [
+      "rgb",
+      "gps",
+      "imu"
+    ],
+    "required_history": "window",
+    "required_messages": [],
+    "output_schema": "repeated_discovery",
+    "supervision_source": "simulation_geometry",
+    "eligibility_conditions": [
+      "authorized",
+      "evidence_required",
+      "count"
+    ],
+    "template_split": "standard",
+    "template_version": "1.0"
+  },
+  {
+    "instruction_id": "repeated_discovery.zh.3",
+    "template_family_id": "zh.3",
+    "role_id": "environment_search",
+    "group": "S",
+    "task_type": "repeated_discovery",
+    "task_definition": "本艇当前重新可见且先前已出现的目标数",
+    "language": "zh",
+    "instruction": "观察时段为{seconds}秒。仅使用所给证据，回答关于本艇当前重新可见且先前已出现的目标数的问题。",
+    "required_observations": [
+      "rgb",
+      "gps",
+      "imu"
+    ],
+    "required_history": "window",
+    "required_messages": [],
+    "output_schema": "repeated_discovery",
+    "supervision_source": "simulation_geometry",
+    "eligibility_conditions": [
+      "authorized",
+      "evidence_required",
+      "count"
+    ],
+    "template_split": "standard",
+    "template_version": "1.0"
+  },
+  {
+    "instruction_id": "repeated_discovery.zh.4",
+    "template_family_id": "zh.4",
+    "role_id": "environment_search",
+    "group": "S",
+    "task_type": "repeated_discovery",
+    "task_definition": "本艇当前重新可见且先前已出现的目标数",
+    "language": "zh",
+    "instruction": "观察时段为{seconds}秒。请核对传感器记录并给出本艇当前重新可见且先前已出现的目标数。",
+    "required_observations": [
+      "rgb",
+      "gps",
+      "imu"
+    ],
+    "required_history": "window",
+    "required_messages": [],
+    "output_schema": "repeated_discovery",
+    "supervision_source": "simulation_geometry",
+    "eligibility_conditions": [
+      "authorized",
+      "evidence_required",
+      "count"
+    ],
+    "template_split": "standard",
+    "template_version": "1.0"
+  },
+  {
+    "instruction_id": "repeated_discovery.zh.5",
+    "template_family_id": "zh.5",
+    "role_id": "environment_search",
+    "group": "S",
+    "task_type": "repeated_discovery",
+    "task_definition": "本艇当前重新可见且先前已出现的目标数",
+    "language": "zh",
+    "instruction": "观察时段为{seconds}秒。为本次海事观测生成一项结构化结论。待核查的内容为本艇当前重新可见且先前已出现的目标数。",
+    "required_observations": [
+      "rgb",
+      "gps",
+      "imu"
+    ],
+    "required_history": "window",
+    "required_messages": [],
+    "output_schema": "repeated_discovery",
+    "supervision_source": "simulation_geometry",
+    "eligibility_conditions": [
+      "authorized",
+      "evidence_required",
+      "count"
+    ],
+    "template_split": "heldout",
+    "template_version": "1.0"
+  },
+  {
+    "instruction_id": "blind_region_assessment.zh.1",
+    "template_family_id": "zh.1",
+    "role_id": "environment_search",
+    "group": "S",
+    "task_type": "blind_region_assessment",
+    "task_definition": "任务区域累计覆盖低于一半的地理象限集合",
+    "language": "zh",
+    "instruction": "观察时段为{seconds}秒。请根据本艇可用观测，判断任务区域累计覆盖低于一半的地理象限集合。",
+    "required_observations": [
+      "rgb",
+      "gps",
+      "imu"
+    ],
+    "required_history": "window",
+    "required_messages": [],
+    "output_schema": "blind_region_assessment",
+    "supervision_source": "simulation_geometry",
+    "eligibility_conditions": [
+      "authorized",
+      "evidence_required",
+      "quadrants"
+    ],
+    "template_split": "standard",
+    "template_version": "1.0"
+  },
+  {
+    "instruction_id": "blind_region_assessment.zh.2",
+    "template_family_id": "zh.2",
+    "role_id": "environment_search",
+    "group": "S",
+    "task_type": "blind_region_assessment",
+    "task_definition": "任务区域累计覆盖低于一半的地理象限集合",
+    "language": "zh",
+    "instruction": "观察时段为{seconds}秒。值班记录需要填写以下内容。请报告任务区域累计覆盖低于一半的地理象限集合。",
+    "required_observations": [
+      "rgb",
+      "gps",
+      "imu"
+    ],
+    "required_history": "window",
+    "required_messages": [],
+    "output_schema": "blind_region_assessment",
+    "supervision_source": "simulation_geometry",
+    "eligibility_conditions": [
+      "authorized",
+      "evidence_required",
+      "quadrants"
+    ],
+    "template_split": "standard",
+    "template_version": "1.0"
+  },
+  {
+    "instruction_id": "blind_region_assessment.zh.3",
+    "template_family_id": "zh.3",
+    "role_id": "environment_search",
+    "group": "S",
+    "task_type": "blind_region_assessment",
+    "task_definition": "任务区域累计覆盖低于一半的地理象限集合",
+    "language": "zh",
+    "instruction": "观察时段为{seconds}秒。仅使用所给证据，回答关于任务区域累计覆盖低于一半的地理象限集合的问题。",
+    "required_observations": [
+      "rgb",
+      "gps",
+      "imu"
+    ],
+    "required_history": "window",
+    "required_messages": [],
+    "output_schema": "blind_region_assessment",
+    "supervision_source": "simulation_geometry",
+    "eligibility_conditions": [
+      "authorized",
+      "evidence_required",
+      "quadrants"
+    ],
+    "template_split": "standard",
+    "template_version": "1.0"
+  },
+  {
+    "instruction_id": "blind_region_assessment.zh.4",
+    "template_family_id": "zh.4",
+    "role_id": "environment_search",
+    "group": "S",
+    "task_type": "blind_region_assessment",
+    "task_definition": "任务区域累计覆盖低于一半的地理象限集合",
+    "language": "zh",
+    "instruction": "观察时段为{seconds}秒。请核对传感器记录并给出任务区域累计覆盖低于一半的地理象限集合。",
+    "required_observations": [
+      "rgb",
+      "gps",
+      "imu"
+    ],
+    "required_history": "window",
+    "required_messages": [],
+    "output_schema": "blind_region_assessment",
+    "supervision_source": "simulation_geometry",
+    "eligibility_conditions": [
+      "authorized",
+      "evidence_required",
+      "quadrants"
+    ],
+    "template_split": "standard",
+    "template_version": "1.0"
+  },
+  {
+    "instruction_id": "blind_region_assessment.zh.5",
+    "template_family_id": "zh.5",
+    "role_id": "environment_search",
+    "group": "S",
+    "task_type": "blind_region_assessment",
+    "task_definition": "任务区域累计覆盖低于一半的地理象限集合",
+    "language": "zh",
+    "instruction": "观察时段为{seconds}秒。为本次海事观测生成一项结构化结论。待核查的内容为任务区域累计覆盖低于一半的地理象限集合。",
+    "required_observations": [
+      "rgb",
+      "gps",
+      "imu"
+    ],
+    "required_history": "window",
+    "required_messages": [],
+    "output_schema": "blind_region_assessment",
+    "supervision_source": "simulation_geometry",
+    "eligibility_conditions": [
+      "authorized",
+      "evidence_required",
+      "quadrants"
+    ],
+    "template_split": "heldout",
+    "template_version": "1.0"
+  },
+  {
+    "instruction_id": "recognition_request.zh.1",
+    "template_family_id": "zh.1",
+    "role_id": "environment_search",
+    "group": "S",
+    "task_type": "recognition_request",
+    "task_definition": "此刻是否记录了本艇发出的识别请求",
+    "language": "zh",
+    "instruction": "请根据本艇可用观测，判断此刻是否记录了本艇发出的识别请求。",
+    "required_observations": [
+      "rgb",
+      "gps",
+      "imu"
+    ],
+    "required_history": "current",
+    "required_messages": [],
+    "output_schema": "recognition_request",
+    "supervision_source": "controller_journal",
+    "eligibility_conditions": [
+      "authorized",
+      "evidence_required",
+      "request"
+    ],
+    "template_split": "standard",
+    "template_version": "1.0"
+  },
+  {
+    "instruction_id": "recognition_request.zh.2",
+    "template_family_id": "zh.2",
+    "role_id": "environment_search",
+    "group": "S",
+    "task_type": "recognition_request",
+    "task_definition": "此刻是否记录了本艇发出的识别请求",
+    "language": "zh",
+    "instruction": "值班记录需要填写以下内容。请报告此刻是否记录了本艇发出的识别请求。",
+    "required_observations": [
+      "rgb",
+      "gps",
+      "imu"
+    ],
+    "required_history": "current",
+    "required_messages": [],
+    "output_schema": "recognition_request",
+    "supervision_source": "controller_journal",
+    "eligibility_conditions": [
+      "authorized",
+      "evidence_required",
+      "request"
+    ],
+    "template_split": "standard",
+    "template_version": "1.0"
+  },
+  {
+    "instruction_id": "recognition_request.zh.3",
+    "template_family_id": "zh.3",
+    "role_id": "environment_search",
+    "group": "S",
+    "task_type": "recognition_request",
+    "task_definition": "此刻是否记录了本艇发出的识别请求",
+    "language": "zh",
+    "instruction": "仅使用所给证据，回答关于此刻是否记录了本艇发出的识别请求的问题。",
+    "required_observations": [
+      "rgb",
+      "gps",
+      "imu"
+    ],
+    "required_history": "current",
+    "required_messages": [],
+    "output_schema": "recognition_request",
+    "supervision_source": "controller_journal",
+    "eligibility_conditions": [
+      "authorized",
+      "evidence_required",
+      "request"
+    ],
+    "template_split": "standard",
+    "template_version": "1.0"
+  },
+  {
+    "instruction_id": "recognition_request.zh.4",
+    "template_family_id": "zh.4",
+    "role_id": "environment_search",
+    "group": "S",
+    "task_type": "recognition_request",
+    "task_definition": "此刻是否记录了本艇发出的识别请求",
+    "language": "zh",
+    "instruction": "请核对传感器记录并给出此刻是否记录了本艇发出的识别请求。",
+    "required_observations": [
+      "rgb",
+      "gps",
+      "imu"
+    ],
+    "required_history": "current",
+    "required_messages": [],
+    "output_schema": "recognition_request",
+    "supervision_source": "controller_journal",
+    "eligibility_conditions": [
+      "authorized",
+      "evidence_required",
+      "request"
+    ],
+    "template_split": "standard",
+    "template_version": "1.0"
+  },
+  {
+    "instruction_id": "recognition_request.zh.5",
+    "template_family_id": "zh.5",
+    "role_id": "environment_search",
+    "group": "S",
+    "task_type": "recognition_request",
+    "task_definition": "此刻是否记录了本艇发出的识别请求",
+    "language": "zh",
+    "instruction": "为本次海事观测生成一项结构化结论。待核查的内容为此刻是否记录了本艇发出的识别请求。",
+    "required_observations": [
+      "rgb",
+      "gps",
+      "imu"
+    ],
+    "required_history": "current",
+    "required_messages": [],
+    "output_schema": "recognition_request",
+    "supervision_source": "controller_journal",
+    "eligibility_conditions": [
+      "authorized",
+      "evidence_required",
+      "request"
+    ],
+    "template_split": "heldout",
+    "template_version": "1.0"
+  },
+  {
+    "instruction_id": "vessel_classification.zh.1",
+    "template_family_id": "zh.1",
+    "role_id": "target_recognition",
+    "group": "R",
+    "task_type": "vessel_classification",
+    "task_definition": "唯一可见候选的审核类别，证据不足须拒识",
+    "language": "zh",
+    "instruction": "请根据本艇可用观测，判断唯一可见候选的审核类别，证据不足须拒识。",
+    "required_observations": [
+      "rgb",
+      "gps",
+      "imu"
+    ],
+    "required_history": "current",
+    "required_messages": [],
+    "output_schema": "vessel_classification",
+    "supervision_source": "review_and_geometry",
+    "eligibility_conditions": [
+      "authorized",
+      "evidence_required",
+      "text"
+    ],
+    "template_split": "standard",
+    "template_version": "1.0"
+  },
+  {
+    "instruction_id": "vessel_classification.zh.2",
+    "template_family_id": "zh.2",
+    "role_id": "target_recognition",
+    "group": "R",
+    "task_type": "vessel_classification",
+    "task_definition": "唯一可见候选的审核类别，证据不足须拒识",
+    "language": "zh",
+    "instruction": "值班记录需要填写以下内容。请报告唯一可见候选的审核类别，证据不足须拒识。",
+    "required_observations": [
+      "rgb",
+      "gps",
+      "imu"
+    ],
+    "required_history": "current",
+    "required_messages": [],
+    "output_schema": "vessel_classification",
+    "supervision_source": "review_and_geometry",
+    "eligibility_conditions": [
+      "authorized",
+      "evidence_required",
+      "text"
+    ],
+    "template_split": "standard",
+    "template_version": "1.0"
+  },
+  {
+    "instruction_id": "vessel_classification.zh.3",
+    "template_family_id": "zh.3",
+    "role_id": "target_recognition",
+    "group": "R",
+    "task_type": "vessel_classification",
+    "task_definition": "唯一可见候选的审核类别，证据不足须拒识",
+    "language": "zh",
+    "instruction": "仅使用所给证据，回答关于唯一可见候选的审核类别，证据不足须拒识的问题。",
+    "required_observations": [
+      "rgb",
+      "gps",
+      "imu"
+    ],
+    "required_history": "current",
+    "required_messages": [],
+    "output_schema": "vessel_classification",
+    "supervision_source": "review_and_geometry",
+    "eligibility_conditions": [
+      "authorized",
+      "evidence_required",
+      "text"
+    ],
+    "template_split": "standard",
+    "template_version": "1.0"
+  },
+  {
+    "instruction_id": "vessel_classification.zh.4",
+    "template_family_id": "zh.4",
+    "role_id": "target_recognition",
+    "group": "R",
+    "task_type": "vessel_classification",
+    "task_definition": "唯一可见候选的审核类别，证据不足须拒识",
+    "language": "zh",
+    "instruction": "请核对传感器记录并给出唯一可见候选的审核类别，证据不足须拒识。",
+    "required_observations": [
+      "rgb",
+      "gps",
+      "imu"
+    ],
+    "required_history": "current",
+    "required_messages": [],
+    "output_schema": "vessel_classification",
+    "supervision_source": "review_and_geometry",
+    "eligibility_conditions": [
+      "authorized",
+      "evidence_required",
+      "text"
+    ],
+    "template_split": "standard",
+    "template_version": "1.0"
+  },
+  {
+    "instruction_id": "vessel_classification.zh.5",
+    "template_family_id": "zh.5",
+    "role_id": "target_recognition",
+    "group": "R",
+    "task_type": "vessel_classification",
+    "task_definition": "唯一可见候选的审核类别，证据不足须拒识",
+    "language": "zh",
+    "instruction": "为本次海事观测生成一项结构化结论。待核查的内容为唯一可见候选的审核类别，证据不足须拒识。",
+    "required_observations": [
+      "rgb",
+      "gps",
+      "imu"
+    ],
+    "required_history": "current",
+    "required_messages": [],
+    "output_schema": "vessel_classification",
+    "supervision_source": "review_and_geometry",
+    "eligibility_conditions": [
+      "authorized",
+      "evidence_required",
+      "text"
+    ],
+    "template_split": "heldout",
+    "template_version": "1.0"
+  },
+  {
+    "instruction_id": "vessel_subcategory.zh.1",
+    "template_family_id": "zh.1",
+    "role_id": "target_recognition",
+    "group": "R",
+    "task_type": "vessel_subcategory",
+    "task_definition": "单一候选可辨识的船型子类别",
+    "language": "zh",
+    "instruction": "请根据本艇可用观测，判断单一候选可辨识的船型子类别。",
+    "required_observations": [
+      "rgb",
+      "gps",
+      "imu"
+    ],
+    "required_history": "current",
+    "required_messages": [],
+    "output_schema": "vessel_subcategory",
+    "supervision_source": "review_and_geometry",
+    "eligibility_conditions": [
+      "authorized",
+      "evidence_required",
+      "text"
+    ],
+    "template_split": "standard",
+    "template_version": "1.0"
+  },
+  {
+    "instruction_id": "vessel_subcategory.zh.2",
+    "template_family_id": "zh.2",
+    "role_id": "target_recognition",
+    "group": "R",
+    "task_type": "vessel_subcategory",
+    "task_definition": "单一候选可辨识的船型子类别",
+    "language": "zh",
+    "instruction": "值班记录需要填写以下内容。请报告单一候选可辨识的船型子类别。",
+    "required_observations": [
+      "rgb",
+      "gps",
+      "imu"
+    ],
+    "required_history": "current",
+    "required_messages": [],
+    "output_schema": "vessel_subcategory",
+    "supervision_source": "review_and_geometry",
+    "eligibility_conditions": [
+      "authorized",
+      "evidence_required",
+      "text"
+    ],
+    "template_split": "standard",
+    "template_version": "1.0"
+  },
+  {
+    "instruction_id": "vessel_subcategory.zh.3",
+    "template_family_id": "zh.3",
+    "role_id": "target_recognition",
+    "group": "R",
+    "task_type": "vessel_subcategory",
+    "task_definition": "单一候选可辨识的船型子类别",
+    "language": "zh",
+    "instruction": "仅使用所给证据，回答关于单一候选可辨识的船型子类别的问题。",
+    "required_observations": [
+      "rgb",
+      "gps",
+      "imu"
+    ],
+    "required_history": "current",
+    "required_messages": [],
+    "output_schema": "vessel_subcategory",
+    "supervision_source": "review_and_geometry",
+    "eligibility_conditions": [
+      "authorized",
+      "evidence_required",
+      "text"
+    ],
+    "template_split": "standard",
+    "template_version": "1.0"
+  },
+  {
+    "instruction_id": "vessel_subcategory.zh.4",
+    "template_family_id": "zh.4",
+    "role_id": "target_recognition",
+    "group": "R",
+    "task_type": "vessel_subcategory",
+    "task_definition": "单一候选可辨识的船型子类别",
+    "language": "zh",
+    "instruction": "请核对传感器记录并给出单一候选可辨识的船型子类别。",
+    "required_observations": [
+      "rgb",
+      "gps",
+      "imu"
+    ],
+    "required_history": "current",
+    "required_messages": [],
+    "output_schema": "vessel_subcategory",
+    "supervision_source": "review_and_geometry",
+    "eligibility_conditions": [
+      "authorized",
+      "evidence_required",
+      "text"
+    ],
+    "template_split": "standard",
+    "template_version": "1.0"
+  },
+  {
+    "instruction_id": "vessel_subcategory.zh.5",
+    "template_family_id": "zh.5",
+    "role_id": "target_recognition",
+    "group": "R",
+    "task_type": "vessel_subcategory",
+    "task_definition": "单一候选可辨识的船型子类别",
+    "language": "zh",
+    "instruction": "为本次海事观测生成一项结构化结论。待核查的内容为单一候选可辨识的船型子类别。",
+    "required_observations": [
+      "rgb",
+      "gps",
+      "imu"
+    ],
+    "required_history": "current",
+    "required_messages": [],
+    "output_schema": "vessel_subcategory",
+    "supervision_source": "review_and_geometry",
+    "eligibility_conditions": [
+      "authorized",
+      "evidence_required",
+      "text"
+    ],
+    "template_split": "heldout",
+    "template_version": "1.0"
+  },
+  {
+    "instruction_id": "hull_color_recognition.zh.1",
+    "template_family_id": "zh.1",
+    "role_id": "target_recognition",
+    "group": "R",
+    "task_type": "hull_color_recognition",
+    "task_definition": "单一候选当前可见的船体颜色",
+    "language": "zh",
+    "instruction": "请根据本艇可用观测，判断单一候选当前可见的船体颜色。",
+    "required_observations": [
+      "rgb",
+      "gps",
+      "imu"
+    ],
+    "required_history": "current",
+    "required_messages": [],
+    "output_schema": "hull_color_recognition",
+    "supervision_source": "review_and_geometry",
+    "eligibility_conditions": [
+      "authorized",
+      "evidence_required",
+      "text"
+    ],
+    "template_split": "standard",
+    "template_version": "1.0"
+  },
+  {
+    "instruction_id": "hull_color_recognition.zh.2",
+    "template_family_id": "zh.2",
+    "role_id": "target_recognition",
+    "group": "R",
+    "task_type": "hull_color_recognition",
+    "task_definition": "单一候选当前可见的船体颜色",
+    "language": "zh",
+    "instruction": "值班记录需要填写以下内容。请报告单一候选当前可见的船体颜色。",
+    "required_observations": [
+      "rgb",
+      "gps",
+      "imu"
+    ],
+    "required_history": "current",
+    "required_messages": [],
+    "output_schema": "hull_color_recognition",
+    "supervision_source": "review_and_geometry",
+    "eligibility_conditions": [
+      "authorized",
+      "evidence_required",
+      "text"
+    ],
+    "template_split": "standard",
+    "template_version": "1.0"
+  },
+  {
+    "instruction_id": "hull_color_recognition.zh.3",
+    "template_family_id": "zh.3",
+    "role_id": "target_recognition",
+    "group": "R",
+    "task_type": "hull_color_recognition",
+    "task_definition": "单一候选当前可见的船体颜色",
+    "language": "zh",
+    "instruction": "仅使用所给证据，回答关于单一候选当前可见的船体颜色的问题。",
+    "required_observations": [
+      "rgb",
+      "gps",
+      "imu"
+    ],
+    "required_history": "current",
+    "required_messages": [],
+    "output_schema": "hull_color_recognition",
+    "supervision_source": "review_and_geometry",
+    "eligibility_conditions": [
+      "authorized",
+      "evidence_required",
+      "text"
+    ],
+    "template_split": "standard",
+    "template_version": "1.0"
+  },
+  {
+    "instruction_id": "hull_color_recognition.zh.4",
+    "template_family_id": "zh.4",
+    "role_id": "target_recognition",
+    "group": "R",
+    "task_type": "hull_color_recognition",
+    "task_definition": "单一候选当前可见的船体颜色",
+    "language": "zh",
+    "instruction": "请核对传感器记录并给出单一候选当前可见的船体颜色。",
+    "required_observations": [
+      "rgb",
+      "gps",
+      "imu"
+    ],
+    "required_history": "current",
+    "required_messages": [],
+    "output_schema": "hull_color_recognition",
+    "supervision_source": "review_and_geometry",
+    "eligibility_conditions": [
+      "authorized",
+      "evidence_required",
+      "text"
+    ],
+    "template_split": "standard",
+    "template_version": "1.0"
+  },
+  {
+    "instruction_id": "hull_color_recognition.zh.5",
+    "template_family_id": "zh.5",
+    "role_id": "target_recognition",
+    "group": "R",
+    "task_type": "hull_color_recognition",
+    "task_definition": "单一候选当前可见的船体颜色",
+    "language": "zh",
+    "instruction": "为本次海事观测生成一项结构化结论。待核查的内容为单一候选当前可见的船体颜色。",
+    "required_observations": [
+      "rgb",
+      "gps",
+      "imu"
+    ],
+    "required_history": "current",
+    "required_messages": [],
+    "output_schema": "hull_color_recognition",
+    "supervision_source": "review_and_geometry",
+    "eligibility_conditions": [
+      "authorized",
+      "evidence_required",
+      "text"
+    ],
+    "template_split": "heldout",
+    "template_version": "1.0"
+  },
+  {
+    "instruction_id": "structure_recognition.zh.1",
+    "template_family_id": "zh.1",
+    "role_id": "target_recognition",
+    "group": "R",
+    "task_type": "structure_recognition",
+    "task_definition": "单一候选当前可见的船体结构",
+    "language": "zh",
+    "instruction": "请根据本艇可用观测，判断单一候选当前可见的船体结构。",
+    "required_observations": [
+      "rgb",
+      "gps",
+      "imu"
+    ],
+    "required_history": "current",
+    "required_messages": [],
+    "output_schema": "structure_recognition",
+    "supervision_source": "review_and_geometry",
+    "eligibility_conditions": [
+      "authorized",
+      "evidence_required",
+      "text"
+    ],
+    "template_split": "standard",
+    "template_version": "1.0"
+  },
+  {
+    "instruction_id": "structure_recognition.zh.2",
+    "template_family_id": "zh.2",
+    "role_id": "target_recognition",
+    "group": "R",
+    "task_type": "structure_recognition",
+    "task_definition": "单一候选当前可见的船体结构",
+    "language": "zh",
+    "instruction": "值班记录需要填写以下内容。请报告单一候选当前可见的船体结构。",
+    "required_observations": [
+      "rgb",
+      "gps",
+      "imu"
+    ],
+    "required_history": "current",
+    "required_messages": [],
+    "output_schema": "structure_recognition",
+    "supervision_source": "review_and_geometry",
+    "eligibility_conditions": [
+      "authorized",
+      "evidence_required",
+      "text"
+    ],
+    "template_split": "standard",
+    "template_version": "1.0"
+  },
+  {
+    "instruction_id": "structure_recognition.zh.3",
+    "template_family_id": "zh.3",
+    "role_id": "target_recognition",
+    "group": "R",
+    "task_type": "structure_recognition",
+    "task_definition": "单一候选当前可见的船体结构",
+    "language": "zh",
+    "instruction": "仅使用所给证据，回答关于单一候选当前可见的船体结构的问题。",
+    "required_observations": [
+      "rgb",
+      "gps",
+      "imu"
+    ],
+    "required_history": "current",
+    "required_messages": [],
+    "output_schema": "structure_recognition",
+    "supervision_source": "review_and_geometry",
+    "eligibility_conditions": [
+      "authorized",
+      "evidence_required",
+      "text"
+    ],
+    "template_split": "standard",
+    "template_version": "1.0"
+  },
+  {
+    "instruction_id": "structure_recognition.zh.4",
+    "template_family_id": "zh.4",
+    "role_id": "target_recognition",
+    "group": "R",
+    "task_type": "structure_recognition",
+    "task_definition": "单一候选当前可见的船体结构",
+    "language": "zh",
+    "instruction": "请核对传感器记录并给出单一候选当前可见的船体结构。",
+    "required_observations": [
+      "rgb",
+      "gps",
+      "imu"
+    ],
+    "required_history": "current",
+    "required_messages": [],
+    "output_schema": "structure_recognition",
+    "supervision_source": "review_and_geometry",
+    "eligibility_conditions": [
+      "authorized",
+      "evidence_required",
+      "text"
+    ],
+    "template_split": "standard",
+    "template_version": "1.0"
+  },
+  {
+    "instruction_id": "structure_recognition.zh.5",
+    "template_family_id": "zh.5",
+    "role_id": "target_recognition",
+    "group": "R",
+    "task_type": "structure_recognition",
+    "task_definition": "单一候选当前可见的船体结构",
+    "language": "zh",
+    "instruction": "为本次海事观测生成一项结构化结论。待核查的内容为单一候选当前可见的船体结构。",
+    "required_observations": [
+      "rgb",
+      "gps",
+      "imu"
+    ],
+    "required_history": "current",
+    "required_messages": [],
+    "output_schema": "structure_recognition",
+    "supervision_source": "review_and_geometry",
+    "eligibility_conditions": [
+      "authorized",
+      "evidence_required",
+      "text"
+    ],
+    "template_split": "heldout",
+    "template_version": "1.0"
+  },
+  {
+    "instruction_id": "attribute_recognition.zh.1",
+    "template_family_id": "zh.1",
+    "role_id": "target_recognition",
+    "group": "R",
+    "task_type": "attribute_recognition",
+    "task_definition": "单一候选可确认的外观属性集合",
+    "language": "zh",
+    "instruction": "请根据本艇可用观测，判断单一候选可确认的外观属性集合。",
+    "required_observations": [
+      "rgb",
+      "gps",
+      "imu"
+    ],
+    "required_history": "current",
+    "required_messages": [],
+    "output_schema": "attribute_recognition",
+    "supervision_source": "review_and_geometry",
+    "eligibility_conditions": [
+      "authorized",
+      "evidence_required",
+      "attrs"
+    ],
+    "template_split": "standard",
+    "template_version": "1.0"
+  },
+  {
+    "instruction_id": "attribute_recognition.zh.2",
+    "template_family_id": "zh.2",
+    "role_id": "target_recognition",
+    "group": "R",
+    "task_type": "attribute_recognition",
+    "task_definition": "单一候选可确认的外观属性集合",
+    "language": "zh",
+    "instruction": "值班记录需要填写以下内容。请报告单一候选可确认的外观属性集合。",
+    "required_observations": [
+      "rgb",
+      "gps",
+      "imu"
+    ],
+    "required_history": "current",
+    "required_messages": [],
+    "output_schema": "attribute_recognition",
+    "supervision_source": "review_and_geometry",
+    "eligibility_conditions": [
+      "authorized",
+      "evidence_required",
+      "attrs"
+    ],
+    "template_split": "standard",
+    "template_version": "1.0"
+  },
+  {
+    "instruction_id": "attribute_recognition.zh.3",
+    "template_family_id": "zh.3",
+    "role_id": "target_recognition",
+    "group": "R",
+    "task_type": "attribute_recognition",
+    "task_definition": "单一候选可确认的外观属性集合",
+    "language": "zh",
+    "instruction": "仅使用所给证据，回答关于单一候选可确认的外观属性集合的问题。",
+    "required_observations": [
+      "rgb",
+      "gps",
+      "imu"
+    ],
+    "required_history": "current",
+    "required_messages": [],
+    "output_schema": "attribute_recognition",
+    "supervision_source": "review_and_geometry",
+    "eligibility_conditions": [
+      "authorized",
+      "evidence_required",
+      "attrs"
+    ],
+    "template_split": "standard",
+    "template_version": "1.0"
+  },
+  {
+    "instruction_id": "attribute_recognition.zh.4",
+    "template_family_id": "zh.4",
+    "role_id": "target_recognition",
+    "group": "R",
+    "task_type": "attribute_recognition",
+    "task_definition": "单一候选可确认的外观属性集合",
+    "language": "zh",
+    "instruction": "请核对传感器记录并给出单一候选可确认的外观属性集合。",
+    "required_observations": [
+      "rgb",
+      "gps",
+      "imu"
+    ],
+    "required_history": "current",
+    "required_messages": [],
+    "output_schema": "attribute_recognition",
+    "supervision_source": "review_and_geometry",
+    "eligibility_conditions": [
+      "authorized",
+      "evidence_required",
+      "attrs"
+    ],
+    "template_split": "standard",
+    "template_version": "1.0"
+  },
+  {
+    "instruction_id": "attribute_recognition.zh.5",
+    "template_family_id": "zh.5",
+    "role_id": "target_recognition",
+    "group": "R",
+    "task_type": "attribute_recognition",
+    "task_definition": "单一候选可确认的外观属性集合",
+    "language": "zh",
+    "instruction": "为本次海事观测生成一项结构化结论。待核查的内容为单一候选可确认的外观属性集合。",
+    "required_observations": [
+      "rgb",
+      "gps",
+      "imu"
+    ],
+    "required_history": "current",
+    "required_messages": [],
+    "output_schema": "attribute_recognition",
+    "supervision_source": "review_and_geometry",
+    "eligibility_conditions": [
+      "authorized",
+      "evidence_required",
+      "attrs"
+    ],
+    "template_split": "heldout",
+    "template_version": "1.0"
+  },
+  {
+    "instruction_id": "target_verification.zh.1",
+    "template_family_id": "zh.1",
+    "role_id": "target_recognition",
+    "group": "R",
+    "task_type": "target_verification",
+    "task_definition": "单一候选的证据状态或拒识原因",
+    "language": "zh",
+    "instruction": "请根据本艇可用观测，判断单一候选的证据状态或拒识原因。",
+    "required_observations": [
+      "rgb",
+      "gps",
+      "imu"
+    ],
+    "required_history": "current",
+    "required_messages": [],
+    "output_schema": "target_verification",
+    "supervision_source": "review_and_geometry",
+    "eligibility_conditions": [
+      "authorized",
+      "evidence_required",
+      "decision"
+    ],
+    "template_split": "standard",
+    "template_version": "1.0"
+  },
+  {
+    "instruction_id": "target_verification.zh.2",
+    "template_family_id": "zh.2",
+    "role_id": "target_recognition",
+    "group": "R",
+    "task_type": "target_verification",
+    "task_definition": "单一候选的证据状态或拒识原因",
+    "language": "zh",
+    "instruction": "值班记录需要填写以下内容。请报告单一候选的证据状态或拒识原因。",
+    "required_observations": [
+      "rgb",
+      "gps",
+      "imu"
+    ],
+    "required_history": "current",
+    "required_messages": [],
+    "output_schema": "target_verification",
+    "supervision_source": "review_and_geometry",
+    "eligibility_conditions": [
+      "authorized",
+      "evidence_required",
+      "decision"
+    ],
+    "template_split": "standard",
+    "template_version": "1.0"
+  },
+  {
+    "instruction_id": "target_verification.zh.3",
+    "template_family_id": "zh.3",
+    "role_id": "target_recognition",
+    "group": "R",
+    "task_type": "target_verification",
+    "task_definition": "单一候选的证据状态或拒识原因",
+    "language": "zh",
+    "instruction": "仅使用所给证据，回答关于单一候选的证据状态或拒识原因的问题。",
+    "required_observations": [
+      "rgb",
+      "gps",
+      "imu"
+    ],
+    "required_history": "current",
+    "required_messages": [],
+    "output_schema": "target_verification",
+    "supervision_source": "review_and_geometry",
+    "eligibility_conditions": [
+      "authorized",
+      "evidence_required",
+      "decision"
+    ],
+    "template_split": "standard",
+    "template_version": "1.0"
+  },
+  {
+    "instruction_id": "target_verification.zh.4",
+    "template_family_id": "zh.4",
+    "role_id": "target_recognition",
+    "group": "R",
+    "task_type": "target_verification",
+    "task_definition": "单一候选的证据状态或拒识原因",
+    "language": "zh",
+    "instruction": "请核对传感器记录并给出单一候选的证据状态或拒识原因。",
+    "required_observations": [
+      "rgb",
+      "gps",
+      "imu"
+    ],
+    "required_history": "current",
+    "required_messages": [],
+    "output_schema": "target_verification",
+    "supervision_source": "review_and_geometry",
+    "eligibility_conditions": [
+      "authorized",
+      "evidence_required",
+      "decision"
+    ],
+    "template_split": "standard",
+    "template_version": "1.0"
+  },
+  {
+    "instruction_id": "target_verification.zh.5",
+    "template_family_id": "zh.5",
+    "role_id": "target_recognition",
+    "group": "R",
+    "task_type": "target_verification",
+    "task_definition": "单一候选的证据状态或拒识原因",
+    "language": "zh",
+    "instruction": "为本次海事观测生成一项结构化结论。待核查的内容为单一候选的证据状态或拒识原因。",
+    "required_observations": [
+      "rgb",
+      "gps",
+      "imu"
+    ],
+    "required_history": "current",
+    "required_messages": [],
+    "output_schema": "target_verification",
+    "supervision_source": "review_and_geometry",
+    "eligibility_conditions": [
+      "authorized",
+      "evidence_required",
+      "decision"
+    ],
+    "template_split": "heldout",
+    "template_version": "1.0"
+  },
+  {
+    "instruction_id": "hard_negative_rejection.zh.1",
+    "template_family_id": "zh.1",
+    "role_id": "target_recognition",
+    "group": "R",
+    "task_type": "hard_negative_rejection",
+    "task_definition": "当前未见目标时应给出的拒识状态",
+    "language": "zh",
+    "instruction": "请根据本艇可用观测，判断当前未见目标时应给出的拒识状态。",
+    "required_observations": [
+      "rgb",
+      "gps",
+      "imu"
+    ],
+    "required_history": "current",
+    "required_messages": [],
+    "output_schema": "hard_negative_rejection",
+    "supervision_source": "review_and_geometry",
+    "eligibility_conditions": [
+      "authorized",
+      "evidence_required",
+      "decision"
+    ],
+    "template_split": "standard",
+    "template_version": "1.0"
+  },
+  {
+    "instruction_id": "hard_negative_rejection.zh.2",
+    "template_family_id": "zh.2",
+    "role_id": "target_recognition",
+    "group": "R",
+    "task_type": "hard_negative_rejection",
+    "task_definition": "当前未见目标时应给出的拒识状态",
+    "language": "zh",
+    "instruction": "值班记录需要填写以下内容。请报告当前未见目标时应给出的拒识状态。",
+    "required_observations": [
+      "rgb",
+      "gps",
+      "imu"
+    ],
+    "required_history": "current",
+    "required_messages": [],
+    "output_schema": "hard_negative_rejection",
+    "supervision_source": "review_and_geometry",
+    "eligibility_conditions": [
+      "authorized",
+      "evidence_required",
+      "decision"
+    ],
+    "template_split": "standard",
+    "template_version": "1.0"
+  },
+  {
+    "instruction_id": "hard_negative_rejection.zh.3",
+    "template_family_id": "zh.3",
+    "role_id": "target_recognition",
+    "group": "R",
+    "task_type": "hard_negative_rejection",
+    "task_definition": "当前未见目标时应给出的拒识状态",
+    "language": "zh",
+    "instruction": "仅使用所给证据，回答关于当前未见目标时应给出的拒识状态的问题。",
+    "required_observations": [
+      "rgb",
+      "gps",
+      "imu"
+    ],
+    "required_history": "current",
+    "required_messages": [],
+    "output_schema": "hard_negative_rejection",
+    "supervision_source": "review_and_geometry",
+    "eligibility_conditions": [
+      "authorized",
+      "evidence_required",
+      "decision"
+    ],
+    "template_split": "standard",
+    "template_version": "1.0"
+  },
+  {
+    "instruction_id": "hard_negative_rejection.zh.4",
+    "template_family_id": "zh.4",
+    "role_id": "target_recognition",
+    "group": "R",
+    "task_type": "hard_negative_rejection",
+    "task_definition": "当前未见目标时应给出的拒识状态",
+    "language": "zh",
+    "instruction": "请核对传感器记录并给出当前未见目标时应给出的拒识状态。",
+    "required_observations": [
+      "rgb",
+      "gps",
+      "imu"
+    ],
+    "required_history": "current",
+    "required_messages": [],
+    "output_schema": "hard_negative_rejection",
+    "supervision_source": "review_and_geometry",
+    "eligibility_conditions": [
+      "authorized",
+      "evidence_required",
+      "decision"
+    ],
+    "template_split": "standard",
+    "template_version": "1.0"
+  },
+  {
+    "instruction_id": "hard_negative_rejection.zh.5",
+    "template_family_id": "zh.5",
+    "role_id": "target_recognition",
+    "group": "R",
+    "task_type": "hard_negative_rejection",
+    "task_definition": "当前未见目标时应给出的拒识状态",
+    "language": "zh",
+    "instruction": "为本次海事观测生成一项结构化结论。待核查的内容为当前未见目标时应给出的拒识状态。",
+    "required_observations": [
+      "rgb",
+      "gps",
+      "imu"
+    ],
+    "required_history": "current",
+    "required_messages": [],
+    "output_schema": "hard_negative_rejection",
+    "supervision_source": "review_and_geometry",
+    "eligibility_conditions": [
+      "authorized",
+      "evidence_required",
+      "decision"
+    ],
+    "template_split": "heldout",
+    "template_version": "1.0"
+  },
+  {
+    "instruction_id": "insufficient_evidence_rejection.zh.1",
+    "template_family_id": "zh.1",
+    "role_id": "target_recognition",
+    "group": "R",
+    "task_type": "insufficient_evidence_rejection",
+    "task_definition": "当前候选证据是否支持分类或需要拒识",
+    "language": "zh",
+    "instruction": "请根据本艇可用观测，判断当前候选证据是否支持分类或需要拒识。",
+    "required_observations": [
+      "rgb",
+      "gps",
+      "imu"
+    ],
+    "required_history": "current",
+    "required_messages": [],
+    "output_schema": "insufficient_evidence_rejection",
+    "supervision_source": "review_and_geometry",
+    "eligibility_conditions": [
+      "authorized",
+      "evidence_required",
+      "decision"
+    ],
+    "template_split": "standard",
+    "template_version": "1.0"
+  },
+  {
+    "instruction_id": "insufficient_evidence_rejection.zh.2",
+    "template_family_id": "zh.2",
+    "role_id": "target_recognition",
+    "group": "R",
+    "task_type": "insufficient_evidence_rejection",
+    "task_definition": "当前候选证据是否支持分类或需要拒识",
+    "language": "zh",
+    "instruction": "值班记录需要填写以下内容。请报告当前候选证据是否支持分类或需要拒识。",
+    "required_observations": [
+      "rgb",
+      "gps",
+      "imu"
+    ],
+    "required_history": "current",
+    "required_messages": [],
+    "output_schema": "insufficient_evidence_rejection",
+    "supervision_source": "review_and_geometry",
+    "eligibility_conditions": [
+      "authorized",
+      "evidence_required",
+      "decision"
+    ],
+    "template_split": "standard",
+    "template_version": "1.0"
+  },
+  {
+    "instruction_id": "insufficient_evidence_rejection.zh.3",
+    "template_family_id": "zh.3",
+    "role_id": "target_recognition",
+    "group": "R",
+    "task_type": "insufficient_evidence_rejection",
+    "task_definition": "当前候选证据是否支持分类或需要拒识",
+    "language": "zh",
+    "instruction": "仅使用所给证据，回答关于当前候选证据是否支持分类或需要拒识的问题。",
+    "required_observations": [
+      "rgb",
+      "gps",
+      "imu"
+    ],
+    "required_history": "current",
+    "required_messages": [],
+    "output_schema": "insufficient_evidence_rejection",
+    "supervision_source": "review_and_geometry",
+    "eligibility_conditions": [
+      "authorized",
+      "evidence_required",
+      "decision"
+    ],
+    "template_split": "standard",
+    "template_version": "1.0"
+  },
+  {
+    "instruction_id": "insufficient_evidence_rejection.zh.4",
+    "template_family_id": "zh.4",
+    "role_id": "target_recognition",
+    "group": "R",
+    "task_type": "insufficient_evidence_rejection",
+    "task_definition": "当前候选证据是否支持分类或需要拒识",
+    "language": "zh",
+    "instruction": "请核对传感器记录并给出当前候选证据是否支持分类或需要拒识。",
+    "required_observations": [
+      "rgb",
+      "gps",
+      "imu"
+    ],
+    "required_history": "current",
+    "required_messages": [],
+    "output_schema": "insufficient_evidence_rejection",
+    "supervision_source": "review_and_geometry",
+    "eligibility_conditions": [
+      "authorized",
+      "evidence_required",
+      "decision"
+    ],
+    "template_split": "standard",
+    "template_version": "1.0"
+  },
+  {
+    "instruction_id": "insufficient_evidence_rejection.zh.5",
+    "template_family_id": "zh.5",
+    "role_id": "target_recognition",
+    "group": "R",
+    "task_type": "insufficient_evidence_rejection",
+    "task_definition": "当前候选证据是否支持分类或需要拒识",
+    "language": "zh",
+    "instruction": "为本次海事观测生成一项结构化结论。待核查的内容为当前候选证据是否支持分类或需要拒识。",
+    "required_observations": [
+      "rgb",
+      "gps",
+      "imu"
+    ],
+    "required_history": "current",
+    "required_messages": [],
+    "output_schema": "insufficient_evidence_rejection",
+    "supervision_source": "review_and_geometry",
+    "eligibility_conditions": [
+      "authorized",
+      "evidence_required",
+      "decision"
+    ],
+    "template_split": "heldout",
+    "template_version": "1.0"
+  },
+  {
+    "instruction_id": "unknown_class_rejection.zh.1",
+    "template_family_id": "zh.1",
+    "role_id": "target_recognition",
+    "group": "R",
+    "task_type": "unknown_class_rejection",
+    "task_definition": "候选是否超出已知类别，给出对应状态",
+    "language": "zh",
+    "instruction": "请根据本艇可用观测，判断候选是否超出已知类别，给出对应状态。",
+    "required_observations": [
+      "rgb",
+      "gps",
+      "imu"
+    ],
+    "required_history": "current",
+    "required_messages": [],
+    "output_schema": "unknown_class_rejection",
+    "supervision_source": "review_and_geometry",
+    "eligibility_conditions": [
+      "authorized",
+      "evidence_required",
+      "decision"
+    ],
+    "template_split": "standard",
+    "template_version": "1.0"
+  },
+  {
+    "instruction_id": "unknown_class_rejection.zh.2",
+    "template_family_id": "zh.2",
+    "role_id": "target_recognition",
+    "group": "R",
+    "task_type": "unknown_class_rejection",
+    "task_definition": "候选是否超出已知类别，给出对应状态",
+    "language": "zh",
+    "instruction": "值班记录需要填写以下内容。请报告候选是否超出已知类别，给出对应状态。",
+    "required_observations": [
+      "rgb",
+      "gps",
+      "imu"
+    ],
+    "required_history": "current",
+    "required_messages": [],
+    "output_schema": "unknown_class_rejection",
+    "supervision_source": "review_and_geometry",
+    "eligibility_conditions": [
+      "authorized",
+      "evidence_required",
+      "decision"
+    ],
+    "template_split": "standard",
+    "template_version": "1.0"
+  },
+  {
+    "instruction_id": "unknown_class_rejection.zh.3",
+    "template_family_id": "zh.3",
+    "role_id": "target_recognition",
+    "group": "R",
+    "task_type": "unknown_class_rejection",
+    "task_definition": "候选是否超出已知类别，给出对应状态",
+    "language": "zh",
+    "instruction": "仅使用所给证据，回答关于候选是否超出已知类别，给出对应状态的问题。",
+    "required_observations": [
+      "rgb",
+      "gps",
+      "imu"
+    ],
+    "required_history": "current",
+    "required_messages": [],
+    "output_schema": "unknown_class_rejection",
+    "supervision_source": "review_and_geometry",
+    "eligibility_conditions": [
+      "authorized",
+      "evidence_required",
+      "decision"
+    ],
+    "template_split": "standard",
+    "template_version": "1.0"
+  },
+  {
+    "instruction_id": "unknown_class_rejection.zh.4",
+    "template_family_id": "zh.4",
+    "role_id": "target_recognition",
+    "group": "R",
+    "task_type": "unknown_class_rejection",
+    "task_definition": "候选是否超出已知类别，给出对应状态",
+    "language": "zh",
+    "instruction": "请核对传感器记录并给出候选是否超出已知类别，给出对应状态。",
+    "required_observations": [
+      "rgb",
+      "gps",
+      "imu"
+    ],
+    "required_history": "current",
+    "required_messages": [],
+    "output_schema": "unknown_class_rejection",
+    "supervision_source": "review_and_geometry",
+    "eligibility_conditions": [
+      "authorized",
+      "evidence_required",
+      "decision"
+    ],
+    "template_split": "standard",
+    "template_version": "1.0"
+  },
+  {
+    "instruction_id": "unknown_class_rejection.zh.5",
+    "template_family_id": "zh.5",
+    "role_id": "target_recognition",
+    "group": "R",
+    "task_type": "unknown_class_rejection",
+    "task_definition": "候选是否超出已知类别，给出对应状态",
+    "language": "zh",
+    "instruction": "为本次海事观测生成一项结构化结论。待核查的内容为候选是否超出已知类别，给出对应状态。",
+    "required_observations": [
+      "rgb",
+      "gps",
+      "imu"
+    ],
+    "required_history": "current",
+    "required_messages": [],
+    "output_schema": "unknown_class_rejection",
+    "supervision_source": "review_and_geometry",
+    "eligibility_conditions": [
+      "authorized",
+      "evidence_required",
+      "decision"
+    ],
+    "template_split": "heldout",
+    "template_version": "1.0"
+  },
+  {
+    "instruction_id": "tracking_request.zh.1",
+    "template_family_id": "zh.1",
+    "role_id": "target_recognition",
+    "group": "R",
+    "task_type": "tracking_request",
+    "task_definition": "此刻是否记录了本艇发出的跟踪请求",
+    "language": "zh",
+    "instruction": "请根据本艇可用观测，判断此刻是否记录了本艇发出的跟踪请求。",
+    "required_observations": [
+      "rgb",
+      "gps",
+      "imu"
+    ],
+    "required_history": "current",
+    "required_messages": [],
+    "output_schema": "tracking_request",
+    "supervision_source": "controller_journal",
+    "eligibility_conditions": [
+      "authorized",
+      "evidence_required",
+      "request"
+    ],
+    "template_split": "standard",
+    "template_version": "1.0"
+  },
+  {
+    "instruction_id": "tracking_request.zh.2",
+    "template_family_id": "zh.2",
+    "role_id": "target_recognition",
+    "group": "R",
+    "task_type": "tracking_request",
+    "task_definition": "此刻是否记录了本艇发出的跟踪请求",
+    "language": "zh",
+    "instruction": "值班记录需要填写以下内容。请报告此刻是否记录了本艇发出的跟踪请求。",
+    "required_observations": [
+      "rgb",
+      "gps",
+      "imu"
+    ],
+    "required_history": "current",
+    "required_messages": [],
+    "output_schema": "tracking_request",
+    "supervision_source": "controller_journal",
+    "eligibility_conditions": [
+      "authorized",
+      "evidence_required",
+      "request"
+    ],
+    "template_split": "standard",
+    "template_version": "1.0"
+  },
+  {
+    "instruction_id": "tracking_request.zh.3",
+    "template_family_id": "zh.3",
+    "role_id": "target_recognition",
+    "group": "R",
+    "task_type": "tracking_request",
+    "task_definition": "此刻是否记录了本艇发出的跟踪请求",
+    "language": "zh",
+    "instruction": "仅使用所给证据，回答关于此刻是否记录了本艇发出的跟踪请求的问题。",
+    "required_observations": [
+      "rgb",
+      "gps",
+      "imu"
+    ],
+    "required_history": "current",
+    "required_messages": [],
+    "output_schema": "tracking_request",
+    "supervision_source": "controller_journal",
+    "eligibility_conditions": [
+      "authorized",
+      "evidence_required",
+      "request"
+    ],
+    "template_split": "standard",
+    "template_version": "1.0"
+  },
+  {
+    "instruction_id": "tracking_request.zh.4",
+    "template_family_id": "zh.4",
+    "role_id": "target_recognition",
+    "group": "R",
+    "task_type": "tracking_request",
+    "task_definition": "此刻是否记录了本艇发出的跟踪请求",
+    "language": "zh",
+    "instruction": "请核对传感器记录并给出此刻是否记录了本艇发出的跟踪请求。",
+    "required_observations": [
+      "rgb",
+      "gps",
+      "imu"
+    ],
+    "required_history": "current",
+    "required_messages": [],
+    "output_schema": "tracking_request",
+    "supervision_source": "controller_journal",
+    "eligibility_conditions": [
+      "authorized",
+      "evidence_required",
+      "request"
+    ],
+    "template_split": "standard",
+    "template_version": "1.0"
+  },
+  {
+    "instruction_id": "tracking_request.zh.5",
+    "template_family_id": "zh.5",
+    "role_id": "target_recognition",
+    "group": "R",
+    "task_type": "tracking_request",
+    "task_definition": "此刻是否记录了本艇发出的跟踪请求",
+    "language": "zh",
+    "instruction": "为本次海事观测生成一项结构化结论。待核查的内容为此刻是否记录了本艇发出的跟踪请求。",
+    "required_observations": [
+      "rgb",
+      "gps",
+      "imu"
+    ],
+    "required_history": "current",
+    "required_messages": [],
+    "output_schema": "tracking_request",
+    "supervision_source": "controller_journal",
+    "eligibility_conditions": [
+      "authorized",
+      "evidence_required",
+      "request"
+    ],
+    "template_split": "heldout",
+    "template_version": "1.0"
+  },
+  {
+    "instruction_id": "identity_continuity.zh.1",
+    "template_family_id": "zh.1",
+    "role_id": "target_tracking",
+    "group": "T",
+    "task_type": "identity_continuity",
+    "task_definition": "窗口内唯一目标是否持续可见",
+    "language": "zh",
+    "instruction": "观察时段为{seconds}秒。请根据本艇可用观测，判断窗口内唯一目标是否持续可见。",
+    "required_observations": [
+      "rgb",
+      "gps",
+      "imu"
+    ],
+    "required_history": "window",
+    "required_messages": [],
+    "output_schema": "identity_continuity",
+    "supervision_source": "simulation_geometry",
+    "eligibility_conditions": [
+      "authorized",
+      "evidence_required",
+      "bool"
+    ],
+    "template_split": "standard",
+    "template_version": "1.0"
+  },
+  {
+    "instruction_id": "identity_continuity.zh.2",
+    "template_family_id": "zh.2",
+    "role_id": "target_tracking",
+    "group": "T",
+    "task_type": "identity_continuity",
+    "task_definition": "窗口内唯一目标是否持续可见",
+    "language": "zh",
+    "instruction": "观察时段为{seconds}秒。值班记录需要填写以下内容。请报告窗口内唯一目标是否持续可见。",
+    "required_observations": [
+      "rgb",
+      "gps",
+      "imu"
+    ],
+    "required_history": "window",
+    "required_messages": [],
+    "output_schema": "identity_continuity",
+    "supervision_source": "simulation_geometry",
+    "eligibility_conditions": [
+      "authorized",
+      "evidence_required",
+      "bool"
+    ],
+    "template_split": "standard",
+    "template_version": "1.0"
+  },
+  {
+    "instruction_id": "identity_continuity.zh.3",
+    "template_family_id": "zh.3",
+    "role_id": "target_tracking",
+    "group": "T",
+    "task_type": "identity_continuity",
+    "task_definition": "窗口内唯一目标是否持续可见",
+    "language": "zh",
+    "instruction": "观察时段为{seconds}秒。仅使用所给证据，回答关于窗口内唯一目标是否持续可见的问题。",
+    "required_observations": [
+      "rgb",
+      "gps",
+      "imu"
+    ],
+    "required_history": "window",
+    "required_messages": [],
+    "output_schema": "identity_continuity",
+    "supervision_source": "simulation_geometry",
+    "eligibility_conditions": [
+      "authorized",
+      "evidence_required",
+      "bool"
+    ],
+    "template_split": "standard",
+    "template_version": "1.0"
+  },
+  {
+    "instruction_id": "identity_continuity.zh.4",
+    "template_family_id": "zh.4",
+    "role_id": "target_tracking",
+    "group": "T",
+    "task_type": "identity_continuity",
+    "task_definition": "窗口内唯一目标是否持续可见",
+    "language": "zh",
+    "instruction": "观察时段为{seconds}秒。请核对传感器记录并给出窗口内唯一目标是否持续可见。",
+    "required_observations": [
+      "rgb",
+      "gps",
+      "imu"
+    ],
+    "required_history": "window",
+    "required_messages": [],
+    "output_schema": "identity_continuity",
+    "supervision_source": "simulation_geometry",
+    "eligibility_conditions": [
+      "authorized",
+      "evidence_required",
+      "bool"
+    ],
+    "template_split": "standard",
+    "template_version": "1.0"
+  },
+  {
+    "instruction_id": "identity_continuity.zh.5",
+    "template_family_id": "zh.5",
+    "role_id": "target_tracking",
+    "group": "T",
+    "task_type": "identity_continuity",
+    "task_definition": "窗口内唯一目标是否持续可见",
+    "language": "zh",
+    "instruction": "观察时段为{seconds}秒。为本次海事观测生成一项结构化结论。待核查的内容为窗口内唯一目标是否持续可见。",
+    "required_observations": [
+      "rgb",
+      "gps",
+      "imu"
+    ],
+    "required_history": "window",
+    "required_messages": [],
+    "output_schema": "identity_continuity",
+    "supervision_source": "simulation_geometry",
+    "eligibility_conditions": [
+      "authorized",
+      "evidence_required",
+      "bool"
+    ],
+    "template_split": "heldout",
+    "template_version": "1.0"
+  },
+  {
+    "instruction_id": "motion_direction.zh.1",
+    "template_family_id": "zh.1",
+    "role_id": "target_tracking",
+    "group": "T",
+    "task_type": "motion_direction",
+    "task_definition": "同一目标中心在图像平面首末可见位置的水平移动方向",
+    "language": "zh",
+    "instruction": "观察时段为{seconds}秒。请根据本艇可用观测，判断同一目标中心在图像平面首末可见位置的水平移动方向。",
+    "required_observations": [
+      "rgb",
+      "gps",
+      "imu"
+    ],
+    "required_history": "window",
+    "required_messages": [],
+    "output_schema": "motion_direction",
+    "supervision_source": "simulation_geometry",
+    "eligibility_conditions": [
+      "authorized",
+      "evidence_required",
+      "direction"
+    ],
+    "template_split": "standard",
+    "template_version": "1.0"
+  },
+  {
+    "instruction_id": "motion_direction.zh.2",
+    "template_family_id": "zh.2",
+    "role_id": "target_tracking",
+    "group": "T",
+    "task_type": "motion_direction",
+    "task_definition": "同一目标中心在图像平面首末可见位置的水平移动方向",
+    "language": "zh",
+    "instruction": "观察时段为{seconds}秒。值班记录需要填写以下内容。请报告同一目标中心在图像平面首末可见位置的水平移动方向。",
+    "required_observations": [
+      "rgb",
+      "gps",
+      "imu"
+    ],
+    "required_history": "window",
+    "required_messages": [],
+    "output_schema": "motion_direction",
+    "supervision_source": "simulation_geometry",
+    "eligibility_conditions": [
+      "authorized",
+      "evidence_required",
+      "direction"
+    ],
+    "template_split": "standard",
+    "template_version": "1.0"
+  },
+  {
+    "instruction_id": "motion_direction.zh.3",
+    "template_family_id": "zh.3",
+    "role_id": "target_tracking",
+    "group": "T",
+    "task_type": "motion_direction",
+    "task_definition": "同一目标中心在图像平面首末可见位置的水平移动方向",
+    "language": "zh",
+    "instruction": "观察时段为{seconds}秒。仅使用所给证据，回答关于同一目标中心在图像平面首末可见位置的水平移动方向的问题。",
+    "required_observations": [
+      "rgb",
+      "gps",
+      "imu"
+    ],
+    "required_history": "window",
+    "required_messages": [],
+    "output_schema": "motion_direction",
+    "supervision_source": "simulation_geometry",
+    "eligibility_conditions": [
+      "authorized",
+      "evidence_required",
+      "direction"
+    ],
+    "template_split": "standard",
+    "template_version": "1.0"
+  },
+  {
+    "instruction_id": "motion_direction.zh.4",
+    "template_family_id": "zh.4",
+    "role_id": "target_tracking",
+    "group": "T",
+    "task_type": "motion_direction",
+    "task_definition": "同一目标中心在图像平面首末可见位置的水平移动方向",
+    "language": "zh",
+    "instruction": "观察时段为{seconds}秒。请核对传感器记录并给出同一目标中心在图像平面首末可见位置的水平移动方向。",
+    "required_observations": [
+      "rgb",
+      "gps",
+      "imu"
+    ],
+    "required_history": "window",
+    "required_messages": [],
+    "output_schema": "motion_direction",
+    "supervision_source": "simulation_geometry",
+    "eligibility_conditions": [
+      "authorized",
+      "evidence_required",
+      "direction"
+    ],
+    "template_split": "standard",
+    "template_version": "1.0"
+  },
+  {
+    "instruction_id": "motion_direction.zh.5",
+    "template_family_id": "zh.5",
+    "role_id": "target_tracking",
+    "group": "T",
+    "task_type": "motion_direction",
+    "task_definition": "同一目标中心在图像平面首末可见位置的水平移动方向",
+    "language": "zh",
+    "instruction": "观察时段为{seconds}秒。为本次海事观测生成一项结构化结论。待核查的内容为同一目标中心在图像平面首末可见位置的水平移动方向。",
+    "required_observations": [
+      "rgb",
+      "gps",
+      "imu"
+    ],
+    "required_history": "window",
+    "required_messages": [],
+    "output_schema": "motion_direction",
+    "supervision_source": "simulation_geometry",
+    "eligibility_conditions": [
+      "authorized",
+      "evidence_required",
+      "direction"
+    ],
+    "template_split": "heldout",
+    "template_version": "1.0"
+  },
+  {
+    "instruction_id": "movement_state.zh.1",
+    "template_family_id": "zh.1",
+    "role_id": "target_tracking",
+    "group": "T",
+    "task_type": "movement_state",
+    "task_definition": "唯一目标中心的图像水平位移绝对值是否超过两像素",
+    "language": "zh",
+    "instruction": "观察时段为{seconds}秒。请根据本艇可用观测，判断唯一目标中心的图像水平位移绝对值是否超过两像素。",
+    "required_observations": [
+      "rgb",
+      "gps",
+      "imu"
+    ],
+    "required_history": "window",
+    "required_messages": [],
+    "output_schema": "movement_state",
+    "supervision_source": "simulation_geometry",
+    "eligibility_conditions": [
+      "authorized",
+      "evidence_required",
+      "movement"
+    ],
+    "template_split": "standard",
+    "template_version": "1.0"
+  },
+  {
+    "instruction_id": "movement_state.zh.2",
+    "template_family_id": "zh.2",
+    "role_id": "target_tracking",
+    "group": "T",
+    "task_type": "movement_state",
+    "task_definition": "唯一目标中心的图像水平位移绝对值是否超过两像素",
+    "language": "zh",
+    "instruction": "观察时段为{seconds}秒。值班记录需要填写以下内容。请报告唯一目标中心的图像水平位移绝对值是否超过两像素。",
+    "required_observations": [
+      "rgb",
+      "gps",
+      "imu"
+    ],
+    "required_history": "window",
+    "required_messages": [],
+    "output_schema": "movement_state",
+    "supervision_source": "simulation_geometry",
+    "eligibility_conditions": [
+      "authorized",
+      "evidence_required",
+      "movement"
+    ],
+    "template_split": "standard",
+    "template_version": "1.0"
+  },
+  {
+    "instruction_id": "movement_state.zh.3",
+    "template_family_id": "zh.3",
+    "role_id": "target_tracking",
+    "group": "T",
+    "task_type": "movement_state",
+    "task_definition": "唯一目标中心的图像水平位移绝对值是否超过两像素",
+    "language": "zh",
+    "instruction": "观察时段为{seconds}秒。仅使用所给证据，回答关于唯一目标中心的图像水平位移绝对值是否超过两像素的问题。",
+    "required_observations": [
+      "rgb",
+      "gps",
+      "imu"
+    ],
+    "required_history": "window",
+    "required_messages": [],
+    "output_schema": "movement_state",
+    "supervision_source": "simulation_geometry",
+    "eligibility_conditions": [
+      "authorized",
+      "evidence_required",
+      "movement"
+    ],
+    "template_split": "standard",
+    "template_version": "1.0"
+  },
+  {
+    "instruction_id": "movement_state.zh.4",
+    "template_family_id": "zh.4",
+    "role_id": "target_tracking",
+    "group": "T",
+    "task_type": "movement_state",
+    "task_definition": "唯一目标中心的图像水平位移绝对值是否超过两像素",
+    "language": "zh",
+    "instruction": "观察时段为{seconds}秒。请核对传感器记录并给出唯一目标中心的图像水平位移绝对值是否超过两像素。",
+    "required_observations": [
+      "rgb",
+      "gps",
+      "imu"
+    ],
+    "required_history": "window",
+    "required_messages": [],
+    "output_schema": "movement_state",
+    "supervision_source": "simulation_geometry",
+    "eligibility_conditions": [
+      "authorized",
+      "evidence_required",
+      "movement"
+    ],
+    "template_split": "standard",
+    "template_version": "1.0"
+  },
+  {
+    "instruction_id": "movement_state.zh.5",
+    "template_family_id": "zh.5",
+    "role_id": "target_tracking",
+    "group": "T",
+    "task_type": "movement_state",
+    "task_definition": "唯一目标中心的图像水平位移绝对值是否超过两像素",
+    "language": "zh",
+    "instruction": "观察时段为{seconds}秒。为本次海事观测生成一项结构化结论。待核查的内容为唯一目标中心的图像水平位移绝对值是否超过两像素。",
+    "required_observations": [
+      "rgb",
+      "gps",
+      "imu"
+    ],
+    "required_history": "window",
+    "required_messages": [],
+    "output_schema": "movement_state",
+    "supervision_source": "simulation_geometry",
+    "eligibility_conditions": [
+      "authorized",
+      "evidence_required",
+      "movement"
+    ],
+    "template_split": "heldout",
+    "template_version": "1.0"
+  },
+  {
+    "instruction_id": "turning_detection.zh.1",
+    "template_family_id": "zh.1",
+    "role_id": "target_tracking",
+    "group": "T",
+    "task_type": "turning_detection",
+    "task_definition": "唯一目标在窗口内相邻可见帧是否发生至少十度的航向变化",
+    "language": "zh",
+    "instruction": "观察时段为{seconds}秒。请根据本艇可用观测，判断唯一目标在窗口内相邻可见帧是否发生至少十度的航向变化。",
+    "required_observations": [
+      "rgb",
+      "gps",
+      "imu"
+    ],
+    "required_history": "window",
+    "required_messages": [],
+    "output_schema": "turning_detection",
+    "supervision_source": "simulation_geometry",
+    "eligibility_conditions": [
+      "authorized",
+      "evidence_required",
+      "bool"
+    ],
+    "template_split": "standard",
+    "template_version": "1.0"
+  },
+  {
+    "instruction_id": "turning_detection.zh.2",
+    "template_family_id": "zh.2",
+    "role_id": "target_tracking",
+    "group": "T",
+    "task_type": "turning_detection",
+    "task_definition": "唯一目标在窗口内相邻可见帧是否发生至少十度的航向变化",
+    "language": "zh",
+    "instruction": "观察时段为{seconds}秒。值班记录需要填写以下内容。请报告唯一目标在窗口内相邻可见帧是否发生至少十度的航向变化。",
+    "required_observations": [
+      "rgb",
+      "gps",
+      "imu"
+    ],
+    "required_history": "window",
+    "required_messages": [],
+    "output_schema": "turning_detection",
+    "supervision_source": "simulation_geometry",
+    "eligibility_conditions": [
+      "authorized",
+      "evidence_required",
+      "bool"
+    ],
+    "template_split": "standard",
+    "template_version": "1.0"
+  },
+  {
+    "instruction_id": "turning_detection.zh.3",
+    "template_family_id": "zh.3",
+    "role_id": "target_tracking",
+    "group": "T",
+    "task_type": "turning_detection",
+    "task_definition": "唯一目标在窗口内相邻可见帧是否发生至少十度的航向变化",
+    "language": "zh",
+    "instruction": "观察时段为{seconds}秒。仅使用所给证据，回答关于唯一目标在窗口内相邻可见帧是否发生至少十度的航向变化的问题。",
+    "required_observations": [
+      "rgb",
+      "gps",
+      "imu"
+    ],
+    "required_history": "window",
+    "required_messages": [],
+    "output_schema": "turning_detection",
+    "supervision_source": "simulation_geometry",
+    "eligibility_conditions": [
+      "authorized",
+      "evidence_required",
+      "bool"
+    ],
+    "template_split": "standard",
+    "template_version": "1.0"
+  },
+  {
+    "instruction_id": "turning_detection.zh.4",
+    "template_family_id": "zh.4",
+    "role_id": "target_tracking",
+    "group": "T",
+    "task_type": "turning_detection",
+    "task_definition": "唯一目标在窗口内相邻可见帧是否发生至少十度的航向变化",
+    "language": "zh",
+    "instruction": "观察时段为{seconds}秒。请核对传感器记录并给出唯一目标在窗口内相邻可见帧是否发生至少十度的航向变化。",
+    "required_observations": [
+      "rgb",
+      "gps",
+      "imu"
+    ],
+    "required_history": "window",
+    "required_messages": [],
+    "output_schema": "turning_detection",
+    "supervision_source": "simulation_geometry",
+    "eligibility_conditions": [
+      "authorized",
+      "evidence_required",
+      "bool"
+    ],
+    "template_split": "standard",
+    "template_version": "1.0"
+  },
+  {
+    "instruction_id": "turning_detection.zh.5",
+    "template_family_id": "zh.5",
+    "role_id": "target_tracking",
+    "group": "T",
+    "task_type": "turning_detection",
+    "task_definition": "唯一目标在窗口内相邻可见帧是否发生至少十度的航向变化",
+    "language": "zh",
+    "instruction": "观察时段为{seconds}秒。为本次海事观测生成一项结构化结论。待核查的内容为唯一目标在窗口内相邻可见帧是否发生至少十度的航向变化。",
+    "required_observations": [
+      "rgb",
+      "gps",
+      "imu"
+    ],
+    "required_history": "window",
+    "required_messages": [],
+    "output_schema": "turning_detection",
+    "supervision_source": "simulation_geometry",
+    "eligibility_conditions": [
+      "authorized",
+      "evidence_required",
+      "bool"
+    ],
+    "template_split": "heldout",
+    "template_version": "1.0"
+  },
+  {
+    "instruction_id": "trajectory_estimation.zh.1",
+    "template_family_id": "zh.1",
+    "role_id": "target_tracking",
+    "group": "T",
+    "task_type": "trajectory_estimation",
+    "task_definition": "唯一目标的可见中心序列（图像左上原点，右下为正，像素）",
+    "language": "zh",
+    "instruction": "观察时段为{seconds}秒。请根据本艇可用观测，判断唯一目标的可见中心序列（图像左上原点，右下为正，像素）。",
+    "required_observations": [
+      "rgb",
+      "gps",
+      "imu"
+    ],
+    "required_history": "window",
+    "required_messages": [],
+    "output_schema": "trajectory_estimation",
+    "supervision_source": "simulation_geometry",
+    "eligibility_conditions": [
+      "authorized",
+      "evidence_required",
+      "pixels"
+    ],
+    "template_split": "standard",
+    "template_version": "1.0"
+  },
+  {
+    "instruction_id": "trajectory_estimation.zh.2",
+    "template_family_id": "zh.2",
+    "role_id": "target_tracking",
+    "group": "T",
+    "task_type": "trajectory_estimation",
+    "task_definition": "唯一目标的可见中心序列（图像左上原点，右下为正，像素）",
+    "language": "zh",
+    "instruction": "观察时段为{seconds}秒。值班记录需要填写以下内容。请报告唯一目标的可见中心序列（图像左上原点，右下为正，像素）。",
+    "required_observations": [
+      "rgb",
+      "gps",
+      "imu"
+    ],
+    "required_history": "window",
+    "required_messages": [],
+    "output_schema": "trajectory_estimation",
+    "supervision_source": "simulation_geometry",
+    "eligibility_conditions": [
+      "authorized",
+      "evidence_required",
+      "pixels"
+    ],
+    "template_split": "standard",
+    "template_version": "1.0"
+  },
+  {
+    "instruction_id": "trajectory_estimation.zh.3",
+    "template_family_id": "zh.3",
+    "role_id": "target_tracking",
+    "group": "T",
+    "task_type": "trajectory_estimation",
+    "task_definition": "唯一目标的可见中心序列（图像左上原点，右下为正，像素）",
+    "language": "zh",
+    "instruction": "观察时段为{seconds}秒。仅使用所给证据，回答关于唯一目标的可见中心序列（图像左上原点，右下为正，像素）的问题。",
+    "required_observations": [
+      "rgb",
+      "gps",
+      "imu"
+    ],
+    "required_history": "window",
+    "required_messages": [],
+    "output_schema": "trajectory_estimation",
+    "supervision_source": "simulation_geometry",
+    "eligibility_conditions": [
+      "authorized",
+      "evidence_required",
+      "pixels"
+    ],
+    "template_split": "standard",
+    "template_version": "1.0"
+  },
+  {
+    "instruction_id": "trajectory_estimation.zh.4",
+    "template_family_id": "zh.4",
+    "role_id": "target_tracking",
+    "group": "T",
+    "task_type": "trajectory_estimation",
+    "task_definition": "唯一目标的可见中心序列（图像左上原点，右下为正，像素）",
+    "language": "zh",
+    "instruction": "观察时段为{seconds}秒。请核对传感器记录并给出唯一目标的可见中心序列（图像左上原点，右下为正，像素）。",
+    "required_observations": [
+      "rgb",
+      "gps",
+      "imu"
+    ],
+    "required_history": "window",
+    "required_messages": [],
+    "output_schema": "trajectory_estimation",
+    "supervision_source": "simulation_geometry",
+    "eligibility_conditions": [
+      "authorized",
+      "evidence_required",
+      "pixels"
+    ],
+    "template_split": "standard",
+    "template_version": "1.0"
+  },
+  {
+    "instruction_id": "trajectory_estimation.zh.5",
+    "template_family_id": "zh.5",
+    "role_id": "target_tracking",
+    "group": "T",
+    "task_type": "trajectory_estimation",
+    "task_definition": "唯一目标的可见中心序列（图像左上原点，右下为正，像素）",
+    "language": "zh",
+    "instruction": "观察时段为{seconds}秒。为本次海事观测生成一项结构化结论。待核查的内容为唯一目标的可见中心序列（图像左上原点，右下为正，像素）。",
+    "required_observations": [
+      "rgb",
+      "gps",
+      "imu"
+    ],
+    "required_history": "window",
+    "required_messages": [],
+    "output_schema": "trajectory_estimation",
+    "supervision_source": "simulation_geometry",
+    "eligibility_conditions": [
+      "authorized",
+      "evidence_required",
+      "pixels"
+    ],
+    "template_split": "heldout",
+    "template_version": "1.0"
+  },
+  {
+    "instruction_id": "occlusion_reasoning.zh.1",
+    "template_family_id": "zh.1",
+    "role_id": "target_tracking",
+    "group": "T",
+    "task_type": "occlusion_reasoning",
+    "task_definition": "唯一目标在窗口内是否出现完全遮挡",
+    "language": "zh",
+    "instruction": "观察时段为{seconds}秒。请根据本艇可用观测，判断唯一目标在窗口内是否出现完全遮挡。",
+    "required_observations": [
+      "rgb",
+      "gps",
+      "imu"
+    ],
+    "required_history": "window",
+    "required_messages": [],
+    "output_schema": "occlusion_reasoning",
+    "supervision_source": "simulation_geometry",
+    "eligibility_conditions": [
+      "authorized",
+      "evidence_required",
+      "bool"
+    ],
+    "template_split": "standard",
+    "template_version": "1.0"
+  },
+  {
+    "instruction_id": "occlusion_reasoning.zh.2",
+    "template_family_id": "zh.2",
+    "role_id": "target_tracking",
+    "group": "T",
+    "task_type": "occlusion_reasoning",
+    "task_definition": "唯一目标在窗口内是否出现完全遮挡",
+    "language": "zh",
+    "instruction": "观察时段为{seconds}秒。值班记录需要填写以下内容。请报告唯一目标在窗口内是否出现完全遮挡。",
+    "required_observations": [
+      "rgb",
+      "gps",
+      "imu"
+    ],
+    "required_history": "window",
+    "required_messages": [],
+    "output_schema": "occlusion_reasoning",
+    "supervision_source": "simulation_geometry",
+    "eligibility_conditions": [
+      "authorized",
+      "evidence_required",
+      "bool"
+    ],
+    "template_split": "standard",
+    "template_version": "1.0"
+  },
+  {
+    "instruction_id": "occlusion_reasoning.zh.3",
+    "template_family_id": "zh.3",
+    "role_id": "target_tracking",
+    "group": "T",
+    "task_type": "occlusion_reasoning",
+    "task_definition": "唯一目标在窗口内是否出现完全遮挡",
+    "language": "zh",
+    "instruction": "观察时段为{seconds}秒。仅使用所给证据，回答关于唯一目标在窗口内是否出现完全遮挡的问题。",
+    "required_observations": [
+      "rgb",
+      "gps",
+      "imu"
+    ],
+    "required_history": "window",
+    "required_messages": [],
+    "output_schema": "occlusion_reasoning",
+    "supervision_source": "simulation_geometry",
+    "eligibility_conditions": [
+      "authorized",
+      "evidence_required",
+      "bool"
+    ],
+    "template_split": "standard",
+    "template_version": "1.0"
+  },
+  {
+    "instruction_id": "occlusion_reasoning.zh.4",
+    "template_family_id": "zh.4",
+    "role_id": "target_tracking",
+    "group": "T",
+    "task_type": "occlusion_reasoning",
+    "task_definition": "唯一目标在窗口内是否出现完全遮挡",
+    "language": "zh",
+    "instruction": "观察时段为{seconds}秒。请核对传感器记录并给出唯一目标在窗口内是否出现完全遮挡。",
+    "required_observations": [
+      "rgb",
+      "gps",
+      "imu"
+    ],
+    "required_history": "window",
+    "required_messages": [],
+    "output_schema": "occlusion_reasoning",
+    "supervision_source": "simulation_geometry",
+    "eligibility_conditions": [
+      "authorized",
+      "evidence_required",
+      "bool"
+    ],
+    "template_split": "standard",
+    "template_version": "1.0"
+  },
+  {
+    "instruction_id": "occlusion_reasoning.zh.5",
+    "template_family_id": "zh.5",
+    "role_id": "target_tracking",
+    "group": "T",
+    "task_type": "occlusion_reasoning",
+    "task_definition": "唯一目标在窗口内是否出现完全遮挡",
+    "language": "zh",
+    "instruction": "观察时段为{seconds}秒。为本次海事观测生成一项结构化结论。待核查的内容为唯一目标在窗口内是否出现完全遮挡。",
+    "required_observations": [
+      "rgb",
+      "gps",
+      "imu"
+    ],
+    "required_history": "window",
+    "required_messages": [],
+    "output_schema": "occlusion_reasoning",
+    "supervision_source": "simulation_geometry",
+    "eligibility_conditions": [
+      "authorized",
+      "evidence_required",
+      "bool"
+    ],
+    "template_split": "heldout",
+    "template_version": "1.0"
+  },
+  {
+    "instruction_id": "target_loss.zh.1",
+    "template_family_id": "zh.1",
+    "role_id": "target_tracking",
+    "group": "T",
+    "task_type": "target_loss",
+    "task_definition": "唯一目标是否由可见转为不可见并持续到窗口结束",
+    "language": "zh",
+    "instruction": "观察时段为{seconds}秒。请根据本艇可用观测，判断唯一目标是否由可见转为不可见并持续到窗口结束。",
+    "required_observations": [
+      "rgb",
+      "gps",
+      "imu"
+    ],
+    "required_history": "window",
+    "required_messages": [],
+    "output_schema": "target_loss",
+    "supervision_source": "simulation_geometry",
+    "eligibility_conditions": [
+      "authorized",
+      "evidence_required",
+      "bool"
+    ],
+    "template_split": "standard",
+    "template_version": "1.0"
+  },
+  {
+    "instruction_id": "target_loss.zh.2",
+    "template_family_id": "zh.2",
+    "role_id": "target_tracking",
+    "group": "T",
+    "task_type": "target_loss",
+    "task_definition": "唯一目标是否由可见转为不可见并持续到窗口结束",
+    "language": "zh",
+    "instruction": "观察时段为{seconds}秒。值班记录需要填写以下内容。请报告唯一目标是否由可见转为不可见并持续到窗口结束。",
+    "required_observations": [
+      "rgb",
+      "gps",
+      "imu"
+    ],
+    "required_history": "window",
+    "required_messages": [],
+    "output_schema": "target_loss",
+    "supervision_source": "simulation_geometry",
+    "eligibility_conditions": [
+      "authorized",
+      "evidence_required",
+      "bool"
+    ],
+    "template_split": "standard",
+    "template_version": "1.0"
+  },
+  {
+    "instruction_id": "target_loss.zh.3",
+    "template_family_id": "zh.3",
+    "role_id": "target_tracking",
+    "group": "T",
+    "task_type": "target_loss",
+    "task_definition": "唯一目标是否由可见转为不可见并持续到窗口结束",
+    "language": "zh",
+    "instruction": "观察时段为{seconds}秒。仅使用所给证据，回答关于唯一目标是否由可见转为不可见并持续到窗口结束的问题。",
+    "required_observations": [
+      "rgb",
+      "gps",
+      "imu"
+    ],
+    "required_history": "window",
+    "required_messages": [],
+    "output_schema": "target_loss",
+    "supervision_source": "simulation_geometry",
+    "eligibility_conditions": [
+      "authorized",
+      "evidence_required",
+      "bool"
+    ],
+    "template_split": "standard",
+    "template_version": "1.0"
+  },
+  {
+    "instruction_id": "target_loss.zh.4",
+    "template_family_id": "zh.4",
+    "role_id": "target_tracking",
+    "group": "T",
+    "task_type": "target_loss",
+    "task_definition": "唯一目标是否由可见转为不可见并持续到窗口结束",
+    "language": "zh",
+    "instruction": "观察时段为{seconds}秒。请核对传感器记录并给出唯一目标是否由可见转为不可见并持续到窗口结束。",
+    "required_observations": [
+      "rgb",
+      "gps",
+      "imu"
+    ],
+    "required_history": "window",
+    "required_messages": [],
+    "output_schema": "target_loss",
+    "supervision_source": "simulation_geometry",
+    "eligibility_conditions": [
+      "authorized",
+      "evidence_required",
+      "bool"
+    ],
+    "template_split": "standard",
+    "template_version": "1.0"
+  },
+  {
+    "instruction_id": "target_loss.zh.5",
+    "template_family_id": "zh.5",
+    "role_id": "target_tracking",
+    "group": "T",
+    "task_type": "target_loss",
+    "task_definition": "唯一目标是否由可见转为不可见并持续到窗口结束",
+    "language": "zh",
+    "instruction": "观察时段为{seconds}秒。为本次海事观测生成一项结构化结论。待核查的内容为唯一目标是否由可见转为不可见并持续到窗口结束。",
+    "required_observations": [
+      "rgb",
+      "gps",
+      "imu"
+    ],
+    "required_history": "window",
+    "required_messages": [],
+    "output_schema": "target_loss",
+    "supervision_source": "simulation_geometry",
+    "eligibility_conditions": [
+      "authorized",
+      "evidence_required",
+      "bool"
+    ],
+    "template_split": "heldout",
+    "template_version": "1.0"
+  },
+  {
+    "instruction_id": "reacquisition.zh.1",
+    "template_family_id": "zh.1",
+    "role_id": "target_tracking",
+    "group": "T",
+    "task_type": "reacquisition",
+    "task_definition": "窗口内唯一目标在失去可见性后是否再次出现",
+    "language": "zh",
+    "instruction": "观察时段为{seconds}秒。请根据本艇可用观测，判断窗口内唯一目标在失去可见性后是否再次出现。",
+    "required_observations": [
+      "rgb",
+      "gps",
+      "imu"
+    ],
+    "required_history": "window",
+    "required_messages": [],
+    "output_schema": "reacquisition",
+    "supervision_source": "simulation_geometry",
+    "eligibility_conditions": [
+      "authorized",
+      "evidence_required",
+      "bool"
+    ],
+    "template_split": "standard",
+    "template_version": "1.0"
+  },
+  {
+    "instruction_id": "reacquisition.zh.2",
+    "template_family_id": "zh.2",
+    "role_id": "target_tracking",
+    "group": "T",
+    "task_type": "reacquisition",
+    "task_definition": "窗口内唯一目标在失去可见性后是否再次出现",
+    "language": "zh",
+    "instruction": "观察时段为{seconds}秒。值班记录需要填写以下内容。请报告窗口内唯一目标在失去可见性后是否再次出现。",
+    "required_observations": [
+      "rgb",
+      "gps",
+      "imu"
+    ],
+    "required_history": "window",
+    "required_messages": [],
+    "output_schema": "reacquisition",
+    "supervision_source": "simulation_geometry",
+    "eligibility_conditions": [
+      "authorized",
+      "evidence_required",
+      "bool"
+    ],
+    "template_split": "standard",
+    "template_version": "1.0"
+  },
+  {
+    "instruction_id": "reacquisition.zh.3",
+    "template_family_id": "zh.3",
+    "role_id": "target_tracking",
+    "group": "T",
+    "task_type": "reacquisition",
+    "task_definition": "窗口内唯一目标在失去可见性后是否再次出现",
+    "language": "zh",
+    "instruction": "观察时段为{seconds}秒。仅使用所给证据，回答关于窗口内唯一目标在失去可见性后是否再次出现的问题。",
+    "required_observations": [
+      "rgb",
+      "gps",
+      "imu"
+    ],
+    "required_history": "window",
+    "required_messages": [],
+    "output_schema": "reacquisition",
+    "supervision_source": "simulation_geometry",
+    "eligibility_conditions": [
+      "authorized",
+      "evidence_required",
+      "bool"
+    ],
+    "template_split": "standard",
+    "template_version": "1.0"
+  },
+  {
+    "instruction_id": "reacquisition.zh.4",
+    "template_family_id": "zh.4",
+    "role_id": "target_tracking",
+    "group": "T",
+    "task_type": "reacquisition",
+    "task_definition": "窗口内唯一目标在失去可见性后是否再次出现",
+    "language": "zh",
+    "instruction": "观察时段为{seconds}秒。请核对传感器记录并给出窗口内唯一目标在失去可见性后是否再次出现。",
+    "required_observations": [
+      "rgb",
+      "gps",
+      "imu"
+    ],
+    "required_history": "window",
+    "required_messages": [],
+    "output_schema": "reacquisition",
+    "supervision_source": "simulation_geometry",
+    "eligibility_conditions": [
+      "authorized",
+      "evidence_required",
+      "bool"
+    ],
+    "template_split": "standard",
+    "template_version": "1.0"
+  },
+  {
+    "instruction_id": "reacquisition.zh.5",
+    "template_family_id": "zh.5",
+    "role_id": "target_tracking",
+    "group": "T",
+    "task_type": "reacquisition",
+    "task_definition": "窗口内唯一目标在失去可见性后是否再次出现",
+    "language": "zh",
+    "instruction": "观察时段为{seconds}秒。为本次海事观测生成一项结构化结论。待核查的内容为窗口内唯一目标在失去可见性后是否再次出现。",
+    "required_observations": [
+      "rgb",
+      "gps",
+      "imu"
+    ],
+    "required_history": "window",
+    "required_messages": [],
+    "output_schema": "reacquisition",
+    "supervision_source": "simulation_geometry",
+    "eligibility_conditions": [
+      "authorized",
+      "evidence_required",
+      "bool"
+    ],
+    "template_split": "heldout",
+    "template_version": "1.0"
+  },
+  {
+    "instruction_id": "trajectory_prediction.zh.1",
+    "template_family_id": "zh.1",
+    "role_id": "target_tracking",
+    "group": "T",
+    "task_type": "trajectory_prediction",
+    "task_definition": "唯一可见目标在未来{future}秒的世界平面位移（东、北，米）",
+    "language": "zh",
+    "instruction": "观察时段为{seconds}秒。请根据本艇可用观测，判断唯一可见目标在未来{future}秒的世界平面位移（东、北，米）。",
+    "required_observations": [
+      "rgb",
+      "gps",
+      "imu"
+    ],
+    "required_history": "window",
+    "required_messages": [],
+    "output_schema": "trajectory_prediction",
+    "supervision_source": "simulation_geometry",
+    "eligibility_conditions": [
+      "authorized",
+      "evidence_required",
+      "meters"
+    ],
+    "template_split": "standard",
+    "template_version": "1.0"
+  },
+  {
+    "instruction_id": "trajectory_prediction.zh.2",
+    "template_family_id": "zh.2",
+    "role_id": "target_tracking",
+    "group": "T",
+    "task_type": "trajectory_prediction",
+    "task_definition": "唯一可见目标在未来{future}秒的世界平面位移（东、北，米）",
+    "language": "zh",
+    "instruction": "观察时段为{seconds}秒。值班记录需要填写以下内容。请报告唯一可见目标在未来{future}秒的世界平面位移（东、北，米）。",
+    "required_observations": [
+      "rgb",
+      "gps",
+      "imu"
+    ],
+    "required_history": "window",
+    "required_messages": [],
+    "output_schema": "trajectory_prediction",
+    "supervision_source": "simulation_geometry",
+    "eligibility_conditions": [
+      "authorized",
+      "evidence_required",
+      "meters"
+    ],
+    "template_split": "standard",
+    "template_version": "1.0"
+  },
+  {
+    "instruction_id": "trajectory_prediction.zh.3",
+    "template_family_id": "zh.3",
+    "role_id": "target_tracking",
+    "group": "T",
+    "task_type": "trajectory_prediction",
+    "task_definition": "唯一可见目标在未来{future}秒的世界平面位移（东、北，米）",
+    "language": "zh",
+    "instruction": "观察时段为{seconds}秒。仅使用所给证据，回答关于唯一可见目标在未来{future}秒的世界平面位移（东、北，米）的问题。",
+    "required_observations": [
+      "rgb",
+      "gps",
+      "imu"
+    ],
+    "required_history": "window",
+    "required_messages": [],
+    "output_schema": "trajectory_prediction",
+    "supervision_source": "simulation_geometry",
+    "eligibility_conditions": [
+      "authorized",
+      "evidence_required",
+      "meters"
+    ],
+    "template_split": "standard",
+    "template_version": "1.0"
+  },
+  {
+    "instruction_id": "trajectory_prediction.zh.4",
+    "template_family_id": "zh.4",
+    "role_id": "target_tracking",
+    "group": "T",
+    "task_type": "trajectory_prediction",
+    "task_definition": "唯一可见目标在未来{future}秒的世界平面位移（东、北，米）",
+    "language": "zh",
+    "instruction": "观察时段为{seconds}秒。请核对传感器记录并给出唯一可见目标在未来{future}秒的世界平面位移（东、北，米）。",
+    "required_observations": [
+      "rgb",
+      "gps",
+      "imu"
+    ],
+    "required_history": "window",
+    "required_messages": [],
+    "output_schema": "trajectory_prediction",
+    "supervision_source": "simulation_geometry",
+    "eligibility_conditions": [
+      "authorized",
+      "evidence_required",
+      "meters"
+    ],
+    "template_split": "standard",
+    "template_version": "1.0"
+  },
+  {
+    "instruction_id": "trajectory_prediction.zh.5",
+    "template_family_id": "zh.5",
+    "role_id": "target_tracking",
+    "group": "T",
+    "task_type": "trajectory_prediction",
+    "task_definition": "唯一可见目标在未来{future}秒的世界平面位移（东、北，米）",
+    "language": "zh",
+    "instruction": "观察时段为{seconds}秒。为本次海事观测生成一项结构化结论。待核查的内容为唯一可见目标在未来{future}秒的世界平面位移（东、北，米）。",
+    "required_observations": [
+      "rgb",
+      "gps",
+      "imu"
+    ],
+    "required_history": "window",
+    "required_messages": [],
+    "output_schema": "trajectory_prediction",
+    "supervision_source": "simulation_geometry",
+    "eligibility_conditions": [
+      "authorized",
+      "evidence_required",
+      "meters"
+    ],
+    "template_split": "heldout",
+    "template_version": "1.0"
+  },
+  {
+    "instruction_id": "cross_usv_handoff.zh.1",
+    "template_family_id": "zh.1",
+    "role_id": "target_tracking",
+    "group": "T",
+    "task_type": "cross_usv_handoff",
+    "task_definition": "当前有效收件中请求跟踪或交接的消息类型集合",
+    "language": "zh",
+    "instruction": "观察时段为{seconds}秒。请根据本艇可用观测，判断当前有效收件中请求跟踪或交接的消息类型集合。",
+    "required_observations": [
+      "rgb",
+      "gps",
+      "imu"
+    ],
+    "required_history": "window",
+    "required_messages": [
+      "HANDOFF_REQUEST",
+      "TRACKING_REQUEST"
+    ],
+    "output_schema": "cross_usv_handoff",
+    "supervision_source": "authorized_inbox",
+    "eligibility_conditions": [
+      "authorized",
+      "evidence_required",
+      "messages"
+    ],
+    "template_split": "standard",
+    "template_version": "1.0"
+  },
+  {
+    "instruction_id": "cross_usv_handoff.zh.2",
+    "template_family_id": "zh.2",
+    "role_id": "target_tracking",
+    "group": "T",
+    "task_type": "cross_usv_handoff",
+    "task_definition": "当前有效收件中请求跟踪或交接的消息类型集合",
+    "language": "zh",
+    "instruction": "观察时段为{seconds}秒。值班记录需要填写以下内容。请报告当前有效收件中请求跟踪或交接的消息类型集合。",
+    "required_observations": [
+      "rgb",
+      "gps",
+      "imu"
+    ],
+    "required_history": "window",
+    "required_messages": [
+      "HANDOFF_REQUEST",
+      "TRACKING_REQUEST"
+    ],
+    "output_schema": "cross_usv_handoff",
+    "supervision_source": "authorized_inbox",
+    "eligibility_conditions": [
+      "authorized",
+      "evidence_required",
+      "messages"
+    ],
+    "template_split": "standard",
+    "template_version": "1.0"
+  },
+  {
+    "instruction_id": "cross_usv_handoff.zh.3",
+    "template_family_id": "zh.3",
+    "role_id": "target_tracking",
+    "group": "T",
+    "task_type": "cross_usv_handoff",
+    "task_definition": "当前有效收件中请求跟踪或交接的消息类型集合",
+    "language": "zh",
+    "instruction": "观察时段为{seconds}秒。仅使用所给证据，回答关于当前有效收件中请求跟踪或交接的消息类型集合的问题。",
+    "required_observations": [
+      "rgb",
+      "gps",
+      "imu"
+    ],
+    "required_history": "window",
+    "required_messages": [
+      "HANDOFF_REQUEST",
+      "TRACKING_REQUEST"
+    ],
+    "output_schema": "cross_usv_handoff",
+    "supervision_source": "authorized_inbox",
+    "eligibility_conditions": [
+      "authorized",
+      "evidence_required",
+      "messages"
+    ],
+    "template_split": "standard",
+    "template_version": "1.0"
+  },
+  {
+    "instruction_id": "cross_usv_handoff.zh.4",
+    "template_family_id": "zh.4",
+    "role_id": "target_tracking",
+    "group": "T",
+    "task_type": "cross_usv_handoff",
+    "task_definition": "当前有效收件中请求跟踪或交接的消息类型集合",
+    "language": "zh",
+    "instruction": "观察时段为{seconds}秒。请核对传感器记录并给出当前有效收件中请求跟踪或交接的消息类型集合。",
+    "required_observations": [
+      "rgb",
+      "gps",
+      "imu"
+    ],
+    "required_history": "window",
+    "required_messages": [
+      "HANDOFF_REQUEST",
+      "TRACKING_REQUEST"
+    ],
+    "output_schema": "cross_usv_handoff",
+    "supervision_source": "authorized_inbox",
+    "eligibility_conditions": [
+      "authorized",
+      "evidence_required",
+      "messages"
+    ],
+    "template_split": "standard",
+    "template_version": "1.0"
+  },
+  {
+    "instruction_id": "cross_usv_handoff.zh.5",
+    "template_family_id": "zh.5",
+    "role_id": "target_tracking",
+    "group": "T",
+    "task_type": "cross_usv_handoff",
+    "task_definition": "当前有效收件中请求跟踪或交接的消息类型集合",
+    "language": "zh",
+    "instruction": "观察时段为{seconds}秒。为本次海事观测生成一项结构化结论。待核查的内容为当前有效收件中请求跟踪或交接的消息类型集合。",
+    "required_observations": [
+      "rgb",
+      "gps",
+      "imu"
+    ],
+    "required_history": "window",
+    "required_messages": [
+      "HANDOFF_REQUEST",
+      "TRACKING_REQUEST"
+    ],
+    "output_schema": "cross_usv_handoff",
+    "supervision_source": "authorized_inbox",
+    "eligibility_conditions": [
+      "authorized",
+      "evidence_required",
+      "messages"
+    ],
+    "template_split": "heldout",
+    "template_version": "1.0"
+  },
+  {
+    "instruction_id": "tracking_failure.zh.1",
+    "template_family_id": "zh.1",
+    "role_id": "target_tracking",
+    "group": "T",
+    "task_type": "tracking_failure",
+    "task_definition": "窗口内本艇跟踪任务是否进入失败状态",
+    "language": "zh",
+    "instruction": "观察时段为{seconds}秒。请根据本艇可用观测，判断窗口内本艇跟踪任务是否进入失败状态。",
+    "required_observations": [
+      "rgb",
+      "gps",
+      "imu"
+    ],
+    "required_history": "window",
+    "required_messages": [],
+    "output_schema": "tracking_failure",
+    "supervision_source": "controller_journal",
+    "eligibility_conditions": [
+      "authorized",
+      "evidence_required",
+      "bool"
+    ],
+    "template_split": "standard",
+    "template_version": "1.0"
+  },
+  {
+    "instruction_id": "tracking_failure.zh.2",
+    "template_family_id": "zh.2",
+    "role_id": "target_tracking",
+    "group": "T",
+    "task_type": "tracking_failure",
+    "task_definition": "窗口内本艇跟踪任务是否进入失败状态",
+    "language": "zh",
+    "instruction": "观察时段为{seconds}秒。值班记录需要填写以下内容。请报告窗口内本艇跟踪任务是否进入失败状态。",
+    "required_observations": [
+      "rgb",
+      "gps",
+      "imu"
+    ],
+    "required_history": "window",
+    "required_messages": [],
+    "output_schema": "tracking_failure",
+    "supervision_source": "controller_journal",
+    "eligibility_conditions": [
+      "authorized",
+      "evidence_required",
+      "bool"
+    ],
+    "template_split": "standard",
+    "template_version": "1.0"
+  },
+  {
+    "instruction_id": "tracking_failure.zh.3",
+    "template_family_id": "zh.3",
+    "role_id": "target_tracking",
+    "group": "T",
+    "task_type": "tracking_failure",
+    "task_definition": "窗口内本艇跟踪任务是否进入失败状态",
+    "language": "zh",
+    "instruction": "观察时段为{seconds}秒。仅使用所给证据，回答关于窗口内本艇跟踪任务是否进入失败状态的问题。",
+    "required_observations": [
+      "rgb",
+      "gps",
+      "imu"
+    ],
+    "required_history": "window",
+    "required_messages": [],
+    "output_schema": "tracking_failure",
+    "supervision_source": "controller_journal",
+    "eligibility_conditions": [
+      "authorized",
+      "evidence_required",
+      "bool"
+    ],
+    "template_split": "standard",
+    "template_version": "1.0"
+  },
+  {
+    "instruction_id": "tracking_failure.zh.4",
+    "template_family_id": "zh.4",
+    "role_id": "target_tracking",
+    "group": "T",
+    "task_type": "tracking_failure",
+    "task_definition": "窗口内本艇跟踪任务是否进入失败状态",
+    "language": "zh",
+    "instruction": "观察时段为{seconds}秒。请核对传感器记录并给出窗口内本艇跟踪任务是否进入失败状态。",
+    "required_observations": [
+      "rgb",
+      "gps",
+      "imu"
+    ],
+    "required_history": "window",
+    "required_messages": [],
+    "output_schema": "tracking_failure",
+    "supervision_source": "controller_journal",
+    "eligibility_conditions": [
+      "authorized",
+      "evidence_required",
+      "bool"
+    ],
+    "template_split": "standard",
+    "template_version": "1.0"
+  },
+  {
+    "instruction_id": "tracking_failure.zh.5",
+    "template_family_id": "zh.5",
+    "role_id": "target_tracking",
+    "group": "T",
+    "task_type": "tracking_failure",
+    "task_definition": "窗口内本艇跟踪任务是否进入失败状态",
+    "language": "zh",
+    "instruction": "观察时段为{seconds}秒。为本次海事观测生成一项结构化结论。待核查的内容为窗口内本艇跟踪任务是否进入失败状态。",
+    "required_observations": [
+      "rgb",
+      "gps",
+      "imu"
+    ],
+    "required_history": "window",
+    "required_messages": [],
+    "output_schema": "tracking_failure",
+    "supervision_source": "controller_journal",
+    "eligibility_conditions": [
+      "authorized",
+      "evidence_required",
+      "bool"
+    ],
+    "template_split": "heldout",
+    "template_version": "1.0"
+  },
+  {
+    "instruction_id": "recognition_request_decision.zh.1",
+    "template_family_id": "zh.1",
+    "role_id": "authorized_recipient",
+    "group": "C",
+    "task_type": "recognition_request_decision",
+    "task_definition": "存在有效重搜请求时本艇当前是否实际发送了识别请求",
+    "language": "zh",
+    "instruction": "请根据本艇可用观测，判断存在有效重搜请求时本艇当前是否实际发送了识别请求。",
+    "required_observations": [
+      "rgb",
+      "gps",
+      "imu"
+    ],
+    "required_history": "current",
+    "required_messages": [
+      "REACQUISITION_REQUEST"
+    ],
+    "output_schema": "recognition_request_decision",
+    "supervision_source": "controller_journal",
+    "eligibility_conditions": [
+      "authorized",
+      "evidence_required",
+      "request"
+    ],
+    "template_split": "standard",
+    "template_version": "1.0"
+  },
+  {
+    "instruction_id": "recognition_request_decision.zh.2",
+    "template_family_id": "zh.2",
+    "role_id": "authorized_recipient",
+    "group": "C",
+    "task_type": "recognition_request_decision",
+    "task_definition": "存在有效重搜请求时本艇当前是否实际发送了识别请求",
+    "language": "zh",
+    "instruction": "值班记录需要填写以下内容。请报告存在有效重搜请求时本艇当前是否实际发送了识别请求。",
+    "required_observations": [
+      "rgb",
+      "gps",
+      "imu"
+    ],
+    "required_history": "current",
+    "required_messages": [
+      "REACQUISITION_REQUEST"
+    ],
+    "output_schema": "recognition_request_decision",
+    "supervision_source": "controller_journal",
+    "eligibility_conditions": [
+      "authorized",
+      "evidence_required",
+      "request"
+    ],
+    "template_split": "standard",
+    "template_version": "1.0"
+  },
+  {
+    "instruction_id": "recognition_request_decision.zh.3",
+    "template_family_id": "zh.3",
+    "role_id": "authorized_recipient",
+    "group": "C",
+    "task_type": "recognition_request_decision",
+    "task_definition": "存在有效重搜请求时本艇当前是否实际发送了识别请求",
+    "language": "zh",
+    "instruction": "仅使用所给证据，回答关于存在有效重搜请求时本艇当前是否实际发送了识别请求的问题。",
+    "required_observations": [
+      "rgb",
+      "gps",
+      "imu"
+    ],
+    "required_history": "current",
+    "required_messages": [
+      "REACQUISITION_REQUEST"
+    ],
+    "output_schema": "recognition_request_decision",
+    "supervision_source": "controller_journal",
+    "eligibility_conditions": [
+      "authorized",
+      "evidence_required",
+      "request"
+    ],
+    "template_split": "standard",
+    "template_version": "1.0"
+  },
+  {
+    "instruction_id": "recognition_request_decision.zh.4",
+    "template_family_id": "zh.4",
+    "role_id": "authorized_recipient",
+    "group": "C",
+    "task_type": "recognition_request_decision",
+    "task_definition": "存在有效重搜请求时本艇当前是否实际发送了识别请求",
+    "language": "zh",
+    "instruction": "请核对传感器记录并给出存在有效重搜请求时本艇当前是否实际发送了识别请求。",
+    "required_observations": [
+      "rgb",
+      "gps",
+      "imu"
+    ],
+    "required_history": "current",
+    "required_messages": [
+      "REACQUISITION_REQUEST"
+    ],
+    "output_schema": "recognition_request_decision",
+    "supervision_source": "controller_journal",
+    "eligibility_conditions": [
+      "authorized",
+      "evidence_required",
+      "request"
+    ],
+    "template_split": "standard",
+    "template_version": "1.0"
+  },
+  {
+    "instruction_id": "recognition_request_decision.zh.5",
+    "template_family_id": "zh.5",
+    "role_id": "authorized_recipient",
+    "group": "C",
+    "task_type": "recognition_request_decision",
+    "task_definition": "存在有效重搜请求时本艇当前是否实际发送了识别请求",
+    "language": "zh",
+    "instruction": "为本次海事观测生成一项结构化结论。待核查的内容为存在有效重搜请求时本艇当前是否实际发送了识别请求。",
+    "required_observations": [
+      "rgb",
+      "gps",
+      "imu"
+    ],
+    "required_history": "current",
+    "required_messages": [
+      "REACQUISITION_REQUEST"
+    ],
+    "output_schema": "recognition_request_decision",
+    "supervision_source": "controller_journal",
+    "eligibility_conditions": [
+      "authorized",
+      "evidence_required",
+      "request"
+    ],
+    "template_split": "heldout",
+    "template_version": "1.0"
+  },
+  {
+    "instruction_id": "recognition_response.zh.1",
+    "template_family_id": "zh.1",
+    "role_id": "authorized_recipient",
+    "group": "C",
+    "task_type": "recognition_response",
+    "task_definition": "当前有效收件中的识别响应消息类型集合",
+    "language": "zh",
+    "instruction": "请根据本艇可用观测，判断当前有效收件中的识别响应消息类型集合。",
+    "required_observations": [
+      "rgb",
+      "gps",
+      "imu"
+    ],
+    "required_history": "current",
+    "required_messages": [
+      "RECOGNITION_RESPONSE"
+    ],
+    "output_schema": "recognition_response",
+    "supervision_source": "authorized_inbox",
+    "eligibility_conditions": [
+      "authorized",
+      "evidence_required",
+      "messages"
+    ],
+    "template_split": "standard",
+    "template_version": "1.0"
+  },
+  {
+    "instruction_id": "recognition_response.zh.2",
+    "template_family_id": "zh.2",
+    "role_id": "authorized_recipient",
+    "group": "C",
+    "task_type": "recognition_response",
+    "task_definition": "当前有效收件中的识别响应消息类型集合",
+    "language": "zh",
+    "instruction": "值班记录需要填写以下内容。请报告当前有效收件中的识别响应消息类型集合。",
+    "required_observations": [
+      "rgb",
+      "gps",
+      "imu"
+    ],
+    "required_history": "current",
+    "required_messages": [
+      "RECOGNITION_RESPONSE"
+    ],
+    "output_schema": "recognition_response",
+    "supervision_source": "authorized_inbox",
+    "eligibility_conditions": [
+      "authorized",
+      "evidence_required",
+      "messages"
+    ],
+    "template_split": "standard",
+    "template_version": "1.0"
+  },
+  {
+    "instruction_id": "recognition_response.zh.3",
+    "template_family_id": "zh.3",
+    "role_id": "authorized_recipient",
+    "group": "C",
+    "task_type": "recognition_response",
+    "task_definition": "当前有效收件中的识别响应消息类型集合",
+    "language": "zh",
+    "instruction": "仅使用所给证据，回答关于当前有效收件中的识别响应消息类型集合的问题。",
+    "required_observations": [
+      "rgb",
+      "gps",
+      "imu"
+    ],
+    "required_history": "current",
+    "required_messages": [
+      "RECOGNITION_RESPONSE"
+    ],
+    "output_schema": "recognition_response",
+    "supervision_source": "authorized_inbox",
+    "eligibility_conditions": [
+      "authorized",
+      "evidence_required",
+      "messages"
+    ],
+    "template_split": "standard",
+    "template_version": "1.0"
+  },
+  {
+    "instruction_id": "recognition_response.zh.4",
+    "template_family_id": "zh.4",
+    "role_id": "authorized_recipient",
+    "group": "C",
+    "task_type": "recognition_response",
+    "task_definition": "当前有效收件中的识别响应消息类型集合",
+    "language": "zh",
+    "instruction": "请核对传感器记录并给出当前有效收件中的识别响应消息类型集合。",
+    "required_observations": [
+      "rgb",
+      "gps",
+      "imu"
+    ],
+    "required_history": "current",
+    "required_messages": [
+      "RECOGNITION_RESPONSE"
+    ],
+    "output_schema": "recognition_response",
+    "supervision_source": "authorized_inbox",
+    "eligibility_conditions": [
+      "authorized",
+      "evidence_required",
+      "messages"
+    ],
+    "template_split": "standard",
+    "template_version": "1.0"
+  },
+  {
+    "instruction_id": "recognition_response.zh.5",
+    "template_family_id": "zh.5",
+    "role_id": "authorized_recipient",
+    "group": "C",
+    "task_type": "recognition_response",
+    "task_definition": "当前有效收件中的识别响应消息类型集合",
+    "language": "zh",
+    "instruction": "为本次海事观测生成一项结构化结论。待核查的内容为当前有效收件中的识别响应消息类型集合。",
+    "required_observations": [
+      "rgb",
+      "gps",
+      "imu"
+    ],
+    "required_history": "current",
+    "required_messages": [
+      "RECOGNITION_RESPONSE"
+    ],
+    "output_schema": "recognition_response",
+    "supervision_source": "authorized_inbox",
+    "eligibility_conditions": [
+      "authorized",
+      "evidence_required",
+      "messages"
+    ],
+    "template_split": "heldout",
+    "template_version": "1.0"
+  },
+  {
+    "instruction_id": "target_confirmation.zh.1",
+    "template_family_id": "zh.1",
+    "role_id": "authorized_recipient",
+    "group": "C",
+    "task_type": "target_confirmation",
+    "task_definition": "当前有效收件中明确确认目标的消息类型集合",
+    "language": "zh",
+    "instruction": "请根据本艇可用观测，判断当前有效收件中明确确认目标的消息类型集合。",
+    "required_observations": [
+      "rgb",
+      "gps",
+      "imu"
+    ],
+    "required_history": "current",
+    "required_messages": [
+      "TARGET_CONFIRMED"
+    ],
+    "output_schema": "target_confirmation",
+    "supervision_source": "authorized_inbox",
+    "eligibility_conditions": [
+      "authorized",
+      "evidence_required",
+      "messages"
+    ],
+    "template_split": "standard",
+    "template_version": "1.0"
+  },
+  {
+    "instruction_id": "target_confirmation.zh.2",
+    "template_family_id": "zh.2",
+    "role_id": "authorized_recipient",
+    "group": "C",
+    "task_type": "target_confirmation",
+    "task_definition": "当前有效收件中明确确认目标的消息类型集合",
+    "language": "zh",
+    "instruction": "值班记录需要填写以下内容。请报告当前有效收件中明确确认目标的消息类型集合。",
+    "required_observations": [
+      "rgb",
+      "gps",
+      "imu"
+    ],
+    "required_history": "current",
+    "required_messages": [
+      "TARGET_CONFIRMED"
+    ],
+    "output_schema": "target_confirmation",
+    "supervision_source": "authorized_inbox",
+    "eligibility_conditions": [
+      "authorized",
+      "evidence_required",
+      "messages"
+    ],
+    "template_split": "standard",
+    "template_version": "1.0"
+  },
+  {
+    "instruction_id": "target_confirmation.zh.3",
+    "template_family_id": "zh.3",
+    "role_id": "authorized_recipient",
+    "group": "C",
+    "task_type": "target_confirmation",
+    "task_definition": "当前有效收件中明确确认目标的消息类型集合",
+    "language": "zh",
+    "instruction": "仅使用所给证据，回答关于当前有效收件中明确确认目标的消息类型集合的问题。",
+    "required_observations": [
+      "rgb",
+      "gps",
+      "imu"
+    ],
+    "required_history": "current",
+    "required_messages": [
+      "TARGET_CONFIRMED"
+    ],
+    "output_schema": "target_confirmation",
+    "supervision_source": "authorized_inbox",
+    "eligibility_conditions": [
+      "authorized",
+      "evidence_required",
+      "messages"
+    ],
+    "template_split": "standard",
+    "template_version": "1.0"
+  },
+  {
+    "instruction_id": "target_confirmation.zh.4",
+    "template_family_id": "zh.4",
+    "role_id": "authorized_recipient",
+    "group": "C",
+    "task_type": "target_confirmation",
+    "task_definition": "当前有效收件中明确确认目标的消息类型集合",
+    "language": "zh",
+    "instruction": "请核对传感器记录并给出当前有效收件中明确确认目标的消息类型集合。",
+    "required_observations": [
+      "rgb",
+      "gps",
+      "imu"
+    ],
+    "required_history": "current",
+    "required_messages": [
+      "TARGET_CONFIRMED"
+    ],
+    "output_schema": "target_confirmation",
+    "supervision_source": "authorized_inbox",
+    "eligibility_conditions": [
+      "authorized",
+      "evidence_required",
+      "messages"
+    ],
+    "template_split": "standard",
+    "template_version": "1.0"
+  },
+  {
+    "instruction_id": "target_confirmation.zh.5",
+    "template_family_id": "zh.5",
+    "role_id": "authorized_recipient",
+    "group": "C",
+    "task_type": "target_confirmation",
+    "task_definition": "当前有效收件中明确确认目标的消息类型集合",
+    "language": "zh",
+    "instruction": "为本次海事观测生成一项结构化结论。待核查的内容为当前有效收件中明确确认目标的消息类型集合。",
+    "required_observations": [
+      "rgb",
+      "gps",
+      "imu"
+    ],
+    "required_history": "current",
+    "required_messages": [
+      "TARGET_CONFIRMED"
+    ],
+    "output_schema": "target_confirmation",
+    "supervision_source": "authorized_inbox",
+    "eligibility_conditions": [
+      "authorized",
+      "evidence_required",
+      "messages"
+    ],
+    "template_split": "heldout",
+    "template_version": "1.0"
+  },
+  {
+    "instruction_id": "tracking_handoff.zh.1",
+    "template_family_id": "zh.1",
+    "role_id": "authorized_recipient",
+    "group": "C",
+    "task_type": "tracking_handoff",
+    "task_definition": "当前有效收件中的交接请求与回执类型集合",
+    "language": "zh",
+    "instruction": "请根据本艇可用观测，判断当前有效收件中的交接请求与回执类型集合。",
+    "required_observations": [
+      "rgb",
+      "gps",
+      "imu"
+    ],
+    "required_history": "current",
+    "required_messages": [
+      "HANDOFF_REQUEST",
+      "HANDOFF_ACK",
+      "HANDOFF_FAILED"
+    ],
+    "output_schema": "tracking_handoff",
+    "supervision_source": "authorized_inbox",
+    "eligibility_conditions": [
+      "authorized",
+      "evidence_required",
+      "messages"
+    ],
+    "template_split": "standard",
+    "template_version": "1.0"
+  },
+  {
+    "instruction_id": "tracking_handoff.zh.2",
+    "template_family_id": "zh.2",
+    "role_id": "authorized_recipient",
+    "group": "C",
+    "task_type": "tracking_handoff",
+    "task_definition": "当前有效收件中的交接请求与回执类型集合",
+    "language": "zh",
+    "instruction": "值班记录需要填写以下内容。请报告当前有效收件中的交接请求与回执类型集合。",
+    "required_observations": [
+      "rgb",
+      "gps",
+      "imu"
+    ],
+    "required_history": "current",
+    "required_messages": [
+      "HANDOFF_REQUEST",
+      "HANDOFF_ACK",
+      "HANDOFF_FAILED"
+    ],
+    "output_schema": "tracking_handoff",
+    "supervision_source": "authorized_inbox",
+    "eligibility_conditions": [
+      "authorized",
+      "evidence_required",
+      "messages"
+    ],
+    "template_split": "standard",
+    "template_version": "1.0"
+  },
+  {
+    "instruction_id": "tracking_handoff.zh.3",
+    "template_family_id": "zh.3",
+    "role_id": "authorized_recipient",
+    "group": "C",
+    "task_type": "tracking_handoff",
+    "task_definition": "当前有效收件中的交接请求与回执类型集合",
+    "language": "zh",
+    "instruction": "仅使用所给证据，回答关于当前有效收件中的交接请求与回执类型集合的问题。",
+    "required_observations": [
+      "rgb",
+      "gps",
+      "imu"
+    ],
+    "required_history": "current",
+    "required_messages": [
+      "HANDOFF_REQUEST",
+      "HANDOFF_ACK",
+      "HANDOFF_FAILED"
+    ],
+    "output_schema": "tracking_handoff",
+    "supervision_source": "authorized_inbox",
+    "eligibility_conditions": [
+      "authorized",
+      "evidence_required",
+      "messages"
+    ],
+    "template_split": "standard",
+    "template_version": "1.0"
+  },
+  {
+    "instruction_id": "tracking_handoff.zh.4",
+    "template_family_id": "zh.4",
+    "role_id": "authorized_recipient",
+    "group": "C",
+    "task_type": "tracking_handoff",
+    "task_definition": "当前有效收件中的交接请求与回执类型集合",
+    "language": "zh",
+    "instruction": "请核对传感器记录并给出当前有效收件中的交接请求与回执类型集合。",
+    "required_observations": [
+      "rgb",
+      "gps",
+      "imu"
+    ],
+    "required_history": "current",
+    "required_messages": [
+      "HANDOFF_REQUEST",
+      "HANDOFF_ACK",
+      "HANDOFF_FAILED"
+    ],
+    "output_schema": "tracking_handoff",
+    "supervision_source": "authorized_inbox",
+    "eligibility_conditions": [
+      "authorized",
+      "evidence_required",
+      "messages"
+    ],
+    "template_split": "standard",
+    "template_version": "1.0"
+  },
+  {
+    "instruction_id": "tracking_handoff.zh.5",
+    "template_family_id": "zh.5",
+    "role_id": "authorized_recipient",
+    "group": "C",
+    "task_type": "tracking_handoff",
+    "task_definition": "当前有效收件中的交接请求与回执类型集合",
+    "language": "zh",
+    "instruction": "为本次海事观测生成一项结构化结论。待核查的内容为当前有效收件中的交接请求与回执类型集合。",
+    "required_observations": [
+      "rgb",
+      "gps",
+      "imu"
+    ],
+    "required_history": "current",
+    "required_messages": [
+      "HANDOFF_REQUEST",
+      "HANDOFF_ACK",
+      "HANDOFF_FAILED"
+    ],
+    "output_schema": "tracking_handoff",
+    "supervision_source": "authorized_inbox",
+    "eligibility_conditions": [
+      "authorized",
+      "evidence_required",
+      "messages"
+    ],
+    "template_split": "heldout",
+    "template_version": "1.0"
+  },
+  {
+    "instruction_id": "tracking_lost_report.zh.1",
+    "template_family_id": "zh.1",
+    "role_id": "authorized_recipient",
+    "group": "C",
+    "task_type": "tracking_lost_report",
+    "task_definition": "当前有效收件中的跟踪丢失报告类型集合",
+    "language": "zh",
+    "instruction": "请根据本艇可用观测，判断当前有效收件中的跟踪丢失报告类型集合。",
+    "required_observations": [
+      "rgb",
+      "gps",
+      "imu"
+    ],
+    "required_history": "current",
+    "required_messages": [
+      "TRACKING_LOST"
+    ],
+    "output_schema": "tracking_lost_report",
+    "supervision_source": "authorized_inbox",
+    "eligibility_conditions": [
+      "authorized",
+      "evidence_required",
+      "messages"
+    ],
+    "template_split": "standard",
+    "template_version": "1.0"
+  },
+  {
+    "instruction_id": "tracking_lost_report.zh.2",
+    "template_family_id": "zh.2",
+    "role_id": "authorized_recipient",
+    "group": "C",
+    "task_type": "tracking_lost_report",
+    "task_definition": "当前有效收件中的跟踪丢失报告类型集合",
+    "language": "zh",
+    "instruction": "值班记录需要填写以下内容。请报告当前有效收件中的跟踪丢失报告类型集合。",
+    "required_observations": [
+      "rgb",
+      "gps",
+      "imu"
+    ],
+    "required_history": "current",
+    "required_messages": [
+      "TRACKING_LOST"
+    ],
+    "output_schema": "tracking_lost_report",
+    "supervision_source": "authorized_inbox",
+    "eligibility_conditions": [
+      "authorized",
+      "evidence_required",
+      "messages"
+    ],
+    "template_split": "standard",
+    "template_version": "1.0"
+  },
+  {
+    "instruction_id": "tracking_lost_report.zh.3",
+    "template_family_id": "zh.3",
+    "role_id": "authorized_recipient",
+    "group": "C",
+    "task_type": "tracking_lost_report",
+    "task_definition": "当前有效收件中的跟踪丢失报告类型集合",
+    "language": "zh",
+    "instruction": "仅使用所给证据，回答关于当前有效收件中的跟踪丢失报告类型集合的问题。",
+    "required_observations": [
+      "rgb",
+      "gps",
+      "imu"
+    ],
+    "required_history": "current",
+    "required_messages": [
+      "TRACKING_LOST"
+    ],
+    "output_schema": "tracking_lost_report",
+    "supervision_source": "authorized_inbox",
+    "eligibility_conditions": [
+      "authorized",
+      "evidence_required",
+      "messages"
+    ],
+    "template_split": "standard",
+    "template_version": "1.0"
+  },
+  {
+    "instruction_id": "tracking_lost_report.zh.4",
+    "template_family_id": "zh.4",
+    "role_id": "authorized_recipient",
+    "group": "C",
+    "task_type": "tracking_lost_report",
+    "task_definition": "当前有效收件中的跟踪丢失报告类型集合",
+    "language": "zh",
+    "instruction": "请核对传感器记录并给出当前有效收件中的跟踪丢失报告类型集合。",
+    "required_observations": [
+      "rgb",
+      "gps",
+      "imu"
+    ],
+    "required_history": "current",
+    "required_messages": [
+      "TRACKING_LOST"
+    ],
+    "output_schema": "tracking_lost_report",
+    "supervision_source": "authorized_inbox",
+    "eligibility_conditions": [
+      "authorized",
+      "evidence_required",
+      "messages"
+    ],
+    "template_split": "standard",
+    "template_version": "1.0"
+  },
+  {
+    "instruction_id": "tracking_lost_report.zh.5",
+    "template_family_id": "zh.5",
+    "role_id": "authorized_recipient",
+    "group": "C",
+    "task_type": "tracking_lost_report",
+    "task_definition": "当前有效收件中的跟踪丢失报告类型集合",
+    "language": "zh",
+    "instruction": "为本次海事观测生成一项结构化结论。待核查的内容为当前有效收件中的跟踪丢失报告类型集合。",
+    "required_observations": [
+      "rgb",
+      "gps",
+      "imu"
+    ],
+    "required_history": "current",
+    "required_messages": [
+      "TRACKING_LOST"
+    ],
+    "output_schema": "tracking_lost_report",
+    "supervision_source": "authorized_inbox",
+    "eligibility_conditions": [
+      "authorized",
+      "evidence_required",
+      "messages"
+    ],
+    "template_split": "heldout",
+    "template_version": "1.0"
+  },
+  {
+    "instruction_id": "reacquisition_request.zh.1",
+    "template_family_id": "zh.1",
+    "role_id": "authorized_recipient",
+    "group": "C",
+    "task_type": "reacquisition_request",
+    "task_definition": "当前有效收件中的重搜请求类型集合",
+    "language": "zh",
+    "instruction": "请根据本艇可用观测，判断当前有效收件中的重搜请求类型集合。",
+    "required_observations": [
+      "rgb",
+      "gps",
+      "imu"
+    ],
+    "required_history": "current",
+    "required_messages": [
+      "REACQUISITION_REQUEST"
+    ],
+    "output_schema": "reacquisition_request",
+    "supervision_source": "authorized_inbox",
+    "eligibility_conditions": [
+      "authorized",
+      "evidence_required",
+      "messages"
+    ],
+    "template_split": "standard",
+    "template_version": "1.0"
+  },
+  {
+    "instruction_id": "reacquisition_request.zh.2",
+    "template_family_id": "zh.2",
+    "role_id": "authorized_recipient",
+    "group": "C",
+    "task_type": "reacquisition_request",
+    "task_definition": "当前有效收件中的重搜请求类型集合",
+    "language": "zh",
+    "instruction": "值班记录需要填写以下内容。请报告当前有效收件中的重搜请求类型集合。",
+    "required_observations": [
+      "rgb",
+      "gps",
+      "imu"
+    ],
+    "required_history": "current",
+    "required_messages": [
+      "REACQUISITION_REQUEST"
+    ],
+    "output_schema": "reacquisition_request",
+    "supervision_source": "authorized_inbox",
+    "eligibility_conditions": [
+      "authorized",
+      "evidence_required",
+      "messages"
+    ],
+    "template_split": "standard",
+    "template_version": "1.0"
+  },
+  {
+    "instruction_id": "reacquisition_request.zh.3",
+    "template_family_id": "zh.3",
+    "role_id": "authorized_recipient",
+    "group": "C",
+    "task_type": "reacquisition_request",
+    "task_definition": "当前有效收件中的重搜请求类型集合",
+    "language": "zh",
+    "instruction": "仅使用所给证据，回答关于当前有效收件中的重搜请求类型集合的问题。",
+    "required_observations": [
+      "rgb",
+      "gps",
+      "imu"
+    ],
+    "required_history": "current",
+    "required_messages": [
+      "REACQUISITION_REQUEST"
+    ],
+    "output_schema": "reacquisition_request",
+    "supervision_source": "authorized_inbox",
+    "eligibility_conditions": [
+      "authorized",
+      "evidence_required",
+      "messages"
+    ],
+    "template_split": "standard",
+    "template_version": "1.0"
+  },
+  {
+    "instruction_id": "reacquisition_request.zh.4",
+    "template_family_id": "zh.4",
+    "role_id": "authorized_recipient",
+    "group": "C",
+    "task_type": "reacquisition_request",
+    "task_definition": "当前有效收件中的重搜请求类型集合",
+    "language": "zh",
+    "instruction": "请核对传感器记录并给出当前有效收件中的重搜请求类型集合。",
+    "required_observations": [
+      "rgb",
+      "gps",
+      "imu"
+    ],
+    "required_history": "current",
+    "required_messages": [
+      "REACQUISITION_REQUEST"
+    ],
+    "output_schema": "reacquisition_request",
+    "supervision_source": "authorized_inbox",
+    "eligibility_conditions": [
+      "authorized",
+      "evidence_required",
+      "messages"
+    ],
+    "template_split": "standard",
+    "template_version": "1.0"
+  },
+  {
+    "instruction_id": "reacquisition_request.zh.5",
+    "template_family_id": "zh.5",
+    "role_id": "authorized_recipient",
+    "group": "C",
+    "task_type": "reacquisition_request",
+    "task_definition": "当前有效收件中的重搜请求类型集合",
+    "language": "zh",
+    "instruction": "为本次海事观测生成一项结构化结论。待核查的内容为当前有效收件中的重搜请求类型集合。",
+    "required_observations": [
+      "rgb",
+      "gps",
+      "imu"
+    ],
+    "required_history": "current",
+    "required_messages": [
+      "REACQUISITION_REQUEST"
+    ],
+    "output_schema": "reacquisition_request",
+    "supervision_source": "authorized_inbox",
+    "eligibility_conditions": [
+      "authorized",
+      "evidence_required",
+      "messages"
+    ],
+    "template_split": "heldout",
+    "template_version": "1.0"
+  },
+  {
+    "instruction_id": "collaborative_recovery.zh.1",
+    "template_family_id": "zh.1",
+    "role_id": "authorized_recipient",
+    "group": "C",
+    "task_type": "collaborative_recovery",
+    "task_definition": "当前有效收件中明确记录协同恢复的消息类型集合",
+    "language": "zh",
+    "instruction": "请根据本艇可用观测，判断当前有效收件中明确记录协同恢复的消息类型集合。",
+    "required_observations": [
+      "rgb",
+      "gps",
+      "imu"
+    ],
+    "required_history": "current",
+    "required_messages": [
+      "COLLABORATIVE_RECOVERY"
+    ],
+    "output_schema": "collaborative_recovery",
+    "supervision_source": "authorized_inbox",
+    "eligibility_conditions": [
+      "authorized",
+      "evidence_required",
+      "messages"
+    ],
+    "template_split": "standard",
+    "template_version": "1.0"
+  },
+  {
+    "instruction_id": "collaborative_recovery.zh.2",
+    "template_family_id": "zh.2",
+    "role_id": "authorized_recipient",
+    "group": "C",
+    "task_type": "collaborative_recovery",
+    "task_definition": "当前有效收件中明确记录协同恢复的消息类型集合",
+    "language": "zh",
+    "instruction": "值班记录需要填写以下内容。请报告当前有效收件中明确记录协同恢复的消息类型集合。",
+    "required_observations": [
+      "rgb",
+      "gps",
+      "imu"
+    ],
+    "required_history": "current",
+    "required_messages": [
+      "COLLABORATIVE_RECOVERY"
+    ],
+    "output_schema": "collaborative_recovery",
+    "supervision_source": "authorized_inbox",
+    "eligibility_conditions": [
+      "authorized",
+      "evidence_required",
+      "messages"
+    ],
+    "template_split": "standard",
+    "template_version": "1.0"
+  },
+  {
+    "instruction_id": "collaborative_recovery.zh.3",
+    "template_family_id": "zh.3",
+    "role_id": "authorized_recipient",
+    "group": "C",
+    "task_type": "collaborative_recovery",
+    "task_definition": "当前有效收件中明确记录协同恢复的消息类型集合",
+    "language": "zh",
+    "instruction": "仅使用所给证据，回答关于当前有效收件中明确记录协同恢复的消息类型集合的问题。",
+    "required_observations": [
+      "rgb",
+      "gps",
+      "imu"
+    ],
+    "required_history": "current",
+    "required_messages": [
+      "COLLABORATIVE_RECOVERY"
+    ],
+    "output_schema": "collaborative_recovery",
+    "supervision_source": "authorized_inbox",
+    "eligibility_conditions": [
+      "authorized",
+      "evidence_required",
+      "messages"
+    ],
+    "template_split": "standard",
+    "template_version": "1.0"
+  },
+  {
+    "instruction_id": "collaborative_recovery.zh.4",
+    "template_family_id": "zh.4",
+    "role_id": "authorized_recipient",
+    "group": "C",
+    "task_type": "collaborative_recovery",
+    "task_definition": "当前有效收件中明确记录协同恢复的消息类型集合",
+    "language": "zh",
+    "instruction": "请核对传感器记录并给出当前有效收件中明确记录协同恢复的消息类型集合。",
+    "required_observations": [
+      "rgb",
+      "gps",
+      "imu"
+    ],
+    "required_history": "current",
+    "required_messages": [
+      "COLLABORATIVE_RECOVERY"
+    ],
+    "output_schema": "collaborative_recovery",
+    "supervision_source": "authorized_inbox",
+    "eligibility_conditions": [
+      "authorized",
+      "evidence_required",
+      "messages"
+    ],
+    "template_split": "standard",
+    "template_version": "1.0"
+  },
+  {
+    "instruction_id": "collaborative_recovery.zh.5",
+    "template_family_id": "zh.5",
+    "role_id": "authorized_recipient",
+    "group": "C",
+    "task_type": "collaborative_recovery",
+    "task_definition": "当前有效收件中明确记录协同恢复的消息类型集合",
+    "language": "zh",
+    "instruction": "为本次海事观测生成一项结构化结论。待核查的内容为当前有效收件中明确记录协同恢复的消息类型集合。",
+    "required_observations": [
+      "rgb",
+      "gps",
+      "imu"
+    ],
+    "required_history": "current",
+    "required_messages": [
+      "COLLABORATIVE_RECOVERY"
+    ],
+    "output_schema": "collaborative_recovery",
+    "supervision_source": "authorized_inbox",
+    "eligibility_conditions": [
+      "authorized",
+      "evidence_required",
+      "messages"
+    ],
+    "template_split": "heldout",
+    "template_version": "1.0"
+  }
+]

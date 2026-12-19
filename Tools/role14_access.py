@@ -57,6 +57,15 @@ class Archive:
         self.sensors={};self.inbox=defaultdict(list);self.task_inbox=defaultdict(list);self.hashes={}
         self.settings=read(root/'capture_settings.json') if (root/'capture_settings.json').exists() else {}
         check(self.settings.get('protocol_id','sensor_based')=='sensor_based','Oracle archive excluded')
+        check(not self.settings.get('human_assisted') and not self.settings.get('oracle_high_level_dependency_count'),'assistance excluded')
+        shield=root/'ShieldInterceptions/records.jsonl'
+        summary=root/'oracle_intervention_report.json'
+        if summary.exists():
+            meta=read(summary)
+            check(meta['mission_id']==self.mid and meta['protocol_id']=='sensor_based' and
+                  meta['oracle_intervention_count']==0 and not meta.get('oracle_high_level_dependency_count') and
+                  shield.is_file(),'Oracle summary mismatch')
+        check(not shield.exists() or not any(lines(shield)),'shield intervention: separate audit only')
         self.tasks={};self.receipts={}
         self.new=(root/'role_policy.json').exists()
         self.rotation='legacy'

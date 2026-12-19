@@ -1,0 +1,107 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HMR-USV · Role14 数据质量专项</title>
+<style>
+body{background:#f1f5f7;color:#183245;font:16px/1.8 system-ui,sans-serif;margin:0}
+main{max-width:1020px;margin:auto;padding:4vw}header,section{padding:3.5%;border-radius:16px;margin-bottom:22px;background:white}
+header{background:#0b3446;color:white}h1{font-size:clamp(24px,4vw,44px);line-height:1.2}h2{color:#076761;font-size:24px}
+a{color:#006665}strong{color:#a34a18}header b{color:#8de5ce}table{width:100%;border-collapse:collapse;text-align:left}td,th{padding:.6em;border-bottom:1px solid #cbdde4;vertical-align:top}
+code,pre{overflow-wrap:anywhere;white-space:pre-wrap;background:#eef3f4;padding:4px}
+#assets{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:16px}
+figure{margin:0;font-size:14px}img{width:100%}small{color:#546d7d}section{overflow:auto}
+</style><main>
+<header><b>HMR-USV　/　ROLE14　·　仓库专项审查</b>
+<h1>资产语义、航次证据与中文监督</h1>
+<p>以 GitHub 271bef6 为起点。范围限于仓库源码、随附网格和独立测试夹具。没有启动 Unity 航次、训练模型或改动历史发布。</p>
+<b>10 个场景　/　21 个交通类型　/　45 组库内几何　/　38 个任务定义</b></header>
+<section><h2>01　验收结论</h2>
+<p><strong>可以开始人工资产复核。暂不建议批量预采集。</strong>尚无 Unity 整体编译与实采证据。当前仓库未包含历史任务 JSONL，不能据此估算外部数据量、真实干预率、传感器同步误差或协同成功数。</p>
+<table><tr><th>原问题</th><th>此次修改</th><th>还需确认</th></tr>
+<tr><td>用途名与外观名混用，属性默认未知</td><td>网格版本、角色用途、语义类别分栏。资产和图像两次审核</td><td>零项人工批准。尚无经确认可直接监督的细粒度属性</td></tr>
+<tr><td>固定 survey 和联锁中止</td><td>可选任务结束条件，联锁单列，保留旧入口</td><td>需要一条真实角色任务检验计时、回写与联锁日志</td></tr>
+<tr><td>固定任务文本，画面有目标即可能标成功</td><td>确定性中文模板与答案 Schema，撤销无证据的下一象限、候选确认与交接成功答案</td><td>模板等义与属性可辨识性仍须人工复查</td></tr></table></section>
+<section><h2>02　资产盘点与六方向预览</h2>
+<p>MaritimeV12/library.json 的 21 项包含 18 种船舶和 3 种漂浮物，21 个不同外观名。20 项有独立网格，DriftingWaste 是程序拼装。46 个库文件中有 45 组独立几何，加 WAM-V 为 46 组。全工程 6 个 Prefab，三艘无人艇共享 WAM-V。不能把外观名、几何、用途或航次中的目标实例相加。</p>
+<p>全库唯一归一化重合对为 platform_beach 与 platform_stone，材质不同。没有发现两个交通类型仅靠换材质复用同一几何。轮廓初筛有 149 对相似项，含非船舶。PatrolBoat 与 SpeedBoat 的粗轮廓交并比约 0.927，ContainerShip 与 BulkCargo 约 0.926。WorkBoat 与 Tug、WaterTaxi 与客运船、Rescue 与充气艇、CrewTransfer 与快艇需按可见证据定义边界。以上是复核候选，尚未人工确认错标。没有实采图像可证明任意两类在远距离可靠可分。</p>
+<p><a href="asset_inventory.json">清单</a> · <a href="asset_duplicate_report.json">复用关系</a> · <a href="asset_semantic_conflicts.json">冲突候选</a> · <a href="../../../Configs/asset_semantic_registry.json">全部 48 条待审记录</a></p>
+<p>执行 <code>python Tools/role14_review.py</code> 后打开 <a href="http://127.0.0.1:8765/">本机审核页</a>。查看<a href="ASSET_REVIEW_GUIDE.md">资产指南</a>和<a href="IMAGE_REVIEW_GUIDE.md">盲审与双人复核指南</a>。同版本、用途许可与帧级可见属性必须同时满足。像素阈值仍为未冻结的代理，Kappa 不可用。</p>
+<details><summary>展开 47 张六视图和 1 个程序代理说明</summary>
+<p>下图从工程真实网格离线正投影生成。顺序为正、背、左、右、斜侧、俯视。只用于复核几何，不属于 Unity 传感器样本。</p>
+<div id="assets"><figure><img loading="lazy" alt="mesh" src="previews/7010ddc8d38aab496e85.png"><figcaption>ContainerShip / container_vessel</figcaption></figure>
+<figure><img loading="lazy" alt="mesh" src="previews/51f2bdf01ab01ff60977.png"><figcaption>MerchantShip / cargo_vessel</figcaption></figure>
+<figure><img loading="lazy" alt="mesh" src="previews/0ca1441849b3cd5c9969.png"><figcaption>OilTanker / product_tanker</figcaption></figure>
+<figure><img loading="lazy" alt="mesh" src="previews/4b415ec66e201ce05351.png"><figcaption>FishingBoat / fishing_boat</figcaption></figure>
+<figure><img loading="lazy" alt="mesh" src="previews/7e054bed63cc3de69a69.png"><figcaption>SpeedBoat / speedboat</figcaption></figure>
+<figure><img loading="lazy" alt="mesh" src="previews/0eb5e6c7b30f97aada2f.png"><figcaption>PatrolBoat / motorboat</figcaption></figure>
+<figure><img loading="lazy" alt="mesh" src="previews/01cdd93edd79e3508662.png"><figcaption>WorkBoat / tugboat</figcaption></figure>
+<figure><img loading="lazy" alt="mesh" src="previews/0b73fd591b27e2bd1777.png"><figcaption>DriftingContainer / container</figcaption></figure>
+<figure><img loading="lazy" alt="mesh" src="previews/b1e304fc265700bbf06d.png"><figcaption>DriftingTimber / log</figcaption></figure>
+<figure>Procedural proxy<figcaption>DriftingWaste / debris_proxy</figcaption></figure>
+<figure><img loading="lazy" alt="mesh" src="previews/fe13190cbd606f99b87a.png"><figcaption>RowBoat / rowboat</figcaption></figure>
+<figure><img loading="lazy" alt="mesh" src="previews/86b6067332e481b59217.png"><figcaption>LargeContainer / feeder_container</figcaption></figure>
+<figure><img loading="lazy" alt="mesh" src="previews/200acfa1ff2e0bd27f55.png"><figcaption>BulkCargo / cargo_hold_proxy</figcaption></figure>
+<figure><img loading="lazy" alt="mesh" src="previews/cd2dc6c868721d1b92ff.png"><figcaption>Trawler / stern_trawler</figcaption></figure>
+<figure><img loading="lazy" alt="mesh" src="previews/f16bbc686bdd0a79b205.png"><figcaption>Tug / harbour_tug</figcaption></figure>
+<figure><img loading="lazy" alt="mesh" src="previews/067a0cac05fa8397dcfa.png"><figcaption>WaterTaxi / hydrofoil_ferry</figcaption></figure>
+<figure><img loading="lazy" alt="mesh" src="previews/e6df2aa63d5bb0fdf404.png"><figcaption>Rescue / rigid_inflatable</figcaption></figure>
+<figure><img loading="lazy" alt="mesh" src="previews/8c222d468b0e5438069f.png"><figcaption>Passenger / passenger_ship</figcaption></figure>
+<figure><img loading="lazy" alt="mesh" src="previews/4006a2d563636791d11e.png"><figcaption>Yacht / sailing_yacht</figcaption></figure>
+<figure><img loading="lazy" alt="mesh" src="previews/5c24026b8d80ab5bbeab.png"><figcaption>HarborService / towboat</figcaption></figure>
+<figure><img loading="lazy" alt="mesh" src="previews/02dd76bebbe219ef887e.png"><figcaption>CrewTransfer / motor_launch</figcaption></figure>
+<figure><img loading="lazy" alt="mesh" src="previews/36d9ef7f3b71fa506fd9.png"><figcaption>library/building-f / library/building-f</figcaption></figure>
+<figure><img loading="lazy" alt="mesh" src="previews/dccc7f7057dddf6684a4.png"><figcaption>library/building-k / library/building-k</figcaption></figure>
+<figure><img loading="lazy" alt="mesh" src="previews/61e075bb9f43f802d5ea.png"><figcaption>library/buoy-flag / library/buoy-flag</figcaption></figure>
+<figure><img loading="lazy" alt="mesh" src="previews/33e35d5c4bdc67073748.png"><figcaption>library/buoy / library/buoy</figcaption></figure>
+<figure><img loading="lazy" alt="mesh" src="previews/83ba7c17ecfec3b30a4e.png"><figcaption>library/cargo-pile-a / library/cargo-pile-a</figcaption></figure>
+<figure><img loading="lazy" alt="mesh" src="previews/25f71fcb90c98f2e2ed1.png"><figcaption>library/cargo-pile-b / library/cargo-pile-b</figcaption></figure>
+<figure><img loading="lazy" alt="mesh" src="previews/19b0b9449a6b6a02c37e.png"><figcaption>library/chimney-large / library/chimney-large</figcaption></figure>
+<figure><img loading="lazy" alt="mesh" src="previews/7e5d2a0418c3c17eaabb.png"><figcaption>library/cliff_blockSlope_stone / library/cliff_blockSlope_stone</figcaption></figure>
+<figure><img loading="lazy" alt="mesh" src="previews/68cc135052f98dac3465.png"><figcaption>library/detail-tank-large / library/detail-tank-large</figcaption></figure>
+<figure><img loading="lazy" alt="mesh" src="previews/deee6b317408d715755b.png"><figcaption>library/platform_beach / library/platform_beach</figcaption></figure>
+<figure><img loading="lazy" alt="mesh" src="previews/4f49f8520e06536aff12.png"><figcaption>library/platform_grass / library/platform_grass</figcaption></figure>
+<figure><img loading="lazy" alt="mesh" src="previews/f60166e97884aaec1158.png"><figcaption>library/platform_stone / library/platform_stone</figcaption></figure>
+<figure><img loading="lazy" alt="mesh" src="previews/b17938c46f630cbbebb1.png"><figcaption>library/rock_largeA / library/rock_largeA</figcaption></figure>
+<figure><img loading="lazy" alt="mesh" src="previews/8a5d1686eb98a2663435.png"><figcaption>library/rock_largeC / library/rock_largeC</figcaption></figure>
+<figure><img loading="lazy" alt="mesh" src="previews/11e568c791bde2433b38.png"><figcaption>library/rock_largeE / library/rock_largeE</figcaption></figure>
+<figure><img loading="lazy" alt="mesh" src="previews/dc581a0cfdfd86f29179.png"><figcaption>library/rock_largeF / library/rock_largeF</figcaption></figure>
+<figure><img loading="lazy" alt="mesh" src="previews/48beaf4781d180174463.png"><figcaption>library/shipping-container-b / library/shipping-container-b</figcaption></figure>
+<figure><img loading="lazy" alt="mesh" src="previews/e4a3d28f54420c0d3c02.png"><figcaption>library/tree_palmBend / library/tree_palmBend</figcaption></figure>
+<figure><img loading="lazy" alt="mesh" src="previews/3ae4760ddf1927f6adc9.png"><figcaption>library/tree_palmDetailedTall / library/tree_palmDetailedTall</figcaption></figure>
+<figure><img loading="lazy" alt="mesh" src="previews/7b8f9a5b234e3ecccec6.png"><figcaption>library/v12-harbour-crane / library/v12-harbour-crane</figcaption></figure>
+<figure><img loading="lazy" alt="mesh" src="previews/4c22fb5901d3f55d135a.png"><figcaption>library/v12-lighthouse / library/v12-lighthouse</figcaption></figure>
+<figure><img loading="lazy" alt="mesh" src="previews/24370f2e598f7153bb11.png"><figcaption>library/v12-proc-building-industry-offshore-platform / library/v12-proc-building-industry-offshore-platform</figcaption></figure>
+<figure><img loading="lazy" alt="mesh" src="previews/26788e2ac08c10c2f6ef.png"><figcaption>library/v12-proc-preview-bridge-arch / library/v12-proc-preview-bridge-arch</figcaption></figure>
+<figure><img loading="lazy" alt="mesh" src="previews/c27456258a43b4fa3abb.png"><figcaption>library/v12-proc-preview-bridge-truss / library/v12-proc-preview-bridge-truss</figcaption></figure>
+<figure><img loading="lazy" alt="mesh" src="previews/2fe515051ae11d4c5d72.png"><figcaption>library/v12-proc-prop-port-crane / library/v12-proc-prop-port-crane</figcaption></figure>
+<figure><img loading="lazy" alt="mesh" src="previews/3fcbb64e5048af7aa5e2.png"><figcaption>library/windmill / library/windmill</figcaption></figure>
+<figure><img loading="lazy" alt="mesh" src="previews/97e8a4a1915d1e793bf0.png"><figcaption>wamv / wamv</figcaption></figure></div></details></section>
+<section><h2>03　任务时间与联锁</h2>
+<p>MaritimeV12/Sxx.json 中 18 秒用于原配置。CapturePlan.Apply 读取 capture.json，MissionRunner 在预检后按 selected.seconds 设定时长。默认 survey 为 32 秒。新增 <code>-hmrDuration Recognition</code> 等选项复用 survey 传感器。保留原始全景及三艇后台采集，不自动调用长任务。</p>
+<table><tr><th>配置</th><th>最短至最长（秒）</th><th>条件</th><th>缓冲（秒）</th></tr>
+<tr><td>SmokeTest</td><td>15–30</td><td>窗口到期</td><td>0</td></tr>
+<tr><td>Recognition</td><td>30–60</td><td>识别艇进入请求跟踪状态</td><td>3</td></tr>
+<tr><td>Search</td><td>90–180</td><td>搜索艇上报</td><td>5</td></tr>
+<tr><td>Tracking</td><td>90–180</td><td>持续有效跟踪 30 秒</td><td>5</td></tr>
+<tr><td>Handoff</td><td>120–240</td><td>对应回执到达</td><td>5</td></tr>
+<tr><td>IntegratedMission</td><td>180–300</td><td>上报、请求、回执与连续跟踪 60 秒</td><td>5</td></tr>
+<tr><td>LongDuration</td><td>300–900</td><td>显式启用，窗口到期</td><td>5，窗口内预留</td></tr></table>
+<p>任务型配置在满足条件并完成缓冲后，按整秒边界结束。超时、失败、停止分别保留。状态只证明控制流程，不证明类别识别正确或同一身份交接。综合任务按航次累计，不能当成同一目标的完整链。时长仍待实景校准。</p>
+<p>场景生成和理想点迹来自 Unity 状态。低层避碰和安全否决可影响艇迹及样本分布。监督层独立保存几何证据，高层普通消息不得包含真值。独立夹具中一次候选否决没有结束时间，占比为空。三段测试时间相交裁剪后并长 15，测试窗口长 30。非真实干预率。</p>
+<a href="ORACLE_DEPENDENCY_AUDIT.md">代码与协议审查</a> · <a href="ORACLE_INTERVENTION_REPORT.json">实际干预数据可用性</a> · <a href="../../../Configs/MaritimeV12/mission_duration_profiles.json">时长配置</a></section>
+<section><h2>04　角色监督与统计</h2>
+<table><tr><th>用途</th><th>任务定义</th><th>模板</th><th>仓库真实样本</th><th>S02 夹具行数</th></tr>
+<tr><td>搜索</td><td>10</td><td>50</td><td>0</td><td>40</td></tr>
+<tr><td>识别</td><td>10</td><td>50</td><td>0</td><td>7</td></tr>
+<tr><td>跟踪</td><td>11</td><td>55</td><td>0</td><td>64</td></tr>
+<tr><td>协同</td><td>7</td><td>35</td><td>0</td><td>计入来源角色</td></tr>
+<tr><td>Mixed</td><td>引用原任务</td><td>共享</td><td>0</td><td>111，不重复累加</td></tr></table>
+<p>190 个中文模板中 152 个常规、38 个保留。每任务默认一条。没有合法消息、足够窗口或人工确认时跳过相应任务。不能将登记数解释为可用样本数。仓库可验证的独立真实图片和真实任务事件均为 0，没有可展示的真实各角色 JSONL。以下仅展示契约，不是航次记录。</p>
+<p>同义例句一　请根据本艇可用观测，判断此刻可见的独立交通目标数量。<br>同义例句二　值班记录需要填写以下内容。请报告此刻可见的独立交通目标数量。</p>
+<pre>{"task":"candidate_counting","unit":"objects","coordinate_system":"image","result":{"status":"ok","value":2}}
+{"task":"vessel_classification","unit":"none","coordinate_system":"none","result":{"status":"abstain","value":null}}
+{"task":"motion_direction","unit":"sign","coordinate_system":"image_x","result":{"status":"ok","value":"left"}}</pre>
+<a href="LANGUAGE_SPLIT_PROTOCOL.md">构建与防泄漏</a> · <a href="DATASET_QUALITY_REPORT.json">样本统计</a> · <a href="../../../Configs/Instructions/INSTRUCTION_TEMPLATE_REGISTRY.json">任务明细</a></section>
+<section><h2>05　代码变动与验证范围</h2>
+<p>Unity 增量涉及 CapturePlan、MissionRunner、PortTasks、SeaRecorder。Python 延用 role14_access、role14_build、role14_batch，增加 inventory、review、events、templates、language。增加独立审核阈值、时长、注册表、Schema、文档与测试。保留旧发布、原始数据及显示方案。</p>
+<p>两个 Python 用例通过。单个 3 秒合成 S02 夹具覆盖网页请求、图像叠加、审核持久化、撤销、跨版本拦截、构建和权限校验。C# 仅抽取 Duration 使用 .NET 8 和模拟总线，验证 37 秒结束、缓冲、超时和失败等分支。没有验证 Unity 整体编译、真实传感器、浏览器人工操作或长期稳定性。</p>
+<p><strong>下一步</strong>　研究者先确认船型分类与可见属性词表，再在开发航次盲审图像、校准并冻结阈值，核实模板等义。批量预采集之前还需要在 Unity 做单次实采、时间同步与结束记录检查。</p>
+<a href="ACCEPTANCE_REPORT.json">最小验收记录</a></section></main></html>

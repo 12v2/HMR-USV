@@ -14,7 +14,7 @@ namespace HmrUsv
             public int frame_id,simulation_tick;
         }
         [Serializable] internal class Label : Key {
-            public string target_id,instance_id,visual_class,simulator_type,asset,motion,quality,mask_ref,image_ref;
+            public string target_id,instance_id,visual_class,simulator_type,asset,mesh_hash,motion,quality,mask_ref,image_ref;
             public string source="unity_geometry",scope="annotation_only";
             public int visible_pixels,projected_pixels;
             public bool target_visible,truncated;
@@ -58,6 +58,17 @@ namespace HmrUsv
         readonly MissionConfig config;
         readonly UsvPlatform[] platforms;
         readonly string id;
+        readonly Dictionary<string,string> hashes=new Dictionary<string,string>();
+        string MeshHash(string asset){
+            if(string.IsNullOrEmpty(asset)||!asset.StartsWith("library/",StringComparison.Ordinal))return null;
+            if(!hashes.TryGetValue(asset,out string hash)){
+                var file=Resources.Load<TextAsset>("Maritime/"+asset.Substring(8));
+                using(var digest=System.Security.Cryptography.SHA256.Create())
+                    hash=file==null?null:BitConverter.ToString(digest.ComputeHash(file.bytes)).Replace("-","").ToLowerInvariant();
+                hashes[asset]=hash;
+            }
+            return hash;
+        }
         readonly List<Label> sample=new List<Label>();
         readonly HashSet<string> history=new HashSet<string>();
         readonly HashSet<string> prior=new HashSet<string>();
@@ -118,7 +129,7 @@ namespace HmrUsv
             var o=fleet.traffic.items.Single(x=>x.object_id==target);
             var direction=platforms[i].RgbCamera.transform.position-o.body.position;
             var label=Stamp(new Label{target_id=target,instance_id=o.physical_instance_id,visual_class=o.type.appearance,
-                simulator_type=o.type.obstacle_type,asset=o.type.visual_asset,motion=o.motion.Mode,position=o.body.position,
+                simulator_type=o.type.obstacle_type,asset=o.type.visual_asset,mesh_hash=MeshHash(o.type.visual_asset),motion=o.motion.Mode,position=o.body.position,
                 velocity=MovingPose.World(o.state.velocity),acceleration=MovingPose.World(o.state.acceleration),
                 dimensions=new Vector3(o.type.width,o.type.height,o.type.length),heading_deg=o.state.heading,
                 visible_pixels=m.pixels,projected_pixels=m.reference,target_visible=m.pixels>0,truncated=m.truncated,

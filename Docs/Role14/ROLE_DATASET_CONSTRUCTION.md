@@ -17,3 +17,11 @@
 - T 连续五帧，默认步长 2，命中事件也保留。未来 1 s 从决策后首个精确位姿取，末端不足时预测监督为空。184 窗口中 178 有完整未来。变化包括投影消失、遮挡、再现、转向和图像水平次序改变，水平交叉仅作候选。没有本艇估计轨迹或实际交接成功标签。
 - common 为传感器可用性检查，collaborative 为消息年龄计算，属于诊断辅助样本。自然时间、灰度差分哈希、视角、事件、困难条件、连续窗口参数见 build_config.json。港口场景密集，S/R 本轮没有减少整帧数。
 - Mixed 按源记录偏移引用，按 ID 去重。自然分布见 manifest，均衡 573 条，固定预算 120 条，20/65/15 选得 24/78/18 条。仅训练索引有采样选项，token_budget 空置。
+
+## Role14 数据质量专项
+
+在仓库根目录执行 `python Tools/role14_review.py`，打开 [本机审核页](http://127.0.0.1:8765/)。先阅读[资产复核说明](Quality/ASSET_REVIEW_GUIDE.md)和[图像抽样说明](Quality/IMAGE_REVIEW_GUIDE.md)。不要把审核预览计入正式 RGB。
+
+原有预设继续生效。Maritime V1.2 启用角色任务时可额外指定 `-hmrDuration Recognition`。可用 SmokeTest、Recognition、Search、Tracking、Handoff、IntegratedMission 和 LongDuration。批处理单条配置可选 duration_profile。没有显式选择时不自动延长任务。
+
+查看[专项报告](Quality/Role14-Quality-Report.html)、[联锁和真值审查](Quality/ORACLE_DEPENDENCY_AUDIT.md)及[中文监督构建流程](Quality/LANGUAGE_SPLIT_PROTOCOL.md)。预览导出使用 `python Tools/role14_language.py SOURCE_RELEASE NEW_OUTPUT --preview`。该版本未完成 Unity 实采验收。

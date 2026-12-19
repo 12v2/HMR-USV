@@ -1,0 +1,84 @@
+{
+  "profiles": [
+    {
+      "name": "SmokeTest",
+      "minimum_duration_s": 15,
+      "maximum_duration_s": 30,
+      "observation_horizon_s": 0,
+      "post_event_capture_s": 0,
+      "completion_conditions": [
+        "elapsed"
+      ],
+      "timeout_policy": "complete_window"
+    },
+    {
+      "name": "Recognition",
+      "minimum_duration_s": 30,
+      "maximum_duration_s": 60,
+      "observation_horizon_s": 0,
+      "post_event_capture_s": 3,
+      "completion_conditions": [
+        "recognized"
+      ],
+      "timeout_policy": "timeout"
+    },
+    {
+      "name": "Search",
+      "minimum_duration_s": 90,
+      "maximum_duration_s": 180,
+      "observation_horizon_s": 0,
+      "post_event_capture_s": 5,
+      "completion_conditions": [
+        "reported"
+      ],
+      "timeout_policy": "timeout"
+    },
+    {
+      "name": "Tracking",
+      "minimum_duration_s": 90,
+      "maximum_duration_s": 180,
+      "observation_horizon_s": 30,
+      "post_event_capture_s": 5,
+      "completion_conditions": [
+        "continuous"
+      ],
+      "timeout_policy": "timeout"
+    },
+    {
+      "name": "Handoff",
+      "minimum_duration_s": 120,
+      "maximum_duration_s": 240,
+      "observation_horizon_s": 0,
+      "post_event_capture_s": 5,
+      "completion_conditions": [
+        "accepted"
+      ],
+      "timeout_policy": "timeout"
+    },
+    {
+      "name": "IntegratedMission",
+      "minimum_duration_s": 180,
+      "maximum_duration_s": 300,
+      "observation_horizon_s": 60,
+      "post_event_capture_s": 5,
+      "completion_conditions": [
+        "reported",
+        "recognized",
+        "accepted",
+        "continuous"
+      ],
+      "timeout_policy": "timeout"
+    },
+    {
+      "name": "LongDuration",
+      "minimum_duration_s": 300,
+      "maximum_duration_s": 900,
+      "observation_horizon_s": 0,
+      "post_event_capture_s": 5,
+      "completion_conditions": [
+        "elapsed"
+      ],
+      "timeout_policy": "complete_window"
+    }
+  ]
+}

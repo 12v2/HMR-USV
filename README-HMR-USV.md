@@ -143,3 +143,11 @@ ModelRegistry.register(role,name,version,adapter) 仅登记未来的独立模型
 ## 2026-12-18 · Role14 增量预览
 
 Maritime V1.2 采集可通过 -hmrRotation A 至 F 切换角色。默认 A，角色与网络参数见 Configs/roles.json。V1.3 整理和协议 4 均保留。使用 [构建说明](Docs/Role14/ROLE_DATASET_CONSTRUCTION.md)、[权限边界](Docs/Role14/ROLE_BOUNDARY_MATRIX.md)、[审核记录](Docs/Role14/ACCEPTANCE_REPORT.json) 和 [中文报告](Docs/Role14/HMR-USV-Role-Implementation-Report.html)。预览只供核查。禁止直接把样本整行送入模型。使用 Tools/role14_loader.py 的普通推理接口。
+
+## Role14 数据质量专项
+
+在仓库根目录执行 `python Tools/role14_review.py`，打开 [本机审核页](http://127.0.0.1:8765/)。先阅读[资产复核说明](Docs/Role14/Quality/ASSET_REVIEW_GUIDE.md)和[图像抽样说明](Docs/Role14/Quality/IMAGE_REVIEW_GUIDE.md)。不要把审核预览计入正式 RGB。
+
+原有预设继续生效。Maritime V1.2 启用角色任务时可额外指定 `-hmrDuration Recognition`。可用 SmokeTest、Recognition、Search、Tracking、Handoff、IntegratedMission 和 LongDuration。批处理单条配置可选 duration_profile。没有显式选择时不自动延长任务。
+
+查看[专项报告](Docs/Role14/Quality/Role14-Quality-Report.html)、[联锁和真值审查](Docs/Role14/Quality/ORACLE_DEPENDENCY_AUDIT.md)及[中文监督构建流程](Docs/Role14/Quality/LANGUAGE_SPLIT_PROTOCOL.md)。预览导出使用 `python Tools/role14_language.py SOURCE_RELEASE NEW_OUTPUT --preview`。该版本未完成 Unity 实采验收。

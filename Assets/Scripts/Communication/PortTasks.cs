@@ -55,6 +55,8 @@ namespace HmrUsv {
         readonly Agent[] tasks={new Agent(),new Agent(),new Agent()};
         public bool Port=>opt!=null;
         public string Status(int i)=>tasks[i].state;
+        public bool TrackingMeasurement=>tasks.Any(a=>a.valid &&
+            (a.state=="ACQUIRE_TARGET"||a.state=="REACQUIRE"||a.state=="MAINTAIN_DISTANCE"||a.state=="TRACKING"));
         public bool HasLink(int i,int j,int tick)=>peers[i].inbox.Values.Any(x=>x.sender==peers[j].id && x.expiry_timestamp_ns>TimeNs(tick));
         public int Messages(int i)=>peers[i].inbox.Count;
         public int[] Box(int i)=>tasks[i].box;

@@ -1,0 +1,54 @@
+{
+  "base": "271bef6",
+  "scope": "repository_only",
+  "tests": [
+    {
+      "command": "python -B -m pytest -p no:cacheprovider -q -s Tools/test_role14_quality.py",
+      "passed": 2,
+      "failed": 0,
+      "synthetic_only": true,
+      "fixture": "S02, 3 seconds",
+      "derived_rows": {
+        "S": 40,
+        "R": 7,
+        "T": 64,
+        "Mixed": 111
+      },
+      "checks": [
+        "Flask local client",
+        "preview",
+        "save, undo and reopen",
+        "version gate",
+        "consent gate",
+        "occlusion",
+        "canonical verify",
+        "timing injection",
+        "instruction integrity",
+        "template isolation",
+        "JSON schema",
+        "interval union",
+        "oracle gate"
+      ]
+    },
+    {
+      "command": "python -B Tools/check_role14_duration.py",
+      "passed": true,
+      "runtime": "isolated C# .NET 8 with stub RoleChannel",
+      "recognition_elapsed_seconds": 37,
+      "checks": [
+        "event buffer",
+        "timeout",
+        "track failure",
+        "handoff failure",
+        "tracking minimum",
+        "long window"
+      ]
+    }
+  ],
+  "unity_compilation": null,
+  "real_missions": 0,
+  "manual_reviews": 0,
+  "live_sensor_sync": null,
+  "bulk_collection": false,
+  "ready_for_batch": false
+}

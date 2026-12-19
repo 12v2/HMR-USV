@@ -22,7 +22,7 @@
   "ood": {
     "environment": [],
     "asset": [
-      "Rescue"
+      "Rescue", "library/v12-rigid-inflatable-boat"
     ],
     "motion": [],
     "camera": [],

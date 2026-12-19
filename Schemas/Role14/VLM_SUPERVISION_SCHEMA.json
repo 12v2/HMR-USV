@@ -1,0 +1,2581 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "environment_understanding": {
+      "type": "object",
+      "properties": {
+        "task": {
+          "const": "environment_understanding"
+        },
+        "unit": {
+          "const": "none"
+        },
+        "coordinate_system": {
+          "const": "none"
+        },
+        "result": {
+          "oneOf": [
+            {
+              "type": "object",
+              "properties": {
+                "status": {
+                  "const": "ok"
+                },
+                "value": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "status",
+                "value"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "status": {
+                  "enum": [
+                    "abstain",
+                    "unavailable"
+                  ]
+                },
+                "value": {
+                  "type": "null"
+                }
+              },
+              "required": [
+                "status",
+                "value"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        }
+      },
+      "required": [
+        "task",
+        "unit",
+        "coordinate_system",
+        "result"
+      ],
+      "additionalProperties": false
+    },
+    "candidate_discovery": {
+      "type": "object",
+      "properties": {
+        "task": {
+          "const": "candidate_discovery"
+        },
+        "unit": {
+          "const": "none"
+        },
+        "coordinate_system": {
+          "const": "none"
+        },
+        "result": {
+          "oneOf": [
+            {
+              "type": "object",
+              "properties": {
+                "status": {
+                  "const": "ok"
+                },
+                "value": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "status",
+                "value"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "status": {
+                  "enum": [
+                    "abstain",
+                    "unavailable"
+                  ]
+                },
+                "value": {
+                  "type": "null"
+                }
+              },
+              "required": [
+                "status",
+                "value"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        }
+      },
+      "required": [
+        "task",
+        "unit",
+        "coordinate_system",
+        "result"
+      ],
+      "additionalProperties": false
+    },
+    "candidate_counting": {
+      "type": "object",
+      "properties": {
+        "task": {
+          "const": "candidate_counting"
+        },
+        "unit": {
+          "const": "objects"
+        },
+        "coordinate_system": {
+          "const": "image"
+        },
+        "result": {
+          "oneOf": [
+            {
+              "type": "object",
+              "properties": {
+                "status": {
+                  "const": "ok"
+                },
+                "value": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "status",
+                "value"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "status": {
+                  "enum": [
+                    "abstain",
+                    "unavailable"
+                  ]
+                },
+                "value": {
+                  "type": "null"
+                }
+              },
+              "required": [
+                "status",
+                "value"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        }
+      },
+      "required": [
+        "task",
+        "unit",
+        "coordinate_system",
+        "result"
+      ],
+      "additionalProperties": false
+    },
+    "relative_direction": {
+      "type": "object",
+      "properties": {
+        "task": {
+          "const": "relative_direction"
+        },
+        "unit": {
+          "const": "thirds"
+        },
+        "coordinate_system": {
+          "const": "image_x"
+        },
+        "result": {
+          "oneOf": [
+            {
+              "type": "object",
+              "properties": {
+                "status": {
+                  "const": "ok"
+                },
+                "value": {
+                  "type": "array",
+                  "items": {
+                    "enum": [
+                      "left",
+                      "center",
+                      "right"
+                    ]
+                  },
+                  "uniqueItems": true
+                }
+              },
+              "required": [
+                "status",
+                "value"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "status": {
+                  "enum": [
+                    "abstain",
+                    "unavailable"
+                  ]
+                },
+                "value": {
+                  "type": "null"
+                }
+              },
+              "required": [
+                "status",
+                "value"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        }
+      },
+      "required": [
+        "task",
+        "unit",
+        "coordinate_system",
+        "result"
+      ],
+      "additionalProperties": false
+    },
+    "region_assessment": {
+      "type": "object",
+      "properties": {
+        "task": {
+          "const": "region_assessment"
+        },
+        "unit": {
+          "const": "fraction"
+        },
+        "coordinate_system": {
+          "const": "mission_grid"
+        },
+        "result": {
+          "oneOf": [
+            {
+              "type": "object",
+              "properties": {
+                "status": {
+                  "const": "ok"
+                },
+                "value": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                }
+              },
+              "required": [
+                "status",
+                "value"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "status": {
+                  "enum": [
+                    "abstain",
+                    "unavailable"
+                  ]
+                },
+                "value": {
+                  "type": "null"
+                }
+              },
+              "required": [
+                "status",
+                "value"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        }
+      },
+      "required": [
+        "task",
+        "unit",
+        "coordinate_system",
+        "result"
+      ],
+      "additionalProperties": false
+    },
+    "coverage_estimation": {
+      "type": "object",
+      "properties": {
+        "task": {
+          "const": "coverage_estimation"
+        },
+        "unit": {
+          "const": "fraction"
+        },
+        "coordinate_system": {
+          "const": "mission_grid"
+        },
+        "result": {
+          "oneOf": [
+            {
+              "type": "object",
+              "properties": {
+                "status": {
+                  "const": "ok"
+                },
+                "value": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                }
+              },
+              "required": [
+                "status",
+                "value"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "status": {
+                  "enum": [
+                    "abstain",
+                    "unavailable"
+                  ]
+                },
+                "value": {
+                  "type": "null"
+                }
+              },
+              "required": [
+                "status",
+                "value"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        }
+      },
+      "required": [
+        "task",
+        "unit",
+        "coordinate_system",
+        "result"
+      ],
+      "additionalProperties": false
+    },
+    "first_discovery": {
+      "type": "object",
+      "properties": {
+        "task": {
+          "const": "first_discovery"
+        },
+        "unit": {
+          "const": "objects"
+        },
+        "coordinate_system": {
+          "const": "image"
+        },
+        "result": {
+          "oneOf": [
+            {
+              "type": "object",
+              "properties": {
+                "status": {
+                  "const": "ok"
+                },
+                "value": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "status",
+                "value"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "status": {
+                  "enum": [
+                    "abstain",
+                    "unavailable"
+                  ]
+                },
+                "value": {
+                  "type": "null"
+                }
+              },
+              "required": [
+                "status",
+                "value"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        }
+      },
+      "required": [
+        "task",
+        "unit",
+        "coordinate_system",
+        "result"
+      ],
+      "additionalProperties": false
+    },
+    "repeated_discovery": {
+      "type": "object",
+      "properties": {
+        "task": {
+          "const": "repeated_discovery"
+        },
+        "unit": {
+          "const": "objects"
+        },
+        "coordinate_system": {
+          "const": "image"
+        },
+        "result": {
+          "oneOf": [
+            {
+              "type": "object",
+              "properties": {
+                "status": {
+                  "const": "ok"
+                },
+                "value": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "status",
+                "value"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "status": {
+                  "enum": [
+                    "abstain",
+                    "unavailable"
+                  ]
+                },
+                "value": {
+                  "type": "null"
+                }
+              },
+              "required": [
+                "status",
+                "value"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        }
+      },
+      "required": [
+        "task",
+        "unit",
+        "coordinate_system",
+        "result"
+      ],
+      "additionalProperties": false
+    },
+    "blind_region_assessment": {
+      "type": "object",
+      "properties": {
+        "task": {
+          "const": "blind_region_assessment"
+        },
+        "unit": {
+          "const": "quadrant"
+        },
+        "coordinate_system": {
+          "const": "mission_grid"
+        },
+        "result": {
+          "oneOf": [
+            {
+              "type": "object",
+              "properties": {
+                "status": {
+                  "const": "ok"
+                },
+                "value": {
+                  "type": "array",
+                  "items": {
+                    "enum": [
+                      "NE",
+                      "NW",
+                      "SW",
+                      "SE"
+                    ]
+                  },
+                  "uniqueItems": true
+                }
+              },
+              "required": [
+                "status",
+                "value"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "status": {
+                  "enum": [
+                    "abstain",
+                    "unavailable"
+                  ]
+                },
+                "value": {
+                  "type": "null"
+                }
+              },
+              "required": [
+                "status",
+                "value"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        }
+      },
+      "required": [
+        "task",
+        "unit",
+        "coordinate_system",
+        "result"
+      ],
+      "additionalProperties": false
+    },
+    "recognition_request": {
+      "type": "object",
+      "properties": {
+        "task": {
+          "const": "recognition_request"
+        },
+        "unit": {
+          "const": "none"
+        },
+        "coordinate_system": {
+          "const": "none"
+        },
+        "result": {
+          "oneOf": [
+            {
+              "type": "object",
+              "properties": {
+                "status": {
+                  "const": "ok"
+                },
+                "value": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "status",
+                "value"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "status": {
+                  "enum": [
+                    "abstain",
+                    "unavailable"
+                  ]
+                },
+                "value": {
+                  "type": "null"
+                }
+              },
+              "required": [
+                "status",
+                "value"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        }
+      },
+      "required": [
+        "task",
+        "unit",
+        "coordinate_system",
+        "result"
+      ],
+      "additionalProperties": false
+    },
+    "vessel_classification": {
+      "type": "object",
+      "properties": {
+        "task": {
+          "const": "vessel_classification"
+        },
+        "unit": {
+          "const": "none"
+        },
+        "coordinate_system": {
+          "const": "none"
+        },
+        "result": {
+          "oneOf": [
+            {
+              "type": "object",
+              "properties": {
+                "status": {
+                  "const": "ok"
+                },
+                "value": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 120
+                }
+              },
+              "required": [
+                "status",
+                "value"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "status": {
+                  "enum": [
+                    "abstain",
+                    "unavailable"
+                  ]
+                },
+                "value": {
+                  "type": "null"
+                }
+              },
+              "required": [
+                "status",
+                "value"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        }
+      },
+      "required": [
+        "task",
+        "unit",
+        "coordinate_system",
+        "result"
+      ],
+      "additionalProperties": false
+    },
+    "vessel_subcategory": {
+      "type": "object",
+      "properties": {
+        "task": {
+          "const": "vessel_subcategory"
+        },
+        "unit": {
+          "const": "none"
+        },
+        "coordinate_system": {
+          "const": "none"
+        },
+        "result": {
+          "oneOf": [
+            {
+              "type": "object",
+              "properties": {
+                "status": {
+                  "const": "ok"
+                },
+                "value": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 120
+                }
+              },
+              "required": [
+                "status",
+                "value"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "status": {
+                  "enum": [
+                    "abstain",
+                    "unavailable"
+                  ]
+                },
+                "value": {
+                  "type": "null"
+                }
+              },
+              "required": [
+                "status",
+                "value"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        }
+      },
+      "required": [
+        "task",
+        "unit",
+        "coordinate_system",
+        "result"
+      ],
+      "additionalProperties": false
+    },
+    "hull_color_recognition": {
+      "type": "object",
+      "properties": {
+        "task": {
+          "const": "hull_color_recognition"
+        },
+        "unit": {
+          "const": "none"
+        },
+        "coordinate_system": {
+          "const": "none"
+        },
+        "result": {
+          "oneOf": [
+            {
+              "type": "object",
+              "properties": {
+                "status": {
+                  "const": "ok"
+                },
+                "value": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 120
+                }
+              },
+              "required": [
+                "status",
+                "value"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "status": {
+                  "enum": [
+                    "abstain",
+                    "unavailable"
+                  ]
+                },
+                "value": {
+                  "type": "null"
+                }
+              },
+              "required": [
+                "status",
+                "value"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        }
+      },
+      "required": [
+        "task",
+        "unit",
+        "coordinate_system",
+        "result"
+      ],
+      "additionalProperties": false
+    },
+    "structure_recognition": {
+      "type": "object",
+      "properties": {
+        "task": {
+          "const": "structure_recognition"
+        },
+        "unit": {
+          "const": "none"
+        },
+        "coordinate_system": {
+          "const": "none"
+        },
+        "result": {
+          "oneOf": [
+            {
+              "type": "object",
+              "properties": {
+                "status": {
+                  "const": "ok"
+                },
+                "value": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 120
+                }
+              },
+              "required": [
+                "status",
+                "value"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "status": {
+                  "enum": [
+                    "abstain",
+                    "unavailable"
+                  ]
+                },
+                "value": {
+                  "type": "null"
+                }
+              },
+              "required": [
+                "status",
+                "value"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        }
+      },
+      "required": [
+        "task",
+        "unit",
+        "coordinate_system",
+        "result"
+      ],
+      "additionalProperties": false
+    },
+    "attribute_recognition": {
+      "type": "object",
+      "properties": {
+        "task": {
+          "const": "attribute_recognition"
+        },
+        "unit": {
+          "const": "none"
+        },
+        "coordinate_system": {
+          "const": "none"
+        },
+        "result": {
+          "oneOf": [
+            {
+              "type": "object",
+              "properties": {
+                "status": {
+                  "const": "ok"
+                },
+                "value": {
+                  "type": "object",
+                  "minProperties": 1,
+                  "propertyNames": {
+                    "enum": [
+                      "mast",
+                      "antenna",
+                      "crane",
+                      "fishing_equipment",
+                      "container_stack",
+                      "rescue_equipment",
+                      "hull_color",
+                      "hull_type",
+                      "hull_structure",
+                      "dominant_color",
+                      "secondary_color",
+                      "cabin",
+                      "vessel_subcategory"
+                    ]
+                  },
+                  "additionalProperties": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 120
+                  }
+                }
+              },
+              "required": [
+                "status",
+                "value"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "status": {
+                  "enum": [
+                    "abstain",
+                    "unavailable"
+                  ]
+                },
+                "value": {
+                  "type": "null"
+                }
+              },
+              "required": [
+                "status",
+                "value"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        }
+      },
+      "required": [
+        "task",
+        "unit",
+        "coordinate_system",
+        "result"
+      ],
+      "additionalProperties": false
+    },
+    "target_verification": {
+      "type": "object",
+      "properties": {
+        "task": {
+          "const": "target_verification"
+        },
+        "unit": {
+          "const": "none"
+        },
+        "coordinate_system": {
+          "const": "none"
+        },
+        "result": {
+          "oneOf": [
+            {
+              "type": "object",
+              "properties": {
+                "status": {
+                  "const": "ok"
+                },
+                "value": {
+                  "enum": [
+                    "no_target",
+                    "abstain",
+                    "occluded",
+                    "non_target",
+                    "unknown_class",
+                    "annotation_conflict",
+                    "invalid_candidate",
+                    "classify"
+                  ]
+                }
+              },
+              "required": [
+                "status",
+                "value"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "status": {
+                  "enum": [
+                    "abstain",
+                    "unavailable"
+                  ]
+                },
+                "value": {
+                  "type": "null"
+                }
+              },
+              "required": [
+                "status",
+                "value"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        }
+      },
+      "required": [
+        "task",
+        "unit",
+        "coordinate_system",
+        "result"
+      ],
+      "additionalProperties": false
+    },
+    "hard_negative_rejection": {
+      "type": "object",
+      "properties": {
+        "task": {
+          "const": "hard_negative_rejection"
+        },
+        "unit": {
+          "const": "none"
+        },
+        "coordinate_system": {
+          "const": "none"
+        },
+        "result": {
+          "oneOf": [
+            {
+              "type": "object",
+              "properties": {
+                "status": {
+                  "const": "ok"
+                },
+                "value": {
+                  "enum": [
+                    "no_target",
+                    "abstain",
+                    "occluded",
+                    "non_target",
+                    "unknown_class",
+                    "annotation_conflict",
+                    "invalid_candidate",
+                    "classify"
+                  ]
+                }
+              },
+              "required": [
+                "status",
+                "value"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "status": {
+                  "enum": [
+                    "abstain",
+                    "unavailable"
+                  ]
+                },
+                "value": {
+                  "type": "null"
+                }
+              },
+              "required": [
+                "status",
+                "value"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        }
+      },
+      "required": [
+        "task",
+        "unit",
+        "coordinate_system",
+        "result"
+      ],
+      "additionalProperties": false
+    },
+    "insufficient_evidence_rejection": {
+      "type": "object",
+      "properties": {
+        "task": {
+          "const": "insufficient_evidence_rejection"
+        },
+        "unit": {
+          "const": "none"
+        },
+        "coordinate_system": {
+          "const": "none"
+        },
+        "result": {
+          "oneOf": [
+            {
+              "type": "object",
+              "properties": {
+                "status": {
+                  "const": "ok"
+                },
+                "value": {
+                  "enum": [
+                    "no_target",
+                    "abstain",
+                    "occluded",
+                    "non_target",
+                    "unknown_class",
+                    "annotation_conflict",
+                    "invalid_candidate",
+                    "classify"
+                  ]
+                }
+              },
+              "required": [
+                "status",
+                "value"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "status": {
+                  "enum": [
+                    "abstain",
+                    "unavailable"
+                  ]
+                },
+                "value": {
+                  "type": "null"
+                }
+              },
+              "required": [
+                "status",
+                "value"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        }
+      },
+      "required": [
+        "task",
+        "unit",
+        "coordinate_system",
+        "result"
+      ],
+      "additionalProperties": false
+    },
+    "unknown_class_rejection": {
+      "type": "object",
+      "properties": {
+        "task": {
+          "const": "unknown_class_rejection"
+        },
+        "unit": {
+          "const": "none"
+        },
+        "coordinate_system": {
+          "const": "none"
+        },
+        "result": {
+          "oneOf": [
+            {
+              "type": "object",
+              "properties": {
+                "status": {
+                  "const": "ok"
+                },
+                "value": {
+                  "enum": [
+                    "no_target",
+                    "abstain",
+                    "occluded",
+                    "non_target",
+                    "unknown_class",
+                    "annotation_conflict",
+                    "invalid_candidate",
+                    "classify"
+                  ]
+                }
+              },
+              "required": [
+                "status",
+                "value"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "status": {
+                  "enum": [
+                    "abstain",
+                    "unavailable"
+                  ]
+                },
+                "value": {
+                  "type": "null"
+                }
+              },
+              "required": [
+                "status",
+                "value"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        }
+      },
+      "required": [
+        "task",
+        "unit",
+        "coordinate_system",
+        "result"
+      ],
+      "additionalProperties": false
+    },
+    "tracking_request": {
+      "type": "object",
+      "properties": {
+        "task": {
+          "const": "tracking_request"
+        },
+        "unit": {
+          "const": "none"
+        },
+        "coordinate_system": {
+          "const": "none"
+        },
+        "result": {
+          "oneOf": [
+            {
+              "type": "object",
+              "properties": {
+                "status": {
+                  "const": "ok"
+                },
+                "value": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "status",
+                "value"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "status": {
+                  "enum": [
+                    "abstain",
+                    "unavailable"
+                  ]
+                },
+                "value": {
+                  "type": "null"
+                }
+              },
+              "required": [
+                "status",
+                "value"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        }
+      },
+      "required": [
+        "task",
+        "unit",
+        "coordinate_system",
+        "result"
+      ],
+      "additionalProperties": false
+    },
+    "identity_continuity": {
+      "type": "object",
+      "properties": {
+        "task": {
+          "const": "identity_continuity"
+        },
+        "unit": {
+          "const": "none"
+        },
+        "coordinate_system": {
+          "const": "none"
+        },
+        "result": {
+          "oneOf": [
+            {
+              "type": "object",
+              "properties": {
+                "status": {
+                  "const": "ok"
+                },
+                "value": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "status",
+                "value"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "status": {
+                  "enum": [
+                    "abstain",
+                    "unavailable"
+                  ]
+                },
+                "value": {
+                  "type": "null"
+                }
+              },
+              "required": [
+                "status",
+                "value"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        }
+      },
+      "required": [
+        "task",
+        "unit",
+        "coordinate_system",
+        "result"
+      ],
+      "additionalProperties": false
+    },
+    "motion_direction": {
+      "type": "object",
+      "properties": {
+        "task": {
+          "const": "motion_direction"
+        },
+        "unit": {
+          "const": "sign"
+        },
+        "coordinate_system": {
+          "const": "image_x"
+        },
+        "result": {
+          "oneOf": [
+            {
+              "type": "object",
+              "properties": {
+                "status": {
+                  "const": "ok"
+                },
+                "value": {
+                  "enum": [
+                    "left",
+                    "right",
+                    "stationary"
+                  ]
+                }
+              },
+              "required": [
+                "status",
+                "value"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "status": {
+                  "enum": [
+                    "abstain",
+                    "unavailable"
+                  ]
+                },
+                "value": {
+                  "type": "null"
+                }
+              },
+              "required": [
+                "status",
+                "value"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        }
+      },
+      "required": [
+        "task",
+        "unit",
+        "coordinate_system",
+        "result"
+      ],
+      "additionalProperties": false
+    },
+    "movement_state": {
+      "type": "object",
+      "properties": {
+        "task": {
+          "const": "movement_state"
+        },
+        "unit": {
+          "const": "state"
+        },
+        "coordinate_system": {
+          "const": "image_x"
+        },
+        "result": {
+          "oneOf": [
+            {
+              "type": "object",
+              "properties": {
+                "status": {
+                  "const": "ok"
+                },
+                "value": {
+                  "enum": [
+                    "moving",
+                    "stationary"
+                  ]
+                }
+              },
+              "required": [
+                "status",
+                "value"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "status": {
+                  "enum": [
+                    "abstain",
+                    "unavailable"
+                  ]
+                },
+                "value": {
+                  "type": "null"
+                }
+              },
+              "required": [
+                "status",
+                "value"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        }
+      },
+      "required": [
+        "task",
+        "unit",
+        "coordinate_system",
+        "result"
+      ],
+      "additionalProperties": false
+    },
+    "turning_detection": {
+      "type": "object",
+      "properties": {
+        "task": {
+          "const": "turning_detection"
+        },
+        "unit": {
+          "const": "none"
+        },
+        "coordinate_system": {
+          "const": "none"
+        },
+        "result": {
+          "oneOf": [
+            {
+              "type": "object",
+              "properties": {
+                "status": {
+                  "const": "ok"
+                },
+                "value": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "status",
+                "value"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "status": {
+                  "enum": [
+                    "abstain",
+                    "unavailable"
+                  ]
+                },
+                "value": {
+                  "type": "null"
+                }
+              },
+              "required": [
+                "status",
+                "value"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        }
+      },
+      "required": [
+        "task",
+        "unit",
+        "coordinate_system",
+        "result"
+      ],
+      "additionalProperties": false
+    },
+    "trajectory_estimation": {
+      "type": "object",
+      "properties": {
+        "task": {
+          "const": "trajectory_estimation"
+        },
+        "unit": {
+          "const": "px"
+        },
+        "coordinate_system": {
+          "const": "image_xy"
+        },
+        "result": {
+          "oneOf": [
+            {
+              "type": "object",
+              "properties": {
+                "status": {
+                  "const": "ok"
+                },
+                "value": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "index": {
+                        "type": "integer",
+                        "minimum": 0
+                      },
+                      "x": {
+                        "type": "number",
+                        "minimum": 0
+                      },
+                      "y": {
+                        "type": "number",
+                        "minimum": 0
+                      }
+                    },
+                    "required": [
+                      "index",
+                      "x",
+                      "y"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "minItems": 2
+                }
+              },
+              "required": [
+                "status",
+                "value"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "status": {
+                  "enum": [
+                    "abstain",
+                    "unavailable"
+                  ]
+                },
+                "value": {
+                  "type": "null"
+                }
+              },
+              "required": [
+                "status",
+                "value"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        }
+      },
+      "required": [
+        "task",
+        "unit",
+        "coordinate_system",
+        "result"
+      ],
+      "additionalProperties": false
+    },
+    "occlusion_reasoning": {
+      "type": "object",
+      "properties": {
+        "task": {
+          "const": "occlusion_reasoning"
+        },
+        "unit": {
+          "const": "none"
+        },
+        "coordinate_system": {
+          "const": "none"
+        },
+        "result": {
+          "oneOf": [
+            {
+              "type": "object",
+              "properties": {
+                "status": {
+                  "const": "ok"
+                },
+                "value": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "status",
+                "value"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "status": {
+                  "enum": [
+                    "abstain",
+                    "unavailable"
+                  ]
+                },
+                "value": {
+                  "type": "null"
+                }
+              },
+              "required": [
+                "status",
+                "value"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        }
+      },
+      "required": [
+        "task",
+        "unit",
+        "coordinate_system",
+        "result"
+      ],
+      "additionalProperties": false
+    },
+    "target_loss": {
+      "type": "object",
+      "properties": {
+        "task": {
+          "const": "target_loss"
+        },
+        "unit": {
+          "const": "none"
+        },
+        "coordinate_system": {
+          "const": "none"
+        },
+        "result": {
+          "oneOf": [
+            {
+              "type": "object",
+              "properties": {
+                "status": {
+                  "const": "ok"
+                },
+                "value": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "status",
+                "value"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "status": {
+                  "enum": [
+                    "abstain",
+                    "unavailable"
+                  ]
+                },
+                "value": {
+                  "type": "null"
+                }
+              },
+              "required": [
+                "status",
+                "value"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        }
+      },
+      "required": [
+        "task",
+        "unit",
+        "coordinate_system",
+        "result"
+      ],
+      "additionalProperties": false
+    },
+    "reacquisition": {
+      "type": "object",
+      "properties": {
+        "task": {
+          "const": "reacquisition"
+        },
+        "unit": {
+          "const": "none"
+        },
+        "coordinate_system": {
+          "const": "none"
+        },
+        "result": {
+          "oneOf": [
+            {
+              "type": "object",
+              "properties": {
+                "status": {
+                  "const": "ok"
+                },
+                "value": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "status",
+                "value"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "status": {
+                  "enum": [
+                    "abstain",
+                    "unavailable"
+                  ]
+                },
+                "value": {
+                  "type": "null"
+                }
+              },
+              "required": [
+                "status",
+                "value"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        }
+      },
+      "required": [
+        "task",
+        "unit",
+        "coordinate_system",
+        "result"
+      ],
+      "additionalProperties": false
+    },
+    "trajectory_prediction": {
+      "type": "object",
+      "properties": {
+        "task": {
+          "const": "trajectory_prediction"
+        },
+        "unit": {
+          "const": "m"
+        },
+        "coordinate_system": {
+          "const": "world_xz"
+        },
+        "result": {
+          "oneOf": [
+            {
+              "type": "object",
+              "properties": {
+                "status": {
+                  "const": "ok"
+                },
+                "value": {
+                  "type": "object",
+                  "properties": {
+                    "east": {
+                      "type": "number"
+                    },
+                    "north": {
+                      "type": "number"
+                    }
+                  },
+                  "required": [
+                    "east",
+                    "north"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "status",
+                "value"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "status": {
+                  "enum": [
+                    "abstain",
+                    "unavailable"
+                  ]
+                },
+                "value": {
+                  "type": "null"
+                }
+              },
+              "required": [
+                "status",
+                "value"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        }
+      },
+      "required": [
+        "task",
+        "unit",
+        "coordinate_system",
+        "result"
+      ],
+      "additionalProperties": false
+    },
+    "cross_usv_handoff": {
+      "type": "object",
+      "properties": {
+        "task": {
+          "const": "cross_usv_handoff"
+        },
+        "unit": {
+          "const": "none"
+        },
+        "coordinate_system": {
+          "const": "none"
+        },
+        "result": {
+          "oneOf": [
+            {
+              "type": "object",
+              "properties": {
+                "status": {
+                  "const": "ok"
+                },
+                "value": {
+                  "type": "array",
+                  "items": {
+                    "enum": [
+                      "HANDOFF_REQUEST",
+                      "TRACKING_REQUEST"
+                    ]
+                  },
+                  "uniqueItems": true
+                }
+              },
+              "required": [
+                "status",
+                "value"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "status": {
+                  "enum": [
+                    "abstain",
+                    "unavailable"
+                  ]
+                },
+                "value": {
+                  "type": "null"
+                }
+              },
+              "required": [
+                "status",
+                "value"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        }
+      },
+      "required": [
+        "task",
+        "unit",
+        "coordinate_system",
+        "result"
+      ],
+      "additionalProperties": false
+    },
+    "tracking_failure": {
+      "type": "object",
+      "properties": {
+        "task": {
+          "const": "tracking_failure"
+        },
+        "unit": {
+          "const": "none"
+        },
+        "coordinate_system": {
+          "const": "none"
+        },
+        "result": {
+          "oneOf": [
+            {
+              "type": "object",
+              "properties": {
+                "status": {
+                  "const": "ok"
+                },
+                "value": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "status",
+                "value"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "status": {
+                  "enum": [
+                    "abstain",
+                    "unavailable"
+                  ]
+                },
+                "value": {
+                  "type": "null"
+                }
+              },
+              "required": [
+                "status",
+                "value"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        }
+      },
+      "required": [
+        "task",
+        "unit",
+        "coordinate_system",
+        "result"
+      ],
+      "additionalProperties": false
+    },
+    "recognition_request_decision": {
+      "type": "object",
+      "properties": {
+        "task": {
+          "const": "recognition_request_decision"
+        },
+        "unit": {
+          "const": "none"
+        },
+        "coordinate_system": {
+          "const": "none"
+        },
+        "result": {
+          "oneOf": [
+            {
+              "type": "object",
+              "properties": {
+                "status": {
+                  "const": "ok"
+                },
+                "value": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "status",
+                "value"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "status": {
+                  "enum": [
+                    "abstain",
+                    "unavailable"
+                  ]
+                },
+                "value": {
+                  "type": "null"
+                }
+              },
+              "required": [
+                "status",
+                "value"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        }
+      },
+      "required": [
+        "task",
+        "unit",
+        "coordinate_system",
+        "result"
+      ],
+      "additionalProperties": false
+    },
+    "recognition_response": {
+      "type": "object",
+      "properties": {
+        "task": {
+          "const": "recognition_response"
+        },
+        "unit": {
+          "const": "none"
+        },
+        "coordinate_system": {
+          "const": "none"
+        },
+        "result": {
+          "oneOf": [
+            {
+              "type": "object",
+              "properties": {
+                "status": {
+                  "const": "ok"
+                },
+                "value": {
+                  "type": "array",
+                  "items": {
+                    "enum": [
+                      "RECOGNITION_RESPONSE"
+                    ]
+                  },
+                  "uniqueItems": true
+                }
+              },
+              "required": [
+                "status",
+                "value"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "status": {
+                  "enum": [
+                    "abstain",
+                    "unavailable"
+                  ]
+                },
+                "value": {
+                  "type": "null"
+                }
+              },
+              "required": [
+                "status",
+                "value"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        }
+      },
+      "required": [
+        "task",
+        "unit",
+        "coordinate_system",
+        "result"
+      ],
+      "additionalProperties": false
+    },
+    "target_confirmation": {
+      "type": "object",
+      "properties": {
+        "task": {
+          "const": "target_confirmation"
+        },
+        "unit": {
+          "const": "none"
+        },
+        "coordinate_system": {
+          "const": "none"
+        },
+        "result": {
+          "oneOf": [
+            {
+              "type": "object",
+              "properties": {
+                "status": {
+                  "const": "ok"
+                },
+                "value": {
+                  "type": "array",
+                  "items": {
+                    "enum": [
+                      "TARGET_CONFIRMED"
+                    ]
+                  },
+                  "uniqueItems": true
+                }
+              },
+              "required": [
+                "status",
+                "value"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "status": {
+                  "enum": [
+                    "abstain",
+                    "unavailable"
+                  ]
+                },
+                "value": {
+                  "type": "null"
+                }
+              },
+              "required": [
+                "status",
+                "value"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        }
+      },
+      "required": [
+        "task",
+        "unit",
+        "coordinate_system",
+        "result"
+      ],
+      "additionalProperties": false
+    },
+    "tracking_handoff": {
+      "type": "object",
+      "properties": {
+        "task": {
+          "const": "tracking_handoff"
+        },
+        "unit": {
+          "const": "none"
+        },
+        "coordinate_system": {
+          "const": "none"
+        },
+        "result": {
+          "oneOf": [
+            {
+              "type": "object",
+              "properties": {
+                "status": {
+                  "const": "ok"
+                },
+                "value": {
+                  "type": "array",
+                  "items": {
+                    "enum": [
+                      "HANDOFF_REQUEST",
+                      "HANDOFF_ACK",
+                      "HANDOFF_FAILED"
+                    ]
+                  },
+                  "uniqueItems": true
+                }
+              },
+              "required": [
+                "status",
+                "value"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "status": {
+                  "enum": [
+                    "abstain",
+                    "unavailable"
+                  ]
+                },
+                "value": {
+                  "type": "null"
+                }
+              },
+              "required": [
+                "status",
+                "value"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        }
+      },
+      "required": [
+        "task",
+        "unit",
+        "coordinate_system",
+        "result"
+      ],
+      "additionalProperties": false
+    },
+    "tracking_lost_report": {
+      "type": "object",
+      "properties": {
+        "task": {
+          "const": "tracking_lost_report"
+        },
+        "unit": {
+          "const": "none"
+        },
+        "coordinate_system": {
+          "const": "none"
+        },
+        "result": {
+          "oneOf": [
+            {
+              "type": "object",
+              "properties": {
+                "status": {
+                  "const": "ok"
+                },
+                "value": {
+                  "type": "array",
+                  "items": {
+                    "enum": [
+                      "TRACKING_LOST"
+                    ]
+                  },
+                  "uniqueItems": true
+                }
+              },
+              "required": [
+                "status",
+                "value"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "status": {
+                  "enum": [
+                    "abstain",
+                    "unavailable"
+                  ]
+                },
+                "value": {
+                  "type": "null"
+                }
+              },
+              "required": [
+                "status",
+                "value"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        }
+      },
+      "required": [
+        "task",
+        "unit",
+        "coordinate_system",
+        "result"
+      ],
+      "additionalProperties": false
+    },
+    "reacquisition_request": {
+      "type": "object",
+      "properties": {
+        "task": {
+          "const": "reacquisition_request"
+        },
+        "unit": {
+          "const": "none"
+        },
+        "coordinate_system": {
+          "const": "none"
+        },
+        "result": {
+          "oneOf": [
+            {
+              "type": "object",
+              "properties": {
+                "status": {
+                  "const": "ok"
+                },
+                "value": {
+                  "type": "array",
+                  "items": {
+                    "enum": [
+                      "REACQUISITION_REQUEST"
+                    ]
+                  },
+                  "uniqueItems": true
+                }
+              },
+              "required": [
+                "status",
+                "value"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "status": {
+                  "enum": [
+                    "abstain",
+                    "unavailable"
+                  ]
+                },
+                "value": {
+                  "type": "null"
+                }
+              },
+              "required": [
+                "status",
+                "value"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        }
+      },
+      "required": [
+        "task",
+        "unit",
+        "coordinate_system",
+        "result"
+      ],
+      "additionalProperties": false
+    },
+    "collaborative_recovery": {
+      "type": "object",
+      "properties": {
+        "task": {
+          "const": "collaborative_recovery"
+        },
+        "unit": {
+          "const": "none"
+        },
+        "coordinate_system": {
+          "const": "none"
+        },
+        "result": {
+          "oneOf": [
+            {
+              "type": "object",
+              "properties": {
+                "status": {
+                  "const": "ok"
+                },
+                "value": {
+                  "type": "array",
+                  "items": {
+                    "enum": [
+                      "COLLABORATIVE_RECOVERY"
+                    ]
+                  },
+                  "uniqueItems": true
+                }
+              },
+              "required": [
+                "status",
+                "value"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "status": {
+                  "enum": [
+                    "abstain",
+                    "unavailable"
+                  ]
+                },
+                "value": {
+                  "type": "null"
+                }
+              },
+              "required": [
+                "status",
+                "value"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        }
+      },
+      "required": [
+        "task",
+        "unit",
+        "coordinate_system",
+        "result"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "oneOf": [
+    {
+      "$ref": "#/$defs/environment_understanding"
+    },
+    {
+      "$ref": "#/$defs/candidate_discovery"
+    },
+    {
+      "$ref": "#/$defs/candidate_counting"
+    },
+    {
+      "$ref": "#/$defs/relative_direction"
+    },
+    {
+      "$ref": "#/$defs/region_assessment"
+    },
+    {
+      "$ref": "#/$defs/coverage_estimation"
+    },
+    {
+      "$ref": "#/$defs/first_discovery"
+    },
+    {
+      "$ref": "#/$defs/repeated_discovery"
+    },
+    {
+      "$ref": "#/$defs/blind_region_assessment"
+    },
+    {
+      "$ref": "#/$defs/recognition_request"
+    },
+    {
+      "$ref": "#/$defs/vessel_classification"
+    },
+    {
+      "$ref": "#/$defs/vessel_subcategory"
+    },
+    {
+      "$ref": "#/$defs/hull_color_recognition"
+    },
+    {
+      "$ref": "#/$defs/structure_recognition"
+    },
+    {
+      "$ref": "#/$defs/attribute_recognition"
+    },
+    {
+      "$ref": "#/$defs/target_verification"
+    },
+    {
+      "$ref": "#/$defs/hard_negative_rejection"
+    },
+    {
+      "$ref": "#/$defs/insufficient_evidence_rejection"
+    },
+    {
+      "$ref": "#/$defs/unknown_class_rejection"
+    },
+    {
+      "$ref": "#/$defs/tracking_request"
+    },
+    {
+      "$ref": "#/$defs/identity_continuity"
+    },
+    {
+      "$ref": "#/$defs/motion_direction"
+    },
+    {
+      "$ref": "#/$defs/movement_state"
+    },
+    {
+      "$ref": "#/$defs/turning_detection"
+    },
+    {
+      "$ref": "#/$defs/trajectory_estimation"
+    },
+    {
+      "$ref": "#/$defs/occlusion_reasoning"
+    },
+    {
+      "$ref": "#/$defs/target_loss"
+    },
+    {
+      "$ref": "#/$defs/reacquisition"
+    },
+    {
+      "$ref": "#/$defs/trajectory_prediction"
+    },
+    {
+      "$ref": "#/$defs/cross_usv_handoff"
+    },
+    {
+      "$ref": "#/$defs/tracking_failure"
+    },
+    {
+      "$ref": "#/$defs/recognition_request_decision"
+    },
+    {
+      "$ref": "#/$defs/recognition_response"
+    },
+    {
+      "$ref": "#/$defs/target_confirmation"
+    },
+    {
+      "$ref": "#/$defs/tracking_handoff"
+    },
+    {
+      "$ref": "#/$defs/tracking_lost_report"
+    },
+    {
+      "$ref": "#/$defs/reacquisition_request"
+    },
+    {
+      "$ref": "#/$defs/collaborative_recovery"
+    }
+  ]
+}

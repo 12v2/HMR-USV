@@ -30,3 +30,11 @@ HMR-USV 是基于 Unity 的三艇海事仿真与科研数据采集工程。本�
 - [第三方素材及修改说明](ExternalAssets/LICENSES/SOURCES.md) · [Maritime V1.2 素材来源](ExternalAssets/LICENSES/MaritimeV12/sources.json)
 
 第三方代码和素材保留其原始许可证及归属。此快照未为项目原创代码另行指定开源许可。
+
+## Role14 数据质量专项
+
+在仓库根目录执行 `python Tools/role14_review.py`，打开 [本机审核页](http://127.0.0.1:8765/)。先阅读[资产复核说明](Docs/Role14/Quality/ASSET_REVIEW_GUIDE.md)和[图像抽样说明](Docs/Role14/Quality/IMAGE_REVIEW_GUIDE.md)。不要把审核预览计入正式 RGB。
+
+原有预设继续生效。Maritime V1.2 启用角色任务时可额外指定 `-hmrDuration Recognition`。可用 SmokeTest、Recognition、Search、Tracking、Handoff、IntegratedMission 和 LongDuration。批处理单条配置可选 duration_profile。没有显式选择时不自动延长任务。
+
+查看[专项报告](Docs/Role14/Quality/Role14-Quality-Report.html)、[联锁和真值审查](Docs/Role14/Quality/ORACLE_DEPENDENCY_AUDIT.md)及[中文监督构建流程](Docs/Role14/Quality/LANGUAGE_SPLIT_PROTOCOL.md)。预览导出使用 `python Tools/role14_language.py SOURCE_RELEASE NEW_OUTPUT --preview`。该版本未完成 Unity 实采验收。

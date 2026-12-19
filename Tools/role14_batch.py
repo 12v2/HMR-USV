@@ -62,6 +62,10 @@ def validate_and_build_commands(plan_path: Path, project: Path, editor: str):
             "-hmrLayoutSeed", str(seed),
             "-logFile", str(Path("Logs") / f"role14_{jid}.log"),
         ]
+        if job.get("duration_profile"):
+            profiles = read(project / "Configs/MaritimeV12/mission_duration_profiles.json")["profiles"]
+            check(any(p["name"] == job["duration_profile"] for p in profiles), "Unknown duration profile")
+            cmd.extend(["-hmrDuration", job["duration_profile"]])
         commands.append({"id": jid, "scenario": sc, "rotation": rot, "domain": domain, "layoutSeed": seed, "command": cmd})
 
     return {

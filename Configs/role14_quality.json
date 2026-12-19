@@ -1,0 +1,11 @@
+{
+  "threshold_version":"pilot-1",
+  "calibration":"unfrozen",
+  "min_pixels":32,
+  "min_side":4,
+  "clear_pixels":500,
+  "max_partial_occlusion":0.8,
+  "max_clear_occlusion":0.2,
+  "seed":1428,
+  "language_variants":1
+}

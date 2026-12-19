@@ -5,6 +5,7 @@ from itertools import permutations
 import numpy as np
 from role14_access import *
 from benchmark_split import verify_groups
+from role14_review import Review,RULES
 
 def write(p,x):
     p.parent.mkdir(parents=True,exist_ok=True)
@@ -238,7 +239,7 @@ def facts(a,u,i,config):
     return vis,events,sorted(set(hard)),why
 
 def recognition(x):
-    kind='insufficient_evidence' if x['visible_pixels']<32 else 'unknown_category' if x['visual_class'] in ('','unknown') else 'difficult_positive' if x['truncated'] or x['occlusion_ratio']>.2 else 'clear_positive'
+    kind='insufficient_evidence' if x['visible_pixels']<RULES['min_pixels'] else 'unknown_category' if x['visual_class'] in ('','unknown') else 'difficult_positive' if x['truncated'] or x['occlusion_ratio']>.2 else 'clear_positive'
     return dict(vessel_category=x['visual_class'] or 'unknown',vessel_subcategory='unknown',hull_color='unknown',
         vessel_structure='unknown',visible_attributes=[],observation_angle=x['aspect_deg'],target_pixel_area=x['visible_pixels'],
         distance=x['distance_m'],occlusion_ratio=x['occlusion_ratio'],truncated=x['truncated'],truncation_ratio=None,
@@ -254,7 +255,7 @@ def tracking(a,u,frames,cfg):
     tracks={};future=[]
     for t in sorted(data[0]):
         seq=[state(d[t]) for d in data]
-        hist=[dict(timestamp_ns=a.clock(k),position=d[t]['position'],velocity=d[t]['velocity'],bbox=d[t]['bbox_xyxy']) for k,d in zip(ticks,data)]
+        hist=[dict(timestamp_ns=a.clock(k),position=d[t]['position'],velocity=d[t]['velocity'],heading_deg=d[t].get('heading_deg'),bbox=d[t]['bbox_xyxy']) for k,d in zip(ticks,data)]
         changes=[(a.clock(k),b) for k,b,c in zip(ticks[1:],seq[1:],seq) if b!=c]
         tracks[t]=dict(instance_id=data[0][t]['instance_id'],ground_truth_history=hist,visibility_sequence=seq,
             transitions=changes,valid_frame_indices=[j for j,d in enumerate(data) if d[t]['target_visible']],
@@ -382,20 +383,19 @@ def samples(a,u,cfg,out,stats):
                 visible_count=len(vis),
                 occupied_sectors=occupied_sectors,
                 blind_quadrants=blind_quadrants,
-                next_search_quadrant=next_quadrant,
+                next_search_quadrant=None,
                 discovery_events=dict(first_discovery_count=len(first),repeated_discovery_count=len(repeated)),
-                should_request_recognition=bool(first or repeated),
-                recommended_action='RECOGNITION_REQUEST' if (first or repeated) else 'CONTINUE_SEARCH',
+                should_request_recognition=None,recommended_action=None,
             )
             yield sample('role_specific','region_assessment',s_frames,label,s_answer)
             if ('time' in why or natural) and unseen:
                 blind_label=dict(label,first_discovery=[],repeated_discovery=[],quadrant_coverage=quad_cov,
-                    blind_regions=blind_quadrants,next_search_quadrant=next_quadrant)
+                    blind_regions=blind_quadrants,next_search_quadrant=None)
                 blind_answer=dict(
                     task='blind_region_assessment',
                     quadrant_coverage=quad_cov,
                     blind_quadrants=blind_quadrants,
-                    next_search_quadrant=next_quadrant,
+                    next_search_quadrant=None,
                     coverage_ratio=round(label['coverage_ratio'],4),
                 )
                 yield sample('role_specific','blind_region_assessment',s_frames,blind_label,blind_answer)
@@ -408,7 +408,7 @@ def samples(a,u,cfg,out,stats):
                     has_reacquisition_request=bool(reacq_msgs),
                     candidate_sectors=occupied_sectors,
                     distance_band=_distance_band(min(x['distance_m'] for x in vis.values())) if vis else 'none',
-                    dispatch_message='RECOGNITION_REQUEST' if (first or repeated or (reacq_msgs and vis)) else 'SEARCH_REGION_SUMMARY',
+                    dispatch_message=None,
                 )
                 yield sample('collaborative','candidate_discovery',s_frames,dict(label),cand_answer,
                     reason=['reacquisition_trigger' if reacq_msgs else 'discovery_trigger'])
@@ -416,7 +416,17 @@ def samples(a,u,cfg,out,stats):
             cam_w=int(a.cam[u,i]['width'])
             ordered_vis=sorted(vis.values(),key=lambda x:((x['bbox_xyxy'][0]+x['bbox_xyxy'][2])*0.5,x['distance_m']))
             objs=[recognition(x) for x in ordered_vis]
-            label=dict(vessel_category=[x['vessel_category'] for x in objs],bbox_source='supervision_only',target_pixel_area=[x['target_pixel_area'] for x in objs],
+            def evidence(x):
+                return a.reviews.observe(dict(x,mission_id=a.mid,usv_id=u,frame_id=i),a.scene['light'],
+                    'low' if 'low_luminance' in hard else 'unavailable',a.split)
+            for x,obj in zip(ordered_vis,objs):
+                obj.update(evidence(x))
+                obj.pop('instance_id',None)
+                obj.update(obj['approved_attributes'])
+                if obj['expected_response']!='classify':obj['sample_kind']='insufficient_evidence'
+            unseen_reviews=[evidence(x) for x in a.labels[u,i].values() if not x['target_visible']]
+            for obs in unseen_reviews:obs.pop('instance_id',None)
+            label=dict(unseen_observations=unseen_reviews,vessel_category=[x['vessel_category'] for x in objs],bbox_source='supervision_only',target_pixel_area=[x['target_pixel_area'] for x in objs],
                        instances=objs,context_frame_ref=f'{u}/RGB/frame_{i:06d}.png',candidate_source='full_frame',target_crop_ref=None,
                        sample_kind='context' if objs else 'empty_negative')
             if objs:
@@ -430,7 +440,7 @@ def samples(a,u,cfg,out,stats):
                         distance_band=_distance_band(obj['distance']),
                         visibility_state=obj['visibility_state'],
                         sample_kind=obj['sample_kind'],
-                        abstain=abstain,
+                        abstain=abstain,expected_response=obj['expected_response'],
                     ))
                 r_answer=dict(
                     task='vessel_classification',
@@ -438,7 +448,7 @@ def samples(a,u,cfg,out,stats):
                     detections=detections,
                     categories=sorted(d['vessel_category'] for d in detections if not d['abstain']),
                     has_insufficient_evidence=any(d['abstain'] for d in detections),
-                    should_request_tracking=any(not d['abstain'] for d in detections),
+                    should_request_tracking=None,
                 )
                 yield sample('role_specific','vessel_classification',[i],label,r_answer)
                 abstain_count=sum(1 for o in objs if o['sample_kind']=='insufficient_evidence')
@@ -465,7 +475,7 @@ def samples(a,u,cfg,out,stats):
                 neg_answer=dict(
                     task='hard_negative_rejection',
                     has_target=False,
-                    decision='reject_empty',
+                    decision='occluded' if any(x['expected_response']=='occluded' for x in unseen_reviews) else 'reject_empty',
                     categories=[],
                     should_request_tracking=False,
                 )
@@ -473,14 +483,13 @@ def samples(a,u,cfg,out,stats):
             req_msgs=[m for m in a.issue(u,[i],'candidate_verification')['received_messages']
                       if m['semantic_type'] in ('CANDIDATE_DISCOVERED','RECOGNITION_REQUEST')]
             if req_msgs:
-                confirmed_cats=sorted(o['vessel_category'] for o in objs if o['sample_kind']!='insufficient_evidence' and o['vessel_category']!='unknown')
                 ver_answer=dict(
                     task='candidate_verification',
                     incoming_request_types=sorted({m['semantic_type'] for m in req_msgs}),
-                    verified_target_count=len(confirmed_cats),
-                    verified_categories=confirmed_cats,
-                    verification_decision='TARGET_CONFIRMED' if confirmed_cats else 'TARGET_REJECTED',
-                    dispatch_message='TRACKING_REQUEST' if confirmed_cats else 'RECOGNITION_RESPONSE',
+                    verified_target_count=None,
+                    verified_categories=[],
+                    verification_decision='unavailable',
+                    dispatch_message=None,
                 )
                 yield sample('collaborative','candidate_verification',[i],dict(label),ver_answer,reason=['incoming_recognition_request'])
             for x,obj in zip(ordered_vis,objs):
@@ -548,7 +557,7 @@ def samples(a,u,cfg,out,stats):
                 tracked_objects=tracked_objects,
                 has_occlusion_event=has_occ,
                 has_target_loss=lost_count>0,
-                recommended_action='REACQUISITION_REQUEST' if lost_count>0 else 'TRACKING_UPDATE',
+                recommended_action=None,
             )
             yield sample('role_specific','motion_understanding',frames,labels,t_answer,reason=['continuous','event_window' if has else 'natural' if natural else 'fixed'])
             if has_occ:
@@ -568,17 +577,21 @@ def samples(a,u,cfg,out,stats):
                     task='cross_usv_handoff',
                     incoming_request_types=sorted({m['semantic_type'] for m in handoff_msgs}),
                     visible_at_end=len(vis),
-                    handoff_decision='HANDOFF_ACK' if len(vis)>0 else 'HANDOFF_FAILED',
-                    continuity_established=any(o['continuity_state'] in ('continuous','reacquired') for o in tracked_objects),
+                    handoff_decision='unavailable',
+                    continuity_established=None,
                 )
                 yield sample('collaborative','cross_usv_handoff',frames,dict(labels),ho_answer,reason=['incoming_handoff'])
 
 def build(dirs,out,cfg):
     archives=[Archive(p) for p in sorted(dirs)]
     check(len({a.mid for a in archives})==len(archives)>0,'duplicate missions')
-    for a in archives:inspect(a)
+    reviews=Review()
+    for a in archives:
+        inspect(a);a.reviews=reviews
     groups=register(archives,cfg)
     out.mkdir(parents=True,exist_ok=False)
+    from role14_events import audit
+    for a in archives:write(out/'MissionAudits'/(a.mid+'.json'),audit(a.p))
     write(out/'split_registry.json',groups);write(out/'build_config.json',cfg);write(out/'matrix.json',matrix())
     stats={};index=[];counts=Counter();task_counts=Counter();role_counts=Counter();ids=set()
     for a in archives:
@@ -626,7 +639,7 @@ def build(dirs,out,cfg):
                     pick.extend([x for x in ordered if x['role_id']==r and x['sample_type']==kind][:round(cfg['sample_budget']*ratio/3)])
         options[mode]=dict(ids=[x['sample_id'] for x in pick],distribution=dict(Counter(x['sample_type'] for x in pick)))
     write(out/'Dataset_Mixed/options.json',options)
-    report=dict(status='preview',schema='1.4',counts=dict(counts),role_counts=dict(role_counts),
+    report=dict(review_snapshot=sha(reviews.votes),review_rules=RULES,asset_registry_digest=sha(reviews.catalog),status='preview',schema='1.4',counts=dict(counts),role_counts=dict(role_counts),
          task_counts=dict(task_counts),mixed=len(index),missions=stats,groups=groups,
          natural=dict(Counter(x['sample_type'] for x in index)),policy_digest=sha(POLICY),model_results=None)
     from role14_port import export

@@ -1,0 +1,1148 @@
+{
+  "manual_only": true,
+  "similar": [
+    {
+      "pair": [
+        "library/boat-fishing-small",
+        "library/ship-cargo-a"
+      ],
+      "silhouette_iou": 0.8039
+    },
+    {
+      "pair": [
+        "library/boat-fishing-small",
+        "library/ship-cargo-b"
+      ],
+      "silhouette_iou": 0.8075
+    },
+    {
+      "pair": [
+        "library/boat-fishing-small",
+        "library/v12-proc-vehicle-ship-harbour-tug"
+      ],
+      "silhouette_iou": 0.7981
+    },
+    {
+      "pair": [
+        "library/boat-speed-b",
+        "library/boat-speed-g"
+      ],
+      "silhouette_iou": 0.8819
+    },
+    {
+      "pair": [
+        "library/boat-speed-b",
+        "library/boat-speed-j"
+      ],
+      "silhouette_iou": 0.8979
+    },
+    {
+      "pair": [
+        "library/boat-speed-b",
+        "library/boat-tow-a"
+      ],
+      "silhouette_iou": 0.8066
+    },
+    {
+      "pair": [
+        "library/boat-speed-b",
+        "library/boat-tug-b"
+      ],
+      "silhouette_iou": 0.8422
+    },
+    {
+      "pair": [
+        "library/boat-speed-b",
+        "library/ship-cargo-a"
+      ],
+      "silhouette_iou": 0.8442
+    },
+    {
+      "pair": [
+        "library/boat-speed-b",
+        "library/ship-cargo-b"
+      ],
+      "silhouette_iou": 0.8116
+    },
+    {
+      "pair": [
+        "library/boat-speed-b",
+        "library/ship-cargo-c"
+      ],
+      "silhouette_iou": 0.8307
+    },
+    {
+      "pair": [
+        "library/boat-speed-b",
+        "library/v12-container-ship"
+      ],
+      "silhouette_iou": 0.8068
+    },
+    {
+      "pair": [
+        "library/boat-speed-g",
+        "library/boat-speed-j"
+      ],
+      "silhouette_iou": 0.9266
+    },
+    {
+      "pair": [
+        "library/boat-speed-g",
+        "library/boat-tow-a"
+      ],
+      "silhouette_iou": 0.8025
+    },
+    {
+      "pair": [
+        "library/boat-speed-g",
+        "library/boat-tug-b"
+      ],
+      "silhouette_iou": 0.8627
+    },
+    {
+      "pair": [
+        "library/boat-speed-g",
+        "library/building-k"
+      ],
+      "silhouette_iou": 0.7848
+    },
+    {
+      "pair": [
+        "library/boat-speed-g",
+        "library/cargo-container-a"
+      ],
+      "silhouette_iou": 0.7818
+    },
+    {
+      "pair": [
+        "library/boat-speed-g",
+        "library/detail-tank-large"
+      ],
+      "silhouette_iou": 0.7831
+    },
+    {
+      "pair": [
+        "library/boat-speed-g",
+        "library/rock_largeC"
+      ],
+      "silhouette_iou": 0.7993
+    },
+    {
+      "pair": [
+        "library/boat-speed-g",
+        "library/rock_largeF"
+      ],
+      "silhouette_iou": 0.8031
+    },
+    {
+      "pair": [
+        "library/boat-speed-g",
+        "library/ship-cargo-a"
+      ],
+      "silhouette_iou": 0.8067
+    },
+    {
+      "pair": [
+        "library/boat-speed-g",
+        "library/ship-cargo-b"
+      ],
+      "silhouette_iou": 0.7806
+    },
+    {
+      "pair": [
+        "library/boat-speed-g",
+        "library/ship-cargo-c"
+      ],
+      "silhouette_iou": 0.8131
+    },
+    {
+      "pair": [
+        "library/boat-speed-g",
+        "library/shipping-container-b"
+      ],
+      "silhouette_iou": 0.8034
+    },
+    {
+      "pair": [
+        "library/boat-speed-g",
+        "library/v12-container-ship"
+      ],
+      "silhouette_iou": 0.8083
+    },
+    {
+      "pair": [
+        "library/boat-speed-j",
+        "library/boat-tow-a"
+      ],
+      "silhouette_iou": 0.7968
+    },
+    {
+      "pair": [
+        "library/boat-speed-j",
+        "library/boat-tug-b"
+      ],
+      "silhouette_iou": 0.854
+    },
+    {
+      "pair": [
+        "library/boat-speed-j",
+        "library/building-k"
+      ],
+      "silhouette_iou": 0.7835
+    },
+    {
+      "pair": [
+        "library/boat-speed-j",
+        "library/cargo-container-a"
+      ],
+      "silhouette_iou": 0.7806
+    },
+    {
+      "pair": [
+        "library/boat-speed-j",
+        "library/cliff_blockSlope_stone"
+      ],
+      "silhouette_iou": 0.7811
+    },
+    {
+      "pair": [
+        "library/boat-speed-j",
+        "library/rock_largeF"
+      ],
+      "silhouette_iou": 0.787
+    },
+    {
+      "pair": [
+        "library/boat-speed-j",
+        "library/ship-cargo-a"
+      ],
+      "silhouette_iou": 0.8465
+    },
+    {
+      "pair": [
+        "library/boat-speed-j",
+        "library/ship-cargo-b"
+      ],
+      "silhouette_iou": 0.8172
+    },
+    {
+      "pair": [
+        "library/boat-speed-j",
+        "library/ship-cargo-c"
+      ],
+      "silhouette_iou": 0.8564
+    },
+    {
+      "pair": [
+        "library/boat-speed-j",
+        "library/shipping-container-b"
+      ],
+      "silhouette_iou": 0.7937
+    },
+    {
+      "pair": [
+        "library/boat-speed-j",
+        "library/v12-container-ship"
+      ],
+      "silhouette_iou": 0.823
+    },
+    {
+      "pair": [
+        "library/boat-tow-a",
+        "library/boat-tug-b"
+      ],
+      "silhouette_iou": 0.8521
+    },
+    {
+      "pair": [
+        "library/boat-tow-a",
+        "library/cargo-pile-a"
+      ],
+      "silhouette_iou": 0.7961
+    },
+    {
+      "pair": [
+        "library/boat-tow-a",
+        "library/cargo-pile-b"
+      ],
+      "silhouette_iou": 0.7839
+    },
+    {
+      "pair": [
+        "library/boat-tow-a",
+        "library/ship-cargo-a"
+      ],
+      "silhouette_iou": 0.8123
+    },
+    {
+      "pair": [
+        "library/boat-tow-a",
+        "library/ship-cargo-b"
+      ],
+      "silhouette_iou": 0.822
+    },
+    {
+      "pair": [
+        "library/boat-tow-a",
+        "library/ship-cargo-c"
+      ],
+      "silhouette_iou": 0.8241
+    },
+    {
+      "pair": [
+        "library/boat-tow-a",
+        "library/ship-ocean-liner"
+      ],
+      "silhouette_iou": 0.7852
+    },
+    {
+      "pair": [
+        "library/boat-tug-b",
+        "library/product-tanker"
+      ],
+      "silhouette_iou": 0.7977
+    },
+    {
+      "pair": [
+        "library/boat-tug-b",
+        "library/ship-cargo-a"
+      ],
+      "silhouette_iou": 0.8419
+    },
+    {
+      "pair": [
+        "library/boat-tug-b",
+        "library/ship-cargo-b"
+      ],
+      "silhouette_iou": 0.8358
+    },
+    {
+      "pair": [
+        "library/boat-tug-b",
+        "library/ship-cargo-c"
+      ],
+      "silhouette_iou": 0.8095
+    },
+    {
+      "pair": [
+        "library/boat-tug-b",
+        "library/v12-container-ship"
+      ],
+      "silhouette_iou": 0.7996
+    },
+    {
+      "pair": [
+        "library/building-k",
+        "library/cargo-container-a"
+      ],
+      "silhouette_iou": 0.9017
+    },
+    {
+      "pair": [
+        "library/building-k",
+        "library/detail-tank-large"
+      ],
+      "silhouette_iou": 0.8021
+    },
+    {
+      "pair": [
+        "library/building-k",
+        "library/rock_largeE"
+      ],
+      "silhouette_iou": 0.7803
+    },
+    {
+      "pair": [
+        "library/building-k",
+        "library/shipping-container-b"
+      ],
+      "silhouette_iou": 0.8817
+    },
+    {
+      "pair": [
+        "library/building-k",
+        "library/v12-container-ship"
+      ],
+      "silhouette_iou": 0.786
+    },
+    {
+      "pair": [
+        "library/building-k",
+        "library/v12-proc-preview-bridge-arch"
+      ],
+      "silhouette_iou": 0.7933
+    },
+    {
+      "pair": [
+        "library/cargo-container-a",
+        "library/cliff_blockSlope_stone"
+      ],
+      "silhouette_iou": 0.7943
+    },
+    {
+      "pair": [
+        "library/cargo-container-a",
+        "library/detail-tank-large"
+      ],
+      "silhouette_iou": 0.8099
+    },
+    {
+      "pair": [
+        "library/cargo-container-a",
+        "library/platform_beach"
+      ],
+      "silhouette_iou": 0.7999
+    },
+    {
+      "pair": [
+        "library/cargo-container-a",
+        "library/platform_grass"
+      ],
+      "silhouette_iou": 0.8077
+    },
+    {
+      "pair": [
+        "library/cargo-container-a",
+        "library/platform_stone"
+      ],
+      "silhouette_iou": 0.7999
+    },
+    {
+      "pair": [
+        "library/cargo-container-a",
+        "library/rock_largeA"
+      ],
+      "silhouette_iou": 0.8149
+    },
+    {
+      "pair": [
+        "library/cargo-container-a",
+        "library/rock_largeC"
+      ],
+      "silhouette_iou": 0.8057
+    },
+    {
+      "pair": [
+        "library/cargo-container-a",
+        "library/rock_largeE"
+      ],
+      "silhouette_iou": 0.8283
+    },
+    {
+      "pair": [
+        "library/cargo-container-a",
+        "library/rock_largeF"
+      ],
+      "silhouette_iou": 0.7884
+    },
+    {
+      "pair": [
+        "library/cargo-container-a",
+        "library/shipping-container-b"
+      ],
+      "silhouette_iou": 0.9538
+    },
+    {
+      "pair": [
+        "library/cargo-container-a",
+        "library/v12-proc-preview-bridge-arch"
+      ],
+      "silhouette_iou": 0.8362
+    },
+    {
+      "pair": [
+        "library/cargo-pile-a",
+        "library/cargo-pile-b"
+      ],
+      "silhouette_iou": 0.8447
+    },
+    {
+      "pair": [
+        "library/cargo-pile-a",
+        "library/chimney-large"
+      ],
+      "silhouette_iou": 0.8209
+    },
+    {
+      "pair": [
+        "library/cargo-pile-a",
+        "library/detail-tank-large"
+      ],
+      "silhouette_iou": 0.7867
+    },
+    {
+      "pair": [
+        "library/cargo-pile-a",
+        "library/platform_beach"
+      ],
+      "silhouette_iou": 0.8426
+    },
+    {
+      "pair": [
+        "library/cargo-pile-a",
+        "library/platform_grass"
+      ],
+      "silhouette_iou": 0.837
+    },
+    {
+      "pair": [
+        "library/cargo-pile-a",
+        "library/platform_stone"
+      ],
+      "silhouette_iou": 0.8426
+    },
+    {
+      "pair": [
+        "library/cargo-pile-a",
+        "library/rock_largeC"
+      ],
+      "silhouette_iou": 0.8014
+    },
+    {
+      "pair": [
+        "library/cargo-pile-a",
+        "library/rock_largeF"
+      ],
+      "silhouette_iou": 0.817
+    },
+    {
+      "pair": [
+        "library/cargo-pile-a",
+        "library/ship-ocean-liner"
+      ],
+      "silhouette_iou": 0.7854
+    },
+    {
+      "pair": [
+        "library/cargo-pile-b",
+        "library/chimney-large"
+      ],
+      "silhouette_iou": 0.8104
+    },
+    {
+      "pair": [
+        "library/cargo-pile-b",
+        "library/detail-tank-large"
+      ],
+      "silhouette_iou": 0.8002
+    },
+    {
+      "pair": [
+        "library/cargo-pile-b",
+        "library/platform_beach"
+      ],
+      "silhouette_iou": 0.8049
+    },
+    {
+      "pair": [
+        "library/cargo-pile-b",
+        "library/platform_grass"
+      ],
+      "silhouette_iou": 0.801
+    },
+    {
+      "pair": [
+        "library/cargo-pile-b",
+        "library/platform_stone"
+      ],
+      "silhouette_iou": 0.8049
+    },
+    {
+      "pair": [
+        "library/cargo-pile-b",
+        "library/ship-ocean-liner"
+      ],
+      "silhouette_iou": 0.808
+    },
+    {
+      "pair": [
+        "library/cargo-pile-b",
+        "library/v12-container-ship"
+      ],
+      "silhouette_iou": 0.7808
+    },
+    {
+      "pair": [
+        "library/chimney-large",
+        "library/detail-tank-large"
+      ],
+      "silhouette_iou": 0.8058
+    },
+    {
+      "pair": [
+        "library/chimney-large",
+        "library/platform_beach"
+      ],
+      "silhouette_iou": 0.8623
+    },
+    {
+      "pair": [
+        "library/chimney-large",
+        "library/platform_grass"
+      ],
+      "silhouette_iou": 0.8537
+    },
+    {
+      "pair": [
+        "library/chimney-large",
+        "library/platform_stone"
+      ],
+      "silhouette_iou": 0.8623
+    },
+    {
+      "pair": [
+        "library/chimney-large",
+        "library/rock_largeA"
+      ],
+      "silhouette_iou": 0.8007
+    },
+    {
+      "pair": [
+        "library/chimney-large",
+        "library/rock_largeC"
+      ],
+      "silhouette_iou": 0.8408
+    },
+    {
+      "pair": [
+        "library/chimney-large",
+        "library/rock_largeE"
+      ],
+      "silhouette_iou": 0.8274
+    },
+    {
+      "pair": [
+        "library/chimney-large",
+        "library/rock_largeF"
+      ],
+      "silhouette_iou": 0.8509
+    },
+    {
+      "pair": [
+        "library/chimney-large",
+        "library/shipping-container-b"
+      ],
+      "silhouette_iou": 0.7946
+    },
+    {
+      "pair": [
+        "library/cliff_blockSlope_stone",
+        "library/product-tanker"
+      ],
+      "silhouette_iou": 0.7989
+    },
+    {
+      "pair": [
+        "library/cliff_blockSlope_stone",
+        "library/shipping-container-b"
+      ],
+      "silhouette_iou": 0.782
+    },
+    {
+      "pair": [
+        "library/detail-tank-large",
+        "library/platform_beach"
+      ],
+      "silhouette_iou": 0.8026
+    },
+    {
+      "pair": [
+        "library/detail-tank-large",
+        "library/platform_grass"
+      ],
+      "silhouette_iou": 0.8055
+    },
+    {
+      "pair": [
+        "library/detail-tank-large",
+        "library/platform_stone"
+      ],
+      "silhouette_iou": 0.8026
+    },
+    {
+      "pair": [
+        "library/detail-tank-large",
+        "library/rock_largeA"
+      ],
+      "silhouette_iou": 0.8101
+    },
+    {
+      "pair": [
+        "library/detail-tank-large",
+        "library/rock_largeC"
+      ],
+      "silhouette_iou": 0.8239
+    },
+    {
+      "pair": [
+        "library/detail-tank-large",
+        "library/rock_largeE"
+      ],
+      "silhouette_iou": 0.8331
+    },
+    {
+      "pair": [
+        "library/detail-tank-large",
+        "library/rock_largeF"
+      ],
+      "silhouette_iou": 0.8164
+    },
+    {
+      "pair": [
+        "library/detail-tank-large",
+        "library/ship-ocean-liner"
+      ],
+      "silhouette_iou": 0.8027
+    },
+    {
+      "pair": [
+        "library/detail-tank-large",
+        "library/shipping-container-b"
+      ],
+      "silhouette_iou": 0.8172
+    },
+    {
+      "pair": [
+        "library/detail-tank-large",
+        "library/v12-container-ship"
+      ],
+      "silhouette_iou": 0.8019
+    },
+    {
+      "pair": [
+        "library/platform_beach",
+        "library/platform_grass"
+      ],
+      "silhouette_iou": 0.9855
+    },
+    {
+      "pair": [
+        "library/platform_beach",
+        "library/platform_stone"
+      ],
+      "silhouette_iou": 1.0
+    },
+    {
+      "pair": [
+        "library/platform_beach",
+        "library/rock_largeA"
+      ],
+      "silhouette_iou": 0.8095
+    },
+    {
+      "pair": [
+        "library/platform_beach",
+        "library/rock_largeC"
+      ],
+      "silhouette_iou": 0.8369
+    },
+    {
+      "pair": [
+        "library/platform_beach",
+        "library/rock_largeE"
+      ],
+      "silhouette_iou": 0.8427
+    },
+    {
+      "pair": [
+        "library/platform_beach",
+        "library/rock_largeF"
+      ],
+      "silhouette_iou": 0.851
+    },
+    {
+      "pair": [
+        "library/platform_beach",
+        "library/shipping-container-b"
+      ],
+      "silhouette_iou": 0.8222
+    },
+    {
+      "pair": [
+        "library/platform_grass",
+        "library/platform_stone"
+      ],
+      "silhouette_iou": 0.9855
+    },
+    {
+      "pair": [
+        "library/platform_grass",
+        "library/rock_largeA"
+      ],
+      "silhouette_iou": 0.8116
+    },
+    {
+      "pair": [
+        "library/platform_grass",
+        "library/rock_largeC"
+      ],
+      "silhouette_iou": 0.839
+    },
+    {
+      "pair": [
+        "library/platform_grass",
+        "library/rock_largeE"
+      ],
+      "silhouette_iou": 0.8509
+    },
+    {
+      "pair": [
+        "library/platform_grass",
+        "library/rock_largeF"
+      ],
+      "silhouette_iou": 0.8489
+    },
+    {
+      "pair": [
+        "library/platform_grass",
+        "library/shipping-container-b"
+      ],
+      "silhouette_iou": 0.8303
+    },
+    {
+      "pair": [
+        "library/platform_stone",
+        "library/rock_largeA"
+      ],
+      "silhouette_iou": 0.8095
+    },
+    {
+      "pair": [
+        "library/platform_stone",
+        "library/rock_largeC"
+      ],
+      "silhouette_iou": 0.8369
+    },
+    {
+      "pair": [
+        "library/platform_stone",
+        "library/rock_largeE"
+      ],
+      "silhouette_iou": 0.8427
+    },
+    {
+      "pair": [
+        "library/platform_stone",
+        "library/rock_largeF"
+      ],
+      "silhouette_iou": 0.851
+    },
+    {
+      "pair": [
+        "library/platform_stone",
+        "library/shipping-container-b"
+      ],
+      "silhouette_iou": 0.8222
+    },
+    {
+      "pair": [
+        "library/product-tanker",
+        "library/ship-cargo-a"
+      ],
+      "silhouette_iou": 0.8025
+    },
+    {
+      "pair": [
+        "library/product-tanker",
+        "library/ship-cargo-b"
+      ],
+      "silhouette_iou": 0.8073
+    },
+    {
+      "pair": [
+        "library/product-tanker",
+        "library/ship-ocean-liner"
+      ],
+      "silhouette_iou": 0.783
+    },
+    {
+      "pair": [
+        "library/product-tanker",
+        "library/v12-container-ship"
+      ],
+      "silhouette_iou": 0.8772
+    },
+    {
+      "pair": [
+        "library/product-tanker",
+        "library/v12-proc-vehicle-ship-harbour-tug"
+      ],
+      "silhouette_iou": 0.79
+    },
+    {
+      "pair": [
+        "library/rock_largeA",
+        "library/rock_largeC"
+      ],
+      "silhouette_iou": 0.8659
+    },
+    {
+      "pair": [
+        "library/rock_largeA",
+        "library/rock_largeE"
+      ],
+      "silhouette_iou": 0.8645
+    },
+    {
+      "pair": [
+        "library/rock_largeA",
+        "library/rock_largeF"
+      ],
+      "silhouette_iou": 0.839
+    },
+    {
+      "pair": [
+        "library/rock_largeA",
+        "library/shipping-container-b"
+      ],
+      "silhouette_iou": 0.8302
+    },
+    {
+      "pair": [
+        "library/rock_largeC",
+        "library/rock_largeE"
+      ],
+      "silhouette_iou": 0.9138
+    },
+    {
+      "pair": [
+        "library/rock_largeC",
+        "library/rock_largeF"
+      ],
+      "silhouette_iou": 0.9246
+    },
+    {
+      "pair": [
+        "library/rock_largeC",
+        "library/shipping-container-b"
+      ],
+      "silhouette_iou": 0.8288
+    },
+    {
+      "pair": [
+        "library/rock_largeE",
+        "library/rock_largeF"
+      ],
+      "silhouette_iou": 0.9358
+    },
+    {
+      "pair": [
+        "library/rock_largeE",
+        "library/shipping-container-b"
+      ],
+      "silhouette_iou": 0.8497
+    },
+    {
+      "pair": [
+        "library/rock_largeF",
+        "library/shipping-container-b"
+      ],
+      "silhouette_iou": 0.8127
+    },
+    {
+      "pair": [
+        "library/ship-cargo-a",
+        "library/ship-cargo-b"
+      ],
+      "silhouette_iou": 0.9262
+    },
+    {
+      "pair": [
+        "library/ship-cargo-a",
+        "library/ship-cargo-c"
+      ],
+      "silhouette_iou": 0.8783
+    },
+    {
+      "pair": [
+        "library/ship-cargo-a",
+        "library/ship-ocean-liner"
+      ],
+      "silhouette_iou": 0.782
+    },
+    {
+      "pair": [
+        "library/ship-cargo-a",
+        "library/v12-container-ship"
+      ],
+      "silhouette_iou": 0.824
+    },
+    {
+      "pair": [
+        "library/ship-cargo-b",
+        "library/ship-cargo-c"
+      ],
+      "silhouette_iou": 0.8813
+    },
+    {
+      "pair": [
+        "library/ship-cargo-b",
+        "library/ship-ocean-liner"
+      ],
+      "silhouette_iou": 0.7928
+    },
+    {
+      "pair": [
+        "library/ship-cargo-b",
+        "library/v12-container-ship"
+      ],
+      "silhouette_iou": 0.822
+    },
+    {
+      "pair": [
+        "library/ship-cargo-b",
+        "library/v12-proc-vehicle-ship-harbour-tug"
+      ],
+      "silhouette_iou": 0.7977
+    },
+    {
+      "pair": [
+        "library/ship-cargo-c",
+        "library/ship-ocean-liner"
+      ],
+      "silhouette_iou": 0.795
+    },
+    {
+      "pair": [
+        "library/ship-cargo-c",
+        "library/v12-container-ship"
+      ],
+      "silhouette_iou": 0.7914
+    },
+    {
+      "pair": [
+        "library/ship-ocean-liner",
+        "library/v12-container-ship"
+      ],
+      "silhouette_iou": 0.8294
+    },
+    {
+      "pair": [
+        "library/shipping-container-b",
+        "library/v12-proc-preview-bridge-arch"
+      ],
+      "silhouette_iou": 0.8066
+    },
+    {
+      "pair": [
+        "library/v12-container-ship",
+        "library/v12-fishing-trawler"
+      ],
+      "silhouette_iou": 0.7872
+    },
+    {
+      "pair": [
+        "library/v12-container-ship",
+        "library/v12-proc-vehicle-ship-harbour-tug"
+      ],
+      "silhouette_iou": 0.8113
+    },
+    {
+      "pair": [
+        "library/v12-fishing-trawler",
+        "library/v12-proc-vehicle-ship-harbour-tug"
+      ],
+      "silhouette_iou": 0.7824
+    }
+  ],
+  "aliases": {
+    "library/boat-fishing-small": [
+      "FishingBoat",
+      "fishing_boat"
+    ],
+    "library/boat-speed-g": [
+      "PatrolBoat",
+      "patrol_boat"
+    ],
+    "library/boat-speed-j": [
+      "SpeedBoat",
+      "speedboat"
+    ],
+    "library/boat-tug-b": [
+      "WorkBoat",
+      "work_boat"
+    ],
+    "library/cargo-container-a": [
+      "DriftingContainer",
+      "floating_container"
+    ],
+    "library/log_large": [
+      "DriftingTimber",
+      "driftwood"
+    ],
+    "library/product-tanker": [
+      "OilTanker",
+      "oil_tanker"
+    ],
+    "library/ship-cargo-a": [
+      "ContainerShip",
+      "container_ship"
+    ],
+    "library/ship-cargo-c": [
+      "MerchantShip",
+      "merchant_ship"
+    ]
+  },
+  "potential_semantic_conflict": [],
+  "role_vs_appearance": {
+    "PatrolBoat": "motorboat",
+    "WorkBoat": "tugboat",
+    "BulkCargo": "cargo_hold_proxy",
+    "WaterTaxi": "hydrofoil_ferry",
+    "Rescue": "rigid_inflatable",
+    "HarborService": "towboat",
+    "CrewTransfer": "motor_launch"
+  },
+  "proxy_review": [
+    "DriftingWaste",
+    "BulkCargo"
+  ],
+  "fixed_palette_risk": [
+    "ContainerShip",
+    "MerchantShip",
+    "OilTanker",
+    "FishingBoat",
+    "SpeedBoat",
+    "PatrolBoat",
+    "WorkBoat",
+    "DriftingContainer",
+    "DriftingTimber",
+    "RowBoat",
+    "LargeContainer",
+    "BulkCargo",
+    "Trawler",
+    "Tug",
+    "WaterTaxi",
+    "Rescue",
+    "Passenger",
+    "Yacht",
+    "HarborService",
+    "CrewTransfer",
+    "library/building-f",
+    "library/building-k",
+    "library/buoy-flag",
+    "library/buoy",
+    "library/cargo-pile-a",
+    "library/cargo-pile-b",
+    "library/chimney-large",
+    "library/cliff_blockSlope_stone",
+    "library/detail-tank-large",
+    "library/platform_beach",
+    "library/platform_grass",
+    "library/platform_stone",
+    "library/rock_largeA",
+    "library/rock_largeC",
+    "library/rock_largeE",
+    "library/rock_largeF",
+    "library/shipping-container-b",
+    "library/tree_palmBend",
+    "library/tree_palmDetailedTall",
+    "library/v12-harbour-crane",
+    "library/v12-lighthouse",
+    "library/v12-proc-building-industry-offshore-platform",
+    "library/v12-proc-preview-bridge-arch",
+    "library/v12-proc-preview-bridge-truss",
+    "library/v12-proc-prop-port-crane",
+    "library/windmill"
+  ]
+}
