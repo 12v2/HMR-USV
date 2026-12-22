@@ -1,0 +1,32 @@
+{
+  "sequence_id": "S02-PORT-01",
+  "scenario_id": "S02",
+  "sensor_id": "gps",
+  "simulation_hz": 50,
+  "records": [
+    {
+      "usv_id": "USV_01",
+      "simulation_tick": 2750,
+      "elapsed_s": 55.0,
+      "frame_id": 276,
+      "source": "SIM_GPS",
+      "altitude_wgs84_m": 3.1715
+    },
+    {
+      "usv_id": "USV_02",
+      "simulation_tick": 2750,
+      "elapsed_s": 55.0,
+      "frame_id": 276,
+      "source": "SIM_GPS",
+      "altitude_wgs84_m": 1.4274
+    },
+    {
+      "usv_id": "USV_03",
+      "simulation_tick": 2750,
+      "elapsed_s": 55.0,
+      "frame_id": 276,
+      "source": "SIM_GPS",
+      "altitude_wgs84_m": 2.8241
+    }
+  ]
+}

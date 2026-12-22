@@ -1,0 +1,59 @@
+{
+  "sequence_id": "S02-PORT-01",
+  "scenario_id": "S02",
+  "sensor_id": "imu",
+  "simulation_hz": 50,
+  "records": [
+    {
+      "usv_id": "USV_01",
+      "simulation_tick": 2750,
+      "elapsed_s": 55.0,
+      "frame_id": 1376,
+      "source": "SIM_IMU",
+      "qx": 0.007863288,
+      "qy": -0.07299762,
+      "qz": 0.0180801712,
+      "qw": 0.997137249,
+      "gyro_body_x_rad_s": -0.01916483,
+      "gyro_body_y_rad_s": 0.243274853,
+      "gyro_body_z_rad_s": -0.0111045288,
+      "linear_accel_body_x_m_s2": 0.573185146,
+      "linear_accel_body_y_m_s2": -0.213235632,
+      "linear_accel_body_z_m_s2": -0.7361615
+    },
+    {
+      "usv_id": "USV_02",
+      "simulation_tick": 2750,
+      "elapsed_s": 55.0,
+      "frame_id": 1376,
+      "source": "SIM_IMU",
+      "qx": 0.00160426379,
+      "qy": -0.0800245255,
+      "qz": -0.006447587,
+      "qw": 0.9967708,
+      "gyro_body_x_rad_s": 0.0261451043,
+      "gyro_body_y_rad_s": 0.0244817641,
+      "gyro_body_z_rad_s": 0.03984264,
+      "linear_accel_body_x_m_s2": 0.0198488347,
+      "linear_accel_body_y_m_s2": 0.0503509827,
+      "linear_accel_body_z_m_s2": -0.008786032
+    },
+    {
+      "usv_id": "USV_03",
+      "simulation_tick": 2750,
+      "elapsed_s": 55.0,
+      "frame_id": 2751,
+      "source": "SIM_IMU",
+      "qx": -0.0151213454,
+      "qy": 0.1367005,
+      "qz": -0.0186475422,
+      "qw": 0.990321457,
+      "gyro_body_x_rad_s": 0.0225612856,
+      "gyro_body_y_rad_s": 0.0176902637,
+      "gyro_body_z_rad_s": -0.0337990746,
+      "linear_accel_body_x_m_s2": -0.0112591684,
+      "linear_accel_body_y_m_s2": 0.2839462,
+      "linear_accel_body_z_m_s2": 0.0412709825
+    }
+  ]
+}

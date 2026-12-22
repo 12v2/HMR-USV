@@ -4,6 +4,14 @@
 
 HMR-USV 是基于 Unity 的三艇海事仿真与科研数据采集工程。当前工作流以 Role14、E3-C 港口采集与单航次复核为主，包含 MainOcean、海事场景配置、船艇与港口资源、运动控制、传感器、真值记录和离线数据整理工具。
 
+## [采集样例 · 三艘无人艇如何记录同一艘船](Docs/Samples/S02/README.md)
+
+S02 商业港口，第 55 秒。下图从左到右依次为搜索艇、识别艇和跟踪艇的原始画面。点击标题查看对应的实例掩膜、连续帧、传感器记录、任务消息与航迹对照。
+
+| 环境搜索 · 2 Hz | 目标识别 · 1 Hz | 连续跟踪 · 5 Hz |
+|:---:|:---:|:---:|
+| ![搜索艇](Docs/Samples/S02/rgb/USV_01_frame_000111.png) | ![识别艇](Docs/Samples/S02/rgb/USV_02_frame_000056.png) | ![跟踪艇](Docs/Samples/S02/rgb/USV_03_frame_000276.png) |
+
 ## 常用入口
 
 打开 [MainOcean](Assets/Scenes/MainOcean.unity)，先检查 [数据路径](Configs/storage.json)。采集和离线审核可以分别运行。

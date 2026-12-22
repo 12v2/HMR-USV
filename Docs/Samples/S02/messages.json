@@ -1,0 +1,183 @@
+{
+  "sequence_id": "S02-PORT-01",
+  "scenario_id": "S02",
+  "sensor_id": "p2p",
+  "simulation_hz": 50,
+  "records": [
+    {
+      "sender": "USV_01",
+      "recipient": "USV_02",
+      "message_type": "CANDIDATE_DISCOVERED",
+      "send_tick": 290,
+      "arrival_tick": 296
+    },
+    {
+      "sender": "USV_01",
+      "recipient": "USV_02",
+      "message_type": "RECOGNITION_REQUEST",
+      "send_tick": 290,
+      "arrival_tick": 298
+    },
+    {
+      "sender": "USV_02",
+      "recipient": "USV_01",
+      "message_type": "RECOGNITION_RESPONSE",
+      "send_tick": 560,
+      "arrival_tick": 566
+    },
+    {
+      "sender": "USV_02",
+      "recipient": "USV_03",
+      "message_type": "HANDOFF_REQUEST",
+      "send_tick": 560,
+      "arrival_tick": 569
+    },
+    {
+      "sender": "USV_02",
+      "recipient": "USV_03",
+      "message_type": "TRACKING_REQUEST",
+      "send_tick": 560,
+      "arrival_tick": 571
+    },
+    {
+      "sender": "USV_03",
+      "recipient": "USV_02",
+      "message_type": "HANDOFF_ACK",
+      "send_tick": 590,
+      "arrival_tick": 597
+    },
+    {
+      "sender": "USV_01",
+      "recipient": "USV_02",
+      "message_type": "CANDIDATE_DISCOVERED",
+      "send_tick": 670,
+      "arrival_tick": 677
+    },
+    {
+      "sender": "USV_01",
+      "recipient": "USV_02",
+      "message_type": "RECOGNITION_REQUEST",
+      "send_tick": 670,
+      "arrival_tick": 677
+    },
+    {
+      "sender": "USV_02",
+      "recipient": "USV_01",
+      "message_type": "RECOGNITION_RESPONSE",
+      "send_tick": 990,
+      "arrival_tick": 997
+    },
+    {
+      "sender": "USV_02",
+      "recipient": "USV_03",
+      "message_type": "HANDOFF_REQUEST",
+      "send_tick": 990,
+      "arrival_tick": 998
+    },
+    {
+      "sender": "USV_02",
+      "recipient": "USV_03",
+      "message_type": "TRACKING_REQUEST",
+      "send_tick": 990,
+      "arrival_tick": 1000
+    },
+    {
+      "sender": "USV_01",
+      "recipient": "USV_02",
+      "message_type": "CANDIDATE_DISCOVERED",
+      "send_tick": 1050,
+      "arrival_tick": 1056
+    },
+    {
+      "sender": "USV_01",
+      "recipient": "USV_02",
+      "message_type": "RECOGNITION_REQUEST",
+      "send_tick": 1050,
+      "arrival_tick": 1060
+    },
+    {
+      "sender": "USV_03",
+      "recipient": "USV_02",
+      "message_type": "HANDOFF_ACK",
+      "send_tick": 1070,
+      "arrival_tick": 1076
+    },
+    {
+      "sender": "USV_02",
+      "recipient": "USV_01",
+      "message_type": "RECOGNITION_RESPONSE",
+      "send_tick": 1340,
+      "arrival_tick": 1346
+    },
+    {
+      "sender": "USV_02",
+      "recipient": "USV_03",
+      "message_type": "HANDOFF_REQUEST",
+      "send_tick": 1340,
+      "arrival_tick": 1349
+    },
+    {
+      "sender": "USV_02",
+      "recipient": "USV_03",
+      "message_type": "TRACKING_REQUEST",
+      "send_tick": 1340,
+      "arrival_tick": 1350
+    },
+    {
+      "sender": "USV_03",
+      "recipient": "USV_02",
+      "message_type": "HANDOFF_ACK",
+      "send_tick": 1430,
+      "arrival_tick": 1436
+    },
+    {
+      "sender": "USV_01",
+      "recipient": "USV_02",
+      "message_type": "CANDIDATE_DISCOVERED",
+      "send_tick": 1840,
+      "arrival_tick": 1847
+    },
+    {
+      "sender": "USV_01",
+      "recipient": "USV_02",
+      "message_type": "RECOGNITION_REQUEST",
+      "send_tick": 1840,
+      "arrival_tick": 1848
+    },
+    {
+      "sender": "USV_01",
+      "recipient": "USV_02",
+      "message_type": "CANDIDATE_DISCOVERED",
+      "send_tick": 2220,
+      "arrival_tick": 2226
+    },
+    {
+      "sender": "USV_01",
+      "recipient": "USV_02",
+      "message_type": "RECOGNITION_REQUEST",
+      "send_tick": 2220,
+      "arrival_tick": 2229
+    },
+    {
+      "sender": "USV_02",
+      "recipient": "USV_01",
+      "message_type": "RECOGNITION_RESPONSE",
+      "send_tick": 2300,
+      "arrival_tick": 2307
+    },
+    {
+      "sender": "USV_01",
+      "recipient": "USV_02",
+      "message_type": "CANDIDATE_DISCOVERED",
+      "send_tick": 2600,
+      "arrival_tick": 2607
+    },
+    {
+      "sender": "USV_01",
+      "recipient": "USV_02",
+      "message_type": "RECOGNITION_REQUEST",
+      "send_tick": 2600,
+      "arrival_tick": 2610
+    }
+  ]
+}

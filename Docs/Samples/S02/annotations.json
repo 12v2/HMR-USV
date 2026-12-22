@@ -1,0 +1,226 @@
+{
+  "sequence_id": "S02-PORT-01",
+  "scenario_id": "S02",
+  "sensor_id": "rgb",
+  "simulation_hz": 50,
+  "scope": "annotation_only",
+  "records": [
+    {
+      "usv_id": "USV_01",
+      "role_id": "environment_search",
+      "frame_id": 111,
+      "simulation_tick": 2750,
+      "target_id": "DYN_03",
+      "visual_class": "container_vessel",
+      "source": "unity_geometry",
+      "scope": "annotation_only",
+      "target_visible": true,
+      "bbox_xyxy": [
+        546,
+        185,
+        856,
+        258
+      ],
+      "truncated": false,
+      "visible_pixels": 11580,
+      "projected_pixels": 15951,
+      "visible_ratio": 0.7259733080863953,
+      "distance_m": 47.50956344604492,
+      "aspect_deg": 135.64144897460938,
+      "elapsed_s": 55.0,
+      "vertical_fov_deg": 75.0,
+      "resolution_px": [
+        960,
+        540
+      ],
+      "image_ref": "rgb/USV_01_frame_000111.png",
+      "mask_ref": "masks/USV_01_000111_DYN_03.png"
+    },
+    {
+      "usv_id": "USV_02",
+      "role_id": "target_recognition",
+      "frame_id": 56,
+      "simulation_tick": 2750,
+      "target_id": "DYN_03",
+      "visual_class": "container_vessel",
+      "source": "unity_geometry",
+      "scope": "annotation_only",
+      "target_visible": true,
+      "bbox_xyxy": [
+        564,
+        441,
+        1327,
+        618
+      ],
+      "truncated": false,
+      "visible_pixels": 62447,
+      "projected_pixels": 87853,
+      "visible_ratio": 0.7108123898506165,
+      "distance_m": 50.132442474365234,
+      "aspect_deg": 108.47445678710938,
+      "elapsed_s": 55.0,
+      "vertical_fov_deg": 56.0,
+      "resolution_px": [
+        1920,
+        1080
+      ],
+      "image_ref": "rgb/USV_02_frame_000056.png",
+      "mask_ref": "masks/USV_02_000056_DYN_03.png"
+    },
+    {
+      "usv_id": "USV_03",
+      "role_id": "target_tracking",
+      "frame_id": 274,
+      "simulation_tick": 2730,
+      "target_id": "DYN_03",
+      "visual_class": "container_vessel",
+      "source": "unity_geometry",
+      "scope": "annotation_only",
+      "target_visible": true,
+      "bbox_xyxy": [
+        511,
+        218,
+        734,
+        258
+      ],
+      "truncated": false,
+      "visible_pixels": 4639,
+      "projected_pixels": 7069,
+      "visible_ratio": 0.6562455892562866,
+      "distance_m": 89.21556091308594,
+      "aspect_deg": 103.66886138916016,
+      "elapsed_s": 54.6,
+      "vertical_fov_deg": 54.0,
+      "resolution_px": [
+        800,
+        450
+      ],
+      "image_ref": "rgb/USV_03_frame_000274.png",
+      "mask_ref": "masks/USV_03_000274_DYN_03.png"
+    },
+    {
+      "usv_id": "USV_03",
+      "role_id": "target_tracking",
+      "frame_id": 275,
+      "simulation_tick": 2740,
+      "target_id": "DYN_03",
+      "visual_class": "container_vessel",
+      "source": "unity_geometry",
+      "scope": "annotation_only",
+      "target_visible": true,
+      "bbox_xyxy": [
+        510,
+        219,
+        728,
+        260
+      ],
+      "truncated": false,
+      "visible_pixels": 4544,
+      "projected_pixels": 7023,
+      "visible_ratio": 0.6470169425010681,
+      "distance_m": 89.26639556884766,
+      "aspect_deg": 103.52982330322266,
+      "elapsed_s": 54.8,
+      "vertical_fov_deg": 54.0,
+      "resolution_px": [
+        800,
+        450
+      ],
+      "image_ref": "rgb/USV_03_frame_000275.png",
+      "mask_ref": "masks/USV_03_000275_DYN_03.png"
+    },
+    {
+      "usv_id": "USV_03",
+      "role_id": "target_tracking",
+      "frame_id": 276,
+      "simulation_tick": 2750,
+      "target_id": "DYN_03",
+      "visual_class": "container_vessel",
+      "source": "unity_geometry",
+      "scope": "annotation_only",
+      "target_visible": true,
+      "bbox_xyxy": [
+        509,
+        221,
+        721,
+        263
+      ],
+      "truncated": false,
+      "visible_pixels": 4475,
+      "projected_pixels": 7002,
+      "visible_ratio": 0.63910311460495,
+      "distance_m": 89.30350494384766,
+      "aspect_deg": 103.38343048095703,
+      "elapsed_s": 55.0,
+      "vertical_fov_deg": 54.0,
+      "resolution_px": [
+        800,
+        450
+      ],
+      "image_ref": "rgb/USV_03_frame_000276.png",
+      "mask_ref": "masks/USV_03_000276_DYN_03.png"
+    },
+    {
+      "usv_id": "USV_03",
+      "role_id": "target_tracking",
+      "frame_id": 277,
+      "simulation_tick": 2760,
+      "target_id": "DYN_03",
+      "visual_class": "container_vessel",
+      "source": "unity_geometry",
+      "scope": "annotation_only",
+      "target_visible": true,
+      "bbox_xyxy": [
+        507,
+        209,
+        714,
+        253
+      ],
+      "truncated": false,
+      "visible_pixels": 4356,
+      "projected_pixels": 6914,
+      "visible_ratio": 0.6300260424613953,
+      "distance_m": 89.32266235351562,
+      "aspect_deg": 103.2294692993164,
+      "elapsed_s": 55.2,
+      "vertical_fov_deg": 54.0,
+      "resolution_px": [
+        800,
+        450
+      ],
+      "image_ref": "rgb/USV_03_frame_000277.png",
+      "mask_ref": "masks/USV_03_000277_DYN_03.png"
+    },
+    {
+      "usv_id": "USV_03",
+      "role_id": "target_tracking",
+      "frame_id": 278,
+      "simulation_tick": 2770,
+      "target_id": "DYN_03",
+      "visual_class": "container_vessel",
+      "source": "unity_geometry",
+      "scope": "annotation_only",
+      "target_visible": true,
+      "bbox_xyxy": [
+        505,
+        204,
+        708,
+        246
+      ],
+      "truncated": false,
+      "visible_pixels": 4296,
+      "projected_pixels": 6909,
+      "visible_ratio": 0.6217976808547974,
+      "distance_m": 89.32333374023438,
+      "aspect_deg": 103.0692367553711,
+      "elapsed_s": 55.4,
+      "vertical_fov_deg": 54.0,
+      "resolution_px": [
+        800,
+        450
+      ],
+      "image_ref": "rgb/USV_03_frame_000278.png",
+      "mask_ref": "masks/USV_03_000278_DYN_03.png"
+    }
+  ]
+}
