@@ -5,7 +5,7 @@ from datetime import datetime,timezone
 from collections import defaultdict, Counter
 from PIL import Image, ImageDraw
 from jsonschema import validate
-from role14_inventory import ROOT,OUT,REG,read
+from role14_inventory import ROOT,OUT,REG,read,preview_bundle,preview_bytes
 from hmr_storage import paths,safe_join
 from stage2_qa import check
 
@@ -140,6 +140,7 @@ def create_app(missions=(),limit=2,seed=1428,db=None):
     app=Flask(__name__);app.config['MAX_CONTENT_LENGTH']=32000
     token=secrets.token_hex(24)
     inv=read(OUT/'asset_inventory.json');near=read(OUT/'asset_semantic_conflicts.json')['similar']
+    images=preview_bundle()
     samples=sample_images(missions,limit,seed)
     review=Review(db);assets=list(review.catalog.values())
     def item(mode,i):
@@ -176,7 +177,7 @@ def create_app(missions=(),limit=2,seed=1428,db=None):
         if mode=='asset':
             name=item(mode,i)[1]['preview']
             if not name:abort(404)
-            return send_file(OUT/name)
+            return send_file(io.BytesIO(preview_bytes(name,images)),mimetype='image/png')
         p,x,_=samples[i]
         def local(k):
             path=safe_join(p,x[k]);check(path.resolve().is_relative_to(p),'unsafe path');return path

@@ -1,0 +1,13 @@
+{
+  "version": "E3C.1",
+  "searchSectorsDeg": [-120, -72, -25, 20, 65, 110, 65, 20, -25, -72],
+  "sectorTicks": 125,
+  "panDegPerSec": 38,
+  "reportIntervalTicks": 380,
+  "inspectRefreshTicks": 120,
+  "inspectTicks": 260,
+  "contextFovDeg": 56,
+  "trackingRecoveryFovDeg": 84,
+  "patrolPanDeg": 42,
+  "patrolPeriodTicks": 500
+}

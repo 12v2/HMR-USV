@@ -22,6 +22,11 @@ namespace HmrUsv
             public float visible_ratio,occlusion_ratio,distance_m,aspect_deg,heading_deg;
             public Vector3 position,velocity,acceleration,dimensions;
         }
+        [Serializable] class VisibilityAudit : Key {
+            public string target_id,instance_id,scope="annotation_only",edge_test,method;
+            public int projected_pixels,water_reference_pixels,visible_pixels,disagreement_pixels;
+            public float water_loss_fraction,additional_occlusion;
+        }
         [Serializable] class Association : Key {
             public string target_id,track_id,episode,method="simulated_contact_id",scope="evaluation_only";
             public int observed_tick=-1,decision_tick=-1;
@@ -57,7 +62,7 @@ namespace HmrUsv
         readonly SeaProfile scene;
         readonly MissionConfig config;
         readonly UsvPlatform[] platforms;
-        readonly string id;
+        readonly string id,directoryPath;
         readonly Dictionary<string,string> hashes=new Dictionary<string,string>();
         string MeshHash(string asset){
             if(string.IsNullOrEmpty(asset)||!asset.StartsWith("library/",StringComparison.Ordinal))return null;
@@ -79,7 +84,7 @@ namespace HmrUsv
         internal SeaRecorder(string directory,SeaProfile scene,DynamicFleet fleet,MissionConfig config,UsvPlatform[] platforms)
         {
             this.fleet=fleet;this.scene=scene;this.config=config;this.platforms=platforms;
-            id=Path.GetFileName(directory);
+            id=Path.GetFileName(directory);directoryPath=directory;
             foreach(string k in new[]{"TargetAnnotations/instances","TargetAnnotations/associations","RoleTasks/execution",
                 "RoleTasks/search","RoleTasks/recognition","RoleTasks/tracking","NavigationLogs/state",
                 "InteractionLogs/peers","InteractionLogs/shared_visibility","InteractionLogs/traffic"}){
@@ -137,6 +142,21 @@ namespace HmrUsv
                 visible_ratio=m.Ratio,occlusion_ratio=m.reference>0?1-m.Ratio:-1,quality=quality,distance_m=distance,
                 aspect_deg=Mathf.DeltaAngle(o.state.heading,Mathf.Atan2(direction.x,direction.z)*Mathf.Rad2Deg),
                 mask_ref=m.reference>0?path:"",image_ref=$"{config.usvs[i].id}/RGB/frame_{frame:D6}.png"},i,"rgb",frame,tick,utc);
+            var options=CapturePipeline.Current?.options;
+            if(options!=null && options.waterAudit && options.portTask && !options.Baseline){
+                const string stream="TargetAnnotations/visibility_audit";
+                if(!writers.ContainsKey(stream))
+                    writers.Add(stream,new StreamWriter(Path.Combine(directoryPath,stream+".jsonl")));
+                bool good=m.waterPass && m.waterDisagreement==0 && m.reference>0;
+                Write(stream,Stamp(new VisibilityAudit{
+                    target_id=target,instance_id=label.instance_id,method=m.reference==0?"no_projection":
+                        !m.waterPass?"water_unavailable":good?"target_water_scene":"non_nested",
+                    edge_test=!m.truncated?"no_edge":!m.waterPass?"untested":m.outside?"confirmed_outside":"edge_only",
+                    projected_pixels=m.reference,visible_pixels=m.pixels,water_reference_pixels=m.waterPass?m.waterReference:-1,
+                    disagreement_pixels=m.waterDisagreement,water_loss_fraction=good?1f-(float)m.waterReference/m.reference:-1,
+                    additional_occlusion=good && m.waterReference>0?1f-(float)m.pixels/m.waterReference:-1
+                },i,"rgb",frame,tick,utc));
+            }
             sample.Add(label);
             Write("TargetAnnotations/instances",label);
         }

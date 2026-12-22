@@ -121,7 +121,7 @@ namespace HmrUsv
                 string name = FormattableString.Invariant($"frame_{frameId:D6}.png");
                 capture.Save(Path.Combine(rgbDirectory, name));
                 rgbRows.WriteLine(common+$"{research.scenarioId},rgb," + FormattableString.Invariant(
-                    $"{frameId},{name},{config.camera.width},{config.camera.height},{config.camera.verticalFovDeg:R}"));
+                    $"{frameId},{name},{config.camera.width},{config.camera.height},{platform.RgbCamera.fieldOfView:R}"));
                 Counts.rgb++;
             }
         }

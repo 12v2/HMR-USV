@@ -13,7 +13,13 @@ namespace HmrUsv {
     [Serializable] internal class PortOptions {
         [Serializable] public class Level {public string name;public float jitter,trafficShift,speedFactor;public int distractors;}
         public string revision,mode,protocol_id,difficulty;
-        public bool saveOverview,demoCapture,portTask;
+        public bool saveOverview,demoCapture,portTask,continuousNavigation;
+        public bool activeObservation,waterAudit;
+        public VisualProfile visual;
+        public float framingWidth=24, framingHeight=13, recognitionMaxFov=48, inspectionRange=32;
+        public int reportMemoryTicks=600,acquireTicks=150;
+        public int coverageGrid=9, pursuitRefreshTicks=300, coastTicks=50, lostTicks=300;
+        public float legMeters=32,searchSpeed=2.4f,observeSpeed=1.8f;
         public int queueLimit,layoutSeed,trafficSeed,missionSeed,environmentSeed;
         public int guideMaxTick,searchReportCooldownTicks=150,recognitionResetTicks=100;
         public string[] scenarios;
@@ -31,6 +37,11 @@ namespace HmrUsv {
             if(choice!="")p.mode=choice;
             if(!new[]{"Collection","Demo","Debug","Baseline"}.Contains(p.mode)||p.queueLimit<2||p.queueLimit>32||
                 p.periodSeconds<4||p.associationGate<=0||!new[]{"sensor_based","scripted_oracle"}.Contains(p.protocol_id)||
+                (p.continuousNavigation && !(p.legMeters>=15 && p.legMeters<=100 && p.searchSpeed>0 && p.observeSpeed>=.65f)) ||
+                (p.activeObservation && (!p.continuousNavigation || p.reportMemoryTicks<0 || p.acquireTicks<50 || p.acquireTicks>200 || p.acquireTicks>=p.lostTicks || p.coverageGrid<3 || p.coverageGrid>32 ||
+                p.pursuitRefreshTicks<100 || p.coastTicks<20 || p.lostTicks<=p.coastTicks ||
+                !(p.recognitionMaxFov>=28 && p.recognitionMaxFov<=90 && p.framingWidth>0 &&
+                  p.framingHeight>0 && p.inspectionRange>0 && p.approachRange>0 && p.range>0))) ||
                 p.guideMaxTick<0||p.searchReportCooldownTicks<0||p.recognitionResetTicks<0)
                 throw new InvalidDataException("Bad Role14 port options");
             return p;
@@ -54,6 +65,10 @@ namespace HmrUsv {
                     if(o.legSpeeds!=null&&j<o.legSpeeds.Length)o.legSpeeds[j]*=Selected.speedFactor;
                 }
                 o.speed*=Selected.speedFactor;
+            }
+            if(visual!=null && visual.extraTraffic?.Length>0){
+                var scene=config.scenarios.Single();
+                scene.obstacles=scene.obstacles.Concat(visual.extraTraffic).ToArray();
             }
             return JsonUtility.ToJson(config,true);
         }
@@ -122,8 +137,30 @@ namespace HmrUsv {
             else if(path.Contains("Overview")||path.EndsWith("MainOcean.png"))overview++;
             else rgb++;
         }
-        public void AsyncRgb(string path,RenderTexture rt){
-            Room();var w=new Work{path=path,width=rt.width,height=rt.height,rt=rt,flipY=SystemInfo.graphicsUVStartsAtTop,posted=Now};
+        // UV conventions do not specify the row order of raw readback buffers.
+        // Probe the exact rendered frame against ReadPixels, which is also the mask convention.
+        public bool? ProbeRows(RenderTexture rt,Texture2D reference){
+            RenderTexture.active=rt;
+            reference.ReadPixels(new Rect(0,0,rt.width,rt.height),0,0,false);
+            var sync=reference.GetRawTextureData<byte>(); // RGB24, no mipmaps
+            var request=AsyncGPUReadback.Request(rt,0,TextureFormat.RGBA32);
+            request.WaitForCompletion();
+            if(request.hasError)return null;
+            var gpu=request.GetData<byte>();
+            long same=0,reverse=0;
+            for(int y=0;y<rt.height;y+=Math.Max(1,rt.height/48))
+                for(int x=0;x<rt.width;x+=Math.Max(1,rt.width/64))
+                    for(int k=0;k<3;k++){
+                        int v=sync[3*(y*rt.width+x)+k];
+                        same+=Math.Abs(v-gpu[4*(y*rt.width+x)+k]);
+                        reverse+=Math.Abs(v-gpu[4*((rt.height-1-y)*rt.width+x)+k]);
+                    }
+            if(Math.Min(same,reverse)*2>=Math.Max(same,reverse))return null;
+            Debug.Log($"Role14 RGB {rt.name}: graphicsUVStartsAtTop={SystemInfo.graphicsUVStartsAtTop}, direct={same}, reverse={reverse}, flipY={reverse<same}");
+            return reverse<same;
+        }
+        public void AsyncRgb(string path,RenderTexture rt,bool flip){
+            Room();var w=new Work{path=path,width=rt.width,height=rt.height,rt=rt,flipY=flip,posted=Now};
             w.request=AsyncGPUReadback.Request(rt,0,TextureFormat.RGBA32);
             asyncRequests++;Add(w);
         }

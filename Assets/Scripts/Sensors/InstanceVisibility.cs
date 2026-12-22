@@ -35,7 +35,8 @@ namespace HmrUsv
         {
             public int pixels,reference; public float centerU,centerV;
             public string bbox;
-            public bool truncated;
+            public bool truncated,waterPass,outside;
+            public int waterReference,waterDisagreement;
             public float Ratio=>reference>0?(float)pixels/reference:0;
         }
         public Result Measure(Camera cam,Renderer[] mesh,string evidence)
@@ -62,6 +63,19 @@ namespace HmrUsv
                 cam.targetTexture=rt;cam.rect=new Rect(0,0,1,1);cam.aspect=(float)rt.width/rt.height;
                 cam.cullingMask=mask | (1<<31);
                 var full=Read(cam);
+                // Keep legacy R/G evidence intact. A third pass retains only Crest + the target.
+                Color32[] wet=null;
+                var options=CapturePipeline.Current?.options;
+                if(options!=null && options.waterAudit && options.portTask && !options.Baseline){
+                    var ocean=Crest.OceanRenderer.Instance;
+                    int water=LayerMask.NameToLayer("Water");
+                    if(ocean!=null && ocean.Tiles.Count>0 && water>=0 &&
+                       (mask & (1<<water))!=0 && ocean.Tiles.All(t=>t!=null && t.gameObject.layer==water)){
+                        cam.cullingMask=(1<<31)|(1<<water);
+                        wet=Read(cam);
+                        result.waterPass=true;
+                    }
+                }
                 cam.cullingMask=1<<31;cam.clearFlags=CameraClearFlags.SolidColor;cam.backgroundColor=Color.black;
                 var reference=Read(cam);
                 int xmin=rt.width,ymin=rt.height,xmax=-1,ymax=-1;
@@ -70,10 +84,30 @@ namespace HmrUsv
                     reference[i]=new Color32((byte)(shape?255:0),(byte)(seen?255:0),0,255);
                     if(!shape)continue;
                     result.reference++;
+                    if(wet!=null){
+                        if(Mark(wet[i]))result.waterReference++;
+                        else if(seen)result.waterDisagreement++;
+                    }
                     int x=i%rt.width,y=rt.height-1-i/rt.width;
                     result.truncated|=x==0||y==0||x==rt.width-1||y==rt.height-1;
                     if(!seen)continue;
                     result.pixels++;xmin=Math.Min(xmin,x);xmax=Math.Max(xmax,x);ymin=Math.Min(ymin,y);ymax=Math.Max(ymax,y);
+                }
+                // Confirm edge contact with a 25% wider isolated frustum. Preserve the legacy edge flag.
+                if(result.truncated && result.waterPass){
+                    float original=cam.fieldOfView;
+                    try{
+                        cam.fieldOfView=2*Mathf.Atan(1.25f*Mathf.Tan(original*Mathf.Deg2Rad*.5f))*Mathf.Rad2Deg;
+                        var wide=Read(cam);
+                        for(int k=0;k<wide.Length;k++){
+                            if(!Mark(wide[k]))continue;
+                            int x=k%rt.width,y=k/rt.width;
+                            if(x+.5f<rt.width*.1f || x+.5f>rt.width*.9f ||
+                               y+.5f<rt.height*.1f || y+.5f>rt.height*.9f){
+                                result.outside=true;break;
+                            }
+                        }
+                    }finally{cam.fieldOfView=original;}
                 }
                 if(result.pixels>0){
                     result.bbox=$"{xmin} {ymin} {xmax+1} {ymax+1}";

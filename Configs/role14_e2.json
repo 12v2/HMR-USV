@@ -1,0 +1,274 @@
+{
+  "version": "E2.0",
+  "scenario": "S02",
+  "baseCatalog": "E1.1",
+  "rgbScale": 2,
+  "traffic": {
+    "containerEastShift": 2,
+    "tugReturnOffset": {
+      "x": 14,
+      "y": -13
+    },
+    "additional": [
+      {
+        "type": "Tug",
+        "x": -13,
+        "z": 19,
+        "heading": 90,
+        "mode": "WaypointMotion",
+        "speed": 0.8,
+        "points": [
+          {
+            "x": 13,
+            "y": 19
+          }
+        ]
+      },
+      {
+        "type": "Trawler",
+        "x": 66,
+        "z": 47,
+        "heading": 180,
+        "mode": "WaypointMotion",
+        "speed": 0.8,
+        "points": [
+          {
+            "x": 66,
+            "y": 21
+          }
+        ]
+      },
+      {
+        "type": "Yacht",
+        "x": 41,
+        "z": 68,
+        "heading": 110,
+        "mode": "Stationary",
+        "speed": 0
+      },
+      {
+        "type": "CrewTransfer",
+        "x": 31,
+        "z": 22,
+        "heading": 265,
+        "mode": "Stationary",
+        "speed": 0
+      },
+      {
+        "type": "SpeedBoat",
+        "x": -27,
+        "z": 37,
+        "heading": 90,
+        "mode": "WaypointMotion",
+        "speed": 1.15,
+        "points": [
+          {
+            "x": 8,
+            "y": 37
+          }
+        ]
+      },
+      {
+        "type": "CrewTransfer",
+        "x": 16,
+        "z": -9,
+        "heading": 120,
+        "mode": "Stationary",
+        "speed": 0
+      }
+    ]
+  },
+  "light": {
+    "sun": "#FFE4BE",
+    "haze": "#BDD4DE",
+    "sky": "#A6C3E3",
+    "equator": "#A6B3BE",
+    "ground": "#7C7B78",
+    "shadowDistance": 212,
+    "skyExposure": 1.06,
+    "skyThickness": 1.08,
+    "glintBoost": 3.5,
+    "glintFalloff": 190,
+    "normalStrength": 0.32,
+    "normalScale": 9.5,
+    "normalOverall": 0.93,
+    "waterColor": "#123D49",
+    "grazingColor": "#2D5968"
+  },
+  "weather": [
+    {
+      "name": "morning",
+      "visibilityMeters": 670,
+      "sunIntensity": 1.32,
+      "sunElevation": 24,
+      "sunAzimuth": 146,
+      "reflection": 0.83,
+      "waveWeight": 0.33,
+      "windKph": 32,
+      "roughness": 0.21,
+      "shadowStrength": 0.78
+    },
+    {
+      "name": "mist",
+      "visibilityMeters": 235,
+      "sunIntensity": 0.84,
+      "sunElevation": 20,
+      "sunAzimuth": 132,
+      "reflection": 0.57,
+      "waveWeight": 0.25,
+      "windKph": 23,
+      "roughness": 0.3,
+      "shadowStrength": 0.35
+    }
+  ],
+  "assets": [
+    {
+      "type": "SpeedBoat",
+      "appearance": "speedboat",
+      "mesh": "library/E2/speedboat",
+      "source": "https://tevy.dev/models/speedboat/v1/lod0.glb",
+      "page": "https://tevy.dev/models/speedboat",
+      "author": "tevy",
+      "license": "CC0-1.0",
+      "bytes": 1300044,
+      "source_sha256": "d18c22d24c73d31a3324ab1d37bebd8712fe2d4dd43e7ea935c11118603b0e61",
+      "sha256": "40407759a4ab221c22d82ef3b18a0c7a532e23b31e6c3f77341fb3274a058e42",
+      "pack_bytes": 2233915,
+      "triangles": 15785,
+      "vertices": 15127,
+      "materials": 6,
+      "textures": 3,
+      "max_width": 2048,
+      "min_xyz": [
+        -1.3045425415039062,
+        -0.7508154511451721,
+        -4.689963340759277
+      ],
+      "max_xyz": [
+        1.3045425415039062,
+        1.783933162689209,
+        4.310500144958496
+      ],
+      "omitted_nodes": []
+    },
+    {
+      "type": "Yacht",
+      "appearance": "sailing_yacht",
+      "mesh": "library/E2/sailing-yacht",
+      "source": "https://tevy.dev/models/sailing-yacht/v1/lod0.glb",
+      "page": "https://tevy.dev/models/sailing-yacht",
+      "author": "tevy",
+      "license": "CC0-1.0",
+      "bytes": 2848940,
+      "source_sha256": "67f96c2fafba81596b38d88f5d93fe7667ea6c0a2170f058b2b42df05f83705f",
+      "sha256": "8ae05c46ae9eef186fa240a85c70c73d1e155d7b4a76c80d14ce1567cdd0e240",
+      "pack_bytes": 2430811,
+      "triangles": 25931,
+      "vertices": 26295,
+      "materials": 6,
+      "textures": 3,
+      "max_width": 2048,
+      "min_xyz": [
+        -2.100414991378784,
+        -2.2699999809265137,
+        -7.085451602935791
+      ],
+      "max_xyz": [
+        2.100414991378784,
+        19.860000610351562,
+        7.580669403076172
+      ],
+      "omitted_nodes": [
+        "mainsail_set",
+        "genoa_set"
+      ]
+    },
+    {
+      "type": "warehouse",
+      "appearance": "",
+      "mesh": "library/E2/warehouse",
+      "source": "https://tevy.dev/models/warehouse/v2/lod0.glb",
+      "page": "https://tevy.dev/models/warehouse",
+      "author": "tevy",
+      "license": "CC0-1.0",
+      "bytes": 2612728,
+      "source_sha256": "f7da94e750c5a78e043a320b79ec84b7a31a7018fa66c4ab8c67ce759c845e24",
+      "sha256": "4d03eff2a7e8598a4fc581be98e87857c4288d1690730194e97f5c7ba56f6c4d",
+      "pack_bytes": 3171481,
+      "triangles": 25130,
+      "vertices": 31243,
+      "materials": 17,
+      "textures": 27,
+      "max_width": 1024,
+      "min_xyz": [
+        -21.099998474121094,
+        -0.005975259933620691,
+        -13.15106201171875
+      ],
+      "max_xyz": [
+        21.099998474121094,
+        10.62391471862793,
+        16.501062393188477
+      ],
+      "omitted_nodes": []
+    },
+    {
+      "type": "yard_b",
+      "appearance": "",
+      "mesh": "library/E2/container-stack-20-ft-three-high",
+      "source": "https://tevy.dev/models/container-stack-20-ft-three-high/v1/lod0.glb",
+      "page": "https://tevy.dev/models/container-stack-20-ft-three-high",
+      "author": "tevy",
+      "license": "CC0-1.0",
+      "bytes": 810460,
+      "source_sha256": "5761539ddf7f98b3dd085a780e4dffe3e2364000b61f285614fe48ba41fb2160",
+      "sha256": "ba1eb489eb6263fb88b9326845a4e7ffcdd95abd4a09de7d8a0458f393cadc4e",
+      "pack_bytes": 762647,
+      "triangles": 10244,
+      "vertices": 16512,
+      "materials": 1,
+      "textures": 3,
+      "max_width": 1168,
+      "min_xyz": [
+        -2.6378746032714844,
+        0.0,
+        -3.031494140625
+      ],
+      "max_xyz": [
+        2.637873649597168,
+        7.813000202178955,
+        3.0799903869628906
+      ],
+      "omitted_nodes": []
+    },
+    {
+      "type": "yard_a",
+      "appearance": "",
+      "mesh": "library/E2/container-stack-40-ft-two-high",
+      "source": "https://tevy.dev/models/container-stack-40-ft-two-high/v1/lod0.glb",
+      "page": "https://tevy.dev/models/container-stack-40-ft-two-high",
+      "author": "tevy",
+      "license": "CC0-1.0",
+      "bytes": 808400,
+      "source_sha256": "f54dcc4ddd555cea2890afa34e2016bb4059637533a215aa0d8265a9e35b16a4",
+      "sha256": "1004775ddabce4d76b3f0d36011508a6bf93ea55c39876e3c0dac394e995871b",
+      "pack_bytes": 717132,
+      "triangles": 9104,
+      "vertices": 14660,
+      "materials": 1,
+      "textures": 3,
+      "max_width": 1168,
+      "min_xyz": [
+        -2.637862205505371,
+        -0.00023817185137886554,
+        -6.098499774932861
+      ],
+      "max_xyz": [
+        2.637862205505371,
+        5.202238082885742,
+        6.146996021270752
+      ],
+      "omitted_nodes": []
+    }
+  ]
+}

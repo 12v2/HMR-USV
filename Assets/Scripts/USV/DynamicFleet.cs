@@ -80,6 +80,7 @@ namespace HmrUsv
                 for(int slot=0;slot<3;slot++){
                     int i=(slot+now[0].tick/500)%3;
                     agents[i].Resolve(ref now[i],fixes[i],received);
+                    if(taskChannel!=null)agents[i].ContinueMission(ref now[i],taskChannel,i,taskSensors[i]);
                     received.Add(agents[i].rollout.published);
                 }
                 return;
@@ -93,7 +94,7 @@ namespace HmrUsv
         internal BoatLog[] taskSensors;
         public void Predict(MotionState[] before,MotionState[] after){
             for(int i=0;i<3;i++)
-                after[i]=agents[i].Controller.Predict(before[i],taskChannel==null?agents[i].Last.command:
+                after[i]=agents[i].Controller.Predict(before[i],taskChannel==null || agents[i].OnRoleLeg?agents[i].Last.command:
                     taskChannel.Guide(i,before[i].tick,taskSensors[i].Yaw,agents[i].Last.command));
             // Only the simulator interlock sees the next ground truth. No decision retry with this data.
             if(audit!=null){

@@ -1,0 +1,146 @@
+{
+  "version": "HMR-Maritime-1.0",
+  "classes": {
+    "container_ship": [
+      "vessel",
+      "commercial",
+      "集装箱船"
+    ],
+    "cargo_ship": [
+      "vessel",
+      "commercial",
+      "货船"
+    ],
+    "bulk_carrier": [
+      "vessel",
+      "commercial",
+      "散货船"
+    ],
+    "oil_tanker": [
+      "vessel",
+      "commercial",
+      "油轮"
+    ],
+    "fishing_boat": [
+      "vessel",
+      "fishing",
+      "渔船"
+    ],
+    "trawler": [
+      "vessel",
+      "fishing",
+      "拖网渔船"
+    ],
+    "speedboat": [
+      "vessel",
+      "small_craft",
+      "快艇"
+    ],
+    "motorboat": [
+      "vessel",
+      "small_craft",
+      "机动艇"
+    ],
+    "rowboat": [
+      "vessel",
+      "small_craft",
+      "划艇"
+    ],
+    "sailing_yacht": [
+      "vessel",
+      "recreational",
+      "帆船游艇"
+    ],
+    "tugboat": [
+      "vessel",
+      "service",
+      "拖轮"
+    ],
+    "harbour_tug": [
+      "vessel",
+      "service",
+      "港作拖轮"
+    ],
+    "workboat": [
+      "vessel",
+      "service",
+      "工作船"
+    ],
+    "rescue_boat": [
+      "vessel",
+      "service",
+      "救援艇"
+    ],
+    "ferry": [
+      "vessel",
+      "passenger",
+      "渡船"
+    ],
+    "passenger_ship": [
+      "vessel",
+      "passenger",
+      "客船"
+    ],
+    "usv": [
+      "vessel",
+      "uncrewed",
+      "无人艇"
+    ],
+    "unknown_vessel": [
+      "vessel",
+      "other",
+      "未知船舶"
+    ],
+    "floating_container": [
+      "obstacle",
+      "floating",
+      "漂浮集装箱"
+    ],
+    "timber": [
+      "obstacle",
+      "floating",
+      "木材"
+    ],
+    "debris": [
+      "obstacle",
+      "floating",
+      "漂浮杂物"
+    ],
+    "unknown": [
+      "unknown",
+      "unmapped",
+      "待核实"
+    ]
+  },
+  "bindings": {
+    "ContainerShip": "container_ship",
+    "MerchantShip": "cargo_ship",
+    "OilTanker": "oil_tanker",
+    "FishingBoat": "fishing_boat",
+    "SpeedBoat": "speedboat",
+    "PatrolBoat": "motorboat",
+    "WorkBoat": "workboat",
+    "DriftingContainer": "floating_container",
+    "DriftingTimber": "timber",
+    "DriftingWaste": "debris",
+    "RowBoat": "rowboat",
+    "LargeContainer": "container_ship",
+    "BulkCargo": "cargo_ship",
+    "Trawler": "trawler",
+    "Tug": "harbour_tug",
+    "WaterTaxi": "ferry",
+    "Rescue": "rescue_boat",
+    "Passenger": "passenger_ship",
+    "Yacht": "sailing_yacht",
+    "HarborService": "tugboat",
+    "CrewTransfer": "motorboat"
+  },
+  "limitations": {
+    "BulkCargo": "代理货舱仅映射至货船大类，散货船细类待证。",
+    "WorkBoat": "工作船采用拖轮外观，未确认具体用途。",
+    "PatrolBoat": "外观不足以确认巡逻任务。",
+    "CrewTransfer": "外观不足以确认人员运送任务。",
+    "DriftingWaste": "使用替代外观，具体材质未确认。",
+    "Rescue": "救援用途源自模拟器，视觉证据待核。"
+  }
+}

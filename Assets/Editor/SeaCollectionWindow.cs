@@ -8,7 +8,7 @@ namespace HmrUsv
         readonly string[] choices={"S01 开阔海域","S02 商业港口","S03 渔业港口","S04 狭窄航道","S05 沿海岛礁","S06 工业港区","S07 海上风电场","S08 多船交通区","S09 搜索救援区域","S10 复杂海况"};
         int index;
         string Key=>"HMR-USV.profile."+Application.dataPath;
-        [MenuItem("HMR-USV/Scene Dataset/Maritime V1")]
+        [MenuItem("HMR-USV/Advanced/Maritime V1")]
         public static void Open()=>GetWindow<SeaCollectionWindow>("Maritime V1");
         string rawFolder;
         void OnFocus() => rawFolder = null;

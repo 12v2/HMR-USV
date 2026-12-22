@@ -11,7 +11,7 @@ from jsonschema import ValidationError
 
 def test_mission(tmp_path,monkeypatch):
     monkeypatch.setenv('HMR_USV_STORAGE',str(_create_storage_config(tmp_path)))
-    mid='Mission_20261219T080000000Z_'+'a'*32
+    mid='Mission_20000101T080000000Z_'+'a'*32
     p=_create_synthetic_mission(tmp_path/'store/02_Raw_Data',scenario='S02',mission_id=mid)
     db=tmp_path/'store/05_Annotations/Role14/reviews.sqlite'
     app=create_app([p],db=db)
@@ -82,4 +82,11 @@ def test_profiles_and_catalog():
     rows=read(REG)
     assert all(a['semantic_review_status']=='unreviewed' for a in rows)
     assert any('shared_geometry' in x['flags'] for x in inspect_assets(rows))
-    assert all((OUT/o['preview']).exists() for o in read(OUT/'asset_inventory.json').values())
+    from role14_inventory import preview_bytes, preview_bundle
+    from PIL import Image
+    import io
+    images = preview_bundle()
+    for row in read(OUT/'asset_inventory.json').values():
+        with Image.open(io.BytesIO(preview_bytes(row['preview'],images))) as im:
+            assert im.format == 'PNG'
+            im.load()

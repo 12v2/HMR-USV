@@ -1,0 +1,14 @@
+{
+  "version": "Role14-E3A.1",
+  "purpose": "offline_audit_only",
+  "scenario_id": "S02",
+  "collection": "MaritimeV12",
+  "missions": {
+    "D": "REPLACE_WITH_LOCAL_MISSION_D",
+    "E1": "REPLACE_WITH_LOCAL_MISSION_E1",
+    "E2": "REPLACE_WITH_LOCAL_MISSION_E2"
+  },
+  "excluded": [],
+  "historical_d4": "Role14/D4-01",
+  "report_root": "Role14/E3A"
+}

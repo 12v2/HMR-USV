@@ -1,5 +1,6 @@
 """Read Unity's MaritimeMesh triangle streams. No scene or prefab writes."""
 from pathlib import Path
+import io, base64
 import hashlib, json, itertools, re, struct, collections
 import numpy as np
 from PIL import Image, ImageDraw
@@ -48,9 +49,26 @@ def describe(v):
         signature.append(np.array(im).ravel())
     return digest(canonical.tobytes()),extent,np.concatenate(signature)
 
-def preview(v,c,dest):
-    if dest.exists():return
-    dest.parent.mkdir(exist_ok=True,parents=True)
+# Both the static report (file://) and review server consume a single bundle.
+PREVIEW_PREFIX = 'window.HmrAssetPreviews = '
+def preview_bundle():
+    path = OUT/'previews.js'
+    if not path.exists():
+        return {}
+    text = path.read_text(encoding='utf8')
+    if not text.startswith(PREVIEW_PREFIX):
+        raise ValueError('Invalid preview bundle')
+    return json.loads(text[len(PREVIEW_PREFIX):])
+
+def preview_bytes(name, bundle):
+    if name in bundle:
+        return base64.b64decode(bundle[name], validate=True)
+    # Support existing loose PNG inventories, never read outside previews.
+    if not re.fullmatch(r'previews/[0-9a-f]{20}\.png', name):
+        raise ValueError('Invalid preview key')
+    return (OUT/name).read_bytes()
+
+def preview(v,c):
     tile=256;sheet=Image.new('RGB',(tile*3,tile*2),'#dbe4ee')
     v=v-(v.min((0,1))+v.max((0,1)))/2
     normal=np.cross(v[:,1]-v[:,0],v[:,2]-v[:,0])
@@ -67,7 +85,9 @@ def preview(v,c,dest):
         for j in np.argsort(xyz[:,:,2].mean(1)):
             pen.polygon(xy[j].flatten().tolist(),fill=tuple(palette[j]))
         sheet.paste(im,(tile*(i%3),tile*(i//3)))
-    sheet.save(dest)
+    buf = io.BytesIO()
+    sheet.save(buf, format='PNG')
+    return base64.b64encode(buf.getvalue()).decode('ascii')
 
 def audit(rows):
     matches=[]
@@ -97,6 +117,7 @@ def main():
     paths={'library/'+p.stem:p for p in sorted((assets/'Resources/Maritime').glob('*.bytes'))}
     paths['wamv']=next(assets.rglob('WAM-V-Unity.obj'))
     info={};sigs={};registry=[];stats={}
+    images=preview_bundle()
     for key,p in paths.items():
         v,c=geometry(p);raw=digest(p.read_bytes())
         g,size,sigs[key]=describe(v)
@@ -106,7 +127,8 @@ def main():
         parents=[f for f in prefabs if ref in f.read_text()]
         used=sorted(set(uses[key]+[t for t,r in traffic.items() if r['mesh']==key]))
         file='previews/'+raw[:20]+'.png'
-        preview(v,c,OUT/file)
+        if file not in images:
+            images[file]=preview(v,c)
         info[key]=dict(mesh_id=key,mesh_hash=raw,geometry_group_id=g,mesh_guid=ref,
             triangles=len(v),raw_extent=size.tolist(),material_id=digest(c.astype('u1').tobytes()) if meta else None,
             palette=sorted(set('#%02x%02x%02x'%tuple(x) for x in c)) if meta else [],
@@ -152,6 +174,7 @@ def main():
     reused={k:o['bindings'] for k,o in info.items() if len(o['bindings'])>1}
     shared={k:v['prefabs'] for k,v in info.items() if len(v['prefabs'])>1}
     write(REG,registry)
+    (OUT/'previews.js').write_text(PREVIEW_PREFIX + json.dumps(images, sort_keys=True, indent=1) + '\n', encoding='utf8')
     write(OUT/'asset_inventory.json',info)
     write(OUT/'asset_duplicate_report.json',dict(matches=pairs,shared_prefabs=shared,catalog_aliases=reused,
         independent_asset=[a['asset_id'] for a in registry if a['mesh_hash'] and not any(a['asset_id'] in x['pair'] for x in pairs)]))

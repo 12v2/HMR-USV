@@ -1,0 +1,24 @@
+{
+  "version": "Role14-D3.1",
+  "edition": "D3-01",
+  "search_history_frames": 5,
+  "tracking_history_seconds": 1,
+  "image_shift_px": 3,
+  "tasks": {
+    "environment_search": {
+      "scene_understanding": "描述当前海事环境，并按图像左、中、右三分区统计可见的任务目标及远小目标。",
+      "candidate_discovery": "在给定本艇观测窗口内，哪些方位出现新目标、持续可见目标或间隔后又可见的目标？首帧只记录已有目标。",
+      "region_assessment": "估计给定窗口内相机视锥覆盖的任务网格、薄弱象限与待补看方向。覆盖不代表目标已被识别。"
+    },
+    "target_recognition": {
+      "vessel_classification": "按可见任务目标中心从左到右报告船型候选、观察角度和距离档。证据不足时拒识。",
+      "attribute_recognition": "按可见目标从左到右描述投影宽高、轮廓方向、是否截断和额外遮挡。未经确认的船体属性保持未知。",
+      "insufficient_evidence_rejection": "按从左到右的顺序判断各目标是否适合细分类，列出证据不足的原因。"
+    },
+    "target_tracking": {
+      "identity_continuity": "按首帧可见目标从左到右的顺序，判断各目标在这段连续观测中是否持续可见或发生可见性中断。",
+      "motion_understanding": "按首帧可见目标从左到右的顺序，分别判断图像横移、目标与本艇的相对距离变化及地速档。观测不连续时保留未知。",
+      "occlusion_reasoning": "按首帧目标顺序说明额外遮挡、边缘截断、无投影和再次可见。区分出画与被遮挡，避免推断未知原因。"
+    }
+  }
+}

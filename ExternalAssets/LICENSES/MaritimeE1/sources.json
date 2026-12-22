@@ -1,0 +1,174 @@
+{
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "assets": [
+    {
+      "type": "ContainerShip",
+      "appearance": "container_vessel",
+      "mesh": "library/E1/container-ship",
+      "source": "https://tevy.dev/models/container-ship/v1/lod0.glb",
+      "page": "https://tevy.dev/models/container-ship",
+      "author": "tevy",
+      "license": "CC0-1.0",
+      "bytes": 2530504,
+      "source_sha256": "300fea5533700464ff9cc9d0ef8fb0a8e177033ea9be78ccd1d80a6ac8214d0d",
+      "sha256": "f2e3c1d06ef95ac7b1e0f2e2741afcc07c299fbd3827b0bb07b894a27bccb1b9",
+      "pack_bytes": 2786621,
+      "triangles": 50204,
+      "vertices": 80415,
+      "materials": 16,
+      "textures": 5,
+      "max_width": 2048,
+      "min_xyz": [
+        -11.687077522277832,
+        -7.4964375495910645,
+        -71.18499755859375
+      ],
+      "max_xyz": [
+        11.687077522277832,
+        29.676437377929688,
+        73.87200164794922
+      ]
+    },
+    {
+      "type": "Tug",
+      "appearance": "harbour_tug",
+      "mesh": "library/E1/tugboat",
+      "source": "https://tevy.dev/models/tugboat/v1/lod0.glb",
+      "page": "https://tevy.dev/models/tugboat",
+      "author": "tevy",
+      "license": "CC0-1.0",
+      "bytes": 2539904,
+      "source_sha256": "84167a8e349a5d48c8ec52256989e9a59a6e62206a24f2f98a12cdfe8a72b8b9",
+      "sha256": "f0768c78563ec394f9ab8c40a8b916aa7ab3dc5d8025518f84abbd051f37791b",
+      "pack_bytes": 2579632,
+      "triangles": 39342,
+      "vertices": 53297,
+      "materials": 8,
+      "textures": 3,
+      "max_width": 2048,
+      "min_xyz": [
+        -6.020205020904541,
+        -5.070000171661377,
+        -15.507999420166016
+      ],
+      "max_xyz": [
+        6.020205020904541,
+        14.64927864074707,
+        16.690492630004883
+      ]
+    },
+    {
+      "type": "Trawler",
+      "appearance": "stern_trawler",
+      "mesh": "library/E1/fishing-trawler",
+      "source": "https://tevy.dev/models/fishing-trawler/v1/lod0.glb",
+      "page": "https://tevy.dev/models/fishing-trawler",
+      "author": "tevy",
+      "license": "CC0-1.0",
+      "bytes": 2968228,
+      "source_sha256": "2faa0962fc7fb6d9c9b8f4b8dd9cb691f3a9531c08475b090a406a0b87ded457",
+      "sha256": "17b80fa40026714c5b3e58f522b30d37643f0e99ed6b53b657c42252d9b82676",
+      "pack_bytes": 2946981,
+      "triangles": 48514,
+      "vertices": 59960,
+      "materials": 8,
+      "textures": 3,
+      "max_width": 2048,
+      "min_xyz": [
+        -4.96999979019165,
+        -3.319061517715454,
+        -14.503999710083008
+      ],
+      "max_xyz": [
+        4.96999979019165,
+        13.671796798706055,
+        15.932000160217285
+      ]
+    },
+    {
+      "type": "CrewTransfer",
+      "appearance": "motor_launch",
+      "mesh": "library/E1/rigid-inflatable-boat",
+      "source": "https://tevy.dev/models/rigid-inflatable-boat/v1/lod0.glb",
+      "page": "https://tevy.dev/models/rigid-inflatable-boat",
+      "author": "tevy",
+      "license": "CC0-1.0",
+      "bytes": 1323580,
+      "source_sha256": "4dc8727582d975ffd93dfdc1ee94daf2f9e1522a027d21a7ca402dbd39988f11",
+      "sha256": "ce5d4fc881f9727cc4e2f2eac1d426dd6c534a209619b9064a4681c6d176b4f6",
+      "pack_bytes": 2037585,
+      "triangles": 16835,
+      "vertices": 16492,
+      "materials": 7,
+      "textures": 3,
+      "max_width": 2048,
+      "min_xyz": [
+        -1.6313707828521729,
+        -0.8639999628067017,
+        -5.293934345245361
+      ],
+      "max_xyz": [
+        1.6313707828521729,
+        4.168099880218506,
+        4.6669158935546875
+      ]
+    },
+    {
+      "type": "gantry",
+      "appearance": "",
+      "mesh": "library/E1/harbour-crane",
+      "source": "https://tevy.dev/models/harbour-crane/v2/lod0.glb",
+      "page": "https://tevy.dev/models/harbour-crane",
+      "author": "tevy",
+      "license": "CC0-1.0",
+      "bytes": 2685280,
+      "source_sha256": "24f133175c2e85914ca3b65ea3fa29a7313979b75d3bc4a0ba5ff98f652f69c9",
+      "sha256": "5a599726083659c77b3a5d75d889e194c673548443ea46e4dca592a689dc22b8",
+      "pack_bytes": 2589629,
+      "triangles": 64556,
+      "vertices": 87380,
+      "materials": 6,
+      "textures": 3,
+      "max_width": 2048,
+      "min_xyz": [
+        -25.99995994567871,
+        -0.019999999552965164,
+        -30.239620208740234
+      ],
+      "max_xyz": [
+        25.99995994567871,
+        52.82500076293945,
+        66.84999084472656
+      ]
+    },
+    {
+      "type": "lighthouse",
+      "appearance": "",
+      "mesh": "library/E1/lighthouse",
+      "source": "https://tevy.dev/models/lighthouse/v2/lod0.glb",
+      "page": "https://tevy.dev/models/lighthouse",
+      "author": "tevy",
+      "license": "CC0-1.0",
+      "bytes": 2797900,
+      "source_sha256": "0ee4b4231309127f436f9adb3fdc4427ab9369eda62e4b8df3740c3e28730425",
+      "sha256": "d8ad239c2f9729bba57a47cd8fe9cef2cf99ad169d7e28bceb3cd171bd298bf5",
+      "pack_bytes": 2986840,
+      "triangles": 19140,
+      "vertices": 25811,
+      "materials": 12,
+      "textures": 22,
+      "max_width": 512,
+      "min_xyz": [
+        -14.7499418258667,
+        -0.050000011920928955,
+        -9.176021575927734
+      ],
+      "max_xyz": [
+        10.280808448791504,
+        29.6200008392334,
+        7.936892986297607
+      ]
+    }
+  ],
+  "conversion": "tevy static GLB LOD0, meshopt, Basis BC7 (<=2048), local X mirror, original UV, opaque PBR, preserved index sets, uniform scale."
+}

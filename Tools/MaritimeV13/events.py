@@ -27,7 +27,7 @@ def event(family,kind,seq,oid=None,**extra):
 
 def single(frames,ids,events):
     for oid in ids:
-        last=None; blocked=False; gap=0
+        last=None; blocked=False; gap=0; gap_states=set()
         for f in frames:
             l=f['labels'][oid]
             if l['target_visible']:
@@ -36,12 +36,18 @@ def single(frames,ids,events):
                     events.append(event(EVENTS[0],'first_visible',[f],oid))
                 elif gap:
                     mark(f,'K15',oid);note(f,'return_after_gap',oid);note(last,'before_gap',oid)
+                    # D1 requires an uninterrupted, supported gap. Legacy V13 keeps its original policy.
+                    audited='annotation_confidence' in l
+                    if audited:blocked=gap_states=={'full'}
+                    kind='return_after_occlusion' if blocked else 'return_after_no_projection'
+                    if audited and not blocked and gap_states!={'no_projection'}:
+                        kind='return_after_mixed_or_unresolved_gap'
                     if blocked:mark(f,'K09',oid)
-                    events.append(event(EVENTS[4],'return_after_occlusion' if blocked else 'return_after_no_projection',
+                    events.append(event(EVENTS[4],kind,
                                         [f],oid,prior_visible_tick=last['simulation_tick'],missing_frames=gap,was_occluded=blocked))
-                last=f;blocked=False;gap=0
+                last=f;blocked=False;gap=0;gap_states.clear()
             elif last is not None:
-                gap+=1; blocked|=l['state']=='full'
+                gap+=1; blocked|=l['state']=='full';gap_states.add(l['state'])
         for typ,seq in spans(frames,lambda f:f['labels'][oid]['state'] if f['labels'][oid]['state'] in ('full','no_projection') else None):
             if typ=='no_projection':
                 if seq[0] is not frames[0]:note(seq[0],'left_projection',oid)

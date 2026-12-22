@@ -95,6 +95,10 @@
       ],
       "overviewWidth": 640,
       "overviewHeight": 360
+    },
+    {
+      "name": "recovery60",
+      "seconds": 60
     }
   ]
 }

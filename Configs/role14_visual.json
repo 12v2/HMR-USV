@@ -1,0 +1,44 @@
+{
+  "enabled": true,
+  "scenario": "S02",
+  "preset": "morning",
+  "trackingFov": 54,
+  "trackingMaxFov": 74,
+  "contextDegrees": 12,
+  "extraTraffic": [
+    {
+      "type": "WorkBoat",
+      "mode": "Stationary",
+      "x": 23,
+      "z": 82,
+      "speed": 0,
+      "heading": 138
+    }
+  ],
+  "weather": [
+    {
+      "name": "morning",
+      "visibilityMeters": 1550,
+      "sunIntensity": 1.22,
+      "sunElevation": 29,
+      "sunAzimuth": 128,
+      "reflection": 0.68,
+      "waveWeight": 0.3,
+      "windKph": 37,
+      "roughness": 0.17,
+      "shadowStrength": 0.71
+    },
+    {
+      "name": "mist",
+      "visibilityMeters": 235,
+      "sunIntensity": 0.77,
+      "sunElevation": 19,
+      "sunAzimuth": 115,
+      "reflection": 0.48,
+      "waveWeight": 0.22,
+      "windKph": 19,
+      "roughness": 0.28,
+      "shadowStrength": 0.3
+    }
+  ]
+}

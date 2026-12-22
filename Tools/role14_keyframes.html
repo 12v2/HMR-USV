@@ -1,0 +1,151 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HMR-USV · 关键帧复核</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#edf2f4;color:#162d40;font:14px/1.55 "Microsoft YaHei",sans-serif}
+header,.row,.bar{display:flex;align-items:center;gap:9px;flex-wrap:wrap}header{background:#102b3e;color:white;padding:14px 2.5%}header b{font-size:19px;margin-right:auto}
+header b span{color:#73dec9;font:700 15px monospace;letter-spacing:1px;margin-right:18px}
+main{width:95%;max-width:1740px;margin:auto}.bar{padding:16px 0}.bar #count{margin-left:auto}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 356px;gap:18px}
+section,aside{background:white;padding:17px;border-radius:12px;border:1px solid #dbe4eb;align-self:start}
+button,select,input,textarea,.load{padding:8px 10px;border:1px solid #c9d6df;background:white;border-radius:6px;color:#163748;font:inherit}
+button,.load,select{cursor:pointer}button:hover,.load:hover{background:#e0f4f0}button.active,.primary{background:#006e66;color:white;border-color:#006e66}
+#view{position:relative;background:#0c2132;margin:13px 0;overflow:hidden;border-radius:6px}#view img,#boxes{width:100%;position:absolute;inset:0;display:block}
+#boxes{height:100%;pointer-events:none}#boxes rect{pointer-events:auto;cursor:pointer}#mask{filter:url(#visible);pointer-events:none}
+h2{font-size:17px;margin:0 0 7px}p{margin:7px 0}.dim,small{font-size:12px;color:#516678}#info{font-family:monospace;margin-left:auto}
+#tags span{display:inline-block;padding:4px 7px;background:#e2f3f0;color:#006b61;margin:6px 5px 3px 0;border-radius:5px}
+#timeline{flex:1;min-width:120px;accent-color:#007269}form>label{display:block;margin:9px 0 3px;color:#3c5766;font-size:13px}
+form>select,form>input,textarea{width:100%}#help{background:#f0f5f9;padding:10px;border-left:3px solid #2075a0}
+#facts{font-size:13px;margin:8px 0}details{margin:10px 0}summary{cursor:pointer}#msg{color:#995127}footer{padding:12px 0 20px;overflow-wrap:anywhere}
+#roleButtons{display:flex;gap:6px;flex-wrap:wrap}#other button{padding:5px 9px}#attributes label{display:inline-block;font-size:12px}
+@media(max-width:960px){.grid{grid-template-columns:1fr}.bar #count{margin:0}header b{width:100%}}
+</style>
+<svg width="0" height="0" style="position:absolute"><filter id="visible" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 0.12  0 0 0 0 1  0 0 0 0 0.75  0 .45 0 0 0"/></filter></svg>
+<header><b><span>HMR-USV</span>关键帧复核</b><span id="progress"></span><label class="load">载入进度<input type="file" id="load" accept=".json" hidden></label><button id="save" class="primary">导出人工标注 ↓</button></header>
+<main><div class="bar"><div id="roleButtons"></div><select id="tag"><option value="">全部标签</option></select><select id="kind"><option value="all">全部候选</option><option value="priority">优先复核 · 不同距离和角度</option><option value="clear">清晰且未截断</option><option value="cut">截断目标</option><option value="occ">部分或完全遮挡</option></select><span id="count"></span></div>
+<div class="grid"><section>
+<div class="row"><strong id="title"></strong><span id="info"></span></div>
+<div id="view"><img id="raw" alt="原始 RGB"><img id="mask" alt=""><svg id="boxes"></svg></div>
+<div class="row"><label><input type="checkbox" id="box" checked>可见框</label><label><input type="checkbox" id="tint" checked>选中目标掩码</label><label><input type="checkbox" id="truth">显示仿真类别与水面诊断</label><a id="original" target="_blank" rel="noopener">原图 ↗</a><span id="hint" class="dim"></span></div>
+<div class="row" style="margin:14px 0"><button id="prev">上一关键帧</button><button id="back">−1 帧</button><input id="timeline" type="range" min="0" value="0"><button id="next">+1 帧</button><button id="forward">下一关键帧</button></div>
+<div id="tags"></div><p id="reason" class="dim"></p><div id="other" class="row"></div><p id="taskLog" class="dim"></p>
+<details><summary>复核说明与标签边界</summary><p>先看原图，再打开框与掩码。绿色仅表示实例可见像素。截断表示目标跨出图像边界，遮挡表示传感器视线被挡住。完全遮挡时不画可见框。无投影不等于被遮挡。</p>
+<p>标签适用于当前整帧，目标编号指明命中实例。首次可见不等于成功上报。K02 只是几何清晰候选。K11 只说明多艇同刻可见。任务日志按关联的 RGB 帧显示，消息产生时刻可能晚于曝光。不得将复核页、真值或未来帧送入感知模型。</p>
+<p>人工结论按艇、帧和目标分别记录。看不清时留空类别并标为证据不足。若框错位，选需修正并写明原因。点击记录后请导出 JSON 保存进度，下一次载入继续。</p></details></section>
+<aside><h2>目标复核</h2><div class="row" id="targets"></div><div id="facts"></div><p id="help"></p>
+<form id="form"><label>复核人代号</label><input id="user" required maxlength="100" placeholder="输入代号">
+<label>角色判断</label><select id="judgment" required></select>
+<label>可辨识程度</label><select id="state" required><option value="">请选择</option><option value="clearly_recognizable">清晰可辨</option><option value="partially_recognizable">部分可辨</option><option value="insufficient_evidence">证据不足</option><option value="fully_occluded">完全遮挡</option><option value="out_of_view">画面外</option></select>
+<label>观察到的类别 · 无法确定请留空</label><input id="cls" placeholder="仅填写可从图像判断的类别">
+<details><summary>可见属性</summary><div id="attributes"></div></details>
+<label>可见框和掩码是否正确</label><select id="correct" required><option value="">请选择</option><option value="yes">正确</option><option value="no">不正确</option><option value="unreviewed">无法核实</option></select>
+<label>复核结论</label><select id="status" required><option value="">请选择</option><option value="approved">通过</option><option value="needs_correction">需修正</option><option value="ambiguous">存在歧义</option><option value="rejected">拒收</option></select>
+<label>角色证据（只按画面判断）</label><select id="evidence" required></select>
+<label>备注</label><textarea id="notes" maxlength="3000" rows="2" placeholder="记录判断依据或问题位置"></textarea>
+<button class="primary" id="record" style="width:100%">记录当前目标</button></form><p id="msg" role="status"></p><small>仅在本页暂存。关闭前请导出文件。人工结论不会覆盖原始真值。</small></aside></div>
+<footer class="dim" id="foot"></footer></main>
+<script>
+const D=__PAYLOAD__;
+const $=id=>document.getElementById(id), F=D.frames, boats=[...new Set(F.map(f=>f.usv_id))];
+const names=['环境搜索','目标识别','目标跟踪'], tips=['核对本艇此前画面，判断首次可见、重见或同时出现。','先看外形和可见属性。截断、遮挡或小目标无法判断时请拒识。','用前后帧追踪同一目标，区分出画、遮挡、重现和身份不确定。'];
+const questions=[['本艇首次可见','此前已见','多目标同时出现','无可见目标'],['可分辨船型','仅有局部证据','应拒识','非任务目标'],['开始跟踪','连续跟踪','遮挡','丢失','重新出现','身份不确定']];
+const roles=['environment_search','target_recognition','target_tracking'];
+const keyword={first_visible:'首次可见',first_clear:'首次清晰',image_change:'画面变化',target_moved:'位置变化',target_resized:'尺寸变化',posture_change:'姿态变化',aspect_change:'视角变化',task_transition:'任务事件',coverage_growth:'覆盖增长',sequence_end:'序列末帧',periodic:'定时采样',multiple_in_view:'多目标',scan_direction:'扫描方向改变',new_recognition_bin:'新观察条件',similar_class:'同类目标',partial_onset:'部分遮挡开始',occlusion_start:'完全遮挡开始',occlusion_end:'完全遮挡末帧',left_projection:'离开画面',return_after_gap:'重现',before_gap:'丢失前',shared_observation:'共同观测',traffic_relation:'交通交互',track_intersection:'航迹交叉',motion_turning:'转向',motion_acceleration:'加速',motion_deceleration:'减速',bright_patch:'亮斑',distant_small_target:'远处小目标'};
+let f, target, seq=[], list=[], votes=new Map(), unsaved=false, draft=false;
+const role=f=>roles.indexOf(f.role_id);
+const button=(div,label,fn,on)=>{let b=document.createElement('button');b.textContent=label;b.onclick=fn;b.className=on?'active':'';$(div).append(b)};
+const reviewable=t=>t.visible_pixels>0||t.state==='full';
+const allowed=(t,g)=>reviewable(t)&&(!$('tag').value||!g.tags[$('tag').value]?.length||g.tags[$('tag').value].includes(t.target_id))&&({all:true,priority:t.priority_review,clear:t.clear,cut:t.truncated,occ:t.state==='full'||t.state==='partial'})[$('kind').value];
+function filters(u){
+ seq=F.filter(g=>g.usv_id===u);list=seq.filter(g=>g.keyframe&&(!$('tag').value||g.tags[$('tag').value])&&(g.targets.some(t=>allowed(t,g))||($('kind').value==='all'&&!g.visible?.length&&g.targets.every(t=>t.state==='no_projection'))));
+ $('timeline').max=seq.length-1;$('count').textContent=list.length+' 个命中关键帧 / '+seq.length+' 帧';
+ $('roleButtons').replaceChildren();for(const v of boats)button('roleButtons',v+' '+names[role(F.find(g=>g.usv_id===v))],()=>{if(leave())filters(v)},v===u);
+ show(list[0]||seq[0]);
+}
+function leave(){return !draft||confirm('尚未点击记录，放弃本次填写？')}
+function show(g,id){
+ f=g;target=g.targets.find(t=>t.target_id===id)||g.targets.find(t=>allowed(t,g))||g.targets[0];
+ $('timeline').value=seq.indexOf(g);$('view').style.aspectRatio=g.size.join('/');$('raw').src=$('original').href=D.raw+g.image_ref;
+ $('title').textContent=g.usv_id+'  /  '+names[role(g)]+'  ·  '+(g.keyframe?'关键帧':'连续帧');
+ $('info').textContent='F'+g.frame_id+'   '+(g.simulation_tick/50).toFixed(2)+' s   '+g.size.join(' × ');
+ $('tags').replaceChildren();for(const [k,v] of Object.entries(g.tags)){let s=document.createElement('span');s.textContent=k+' '+D.tags[k]+' '+v.map(x=>x.replace('DYN_','')).join(' / ');$('tags').append(s)}
+ $('reason').textContent=list.length?(g.selection.length?'入选依据  '+g.selection.map(x=>keyword[x]||x).join(' · '):'保留时序上下文'):'当前筛选没有命中，显示该艇连续帧。';
+ $('other').replaceChildren();$('other').textContent='同刻视角';
+ for(const x of F.filter(x=>x.simulation_tick===g.simulation_tick))button('other',x.usv_id,()=>{if(leave()){const id=target.target_id;filters(x.usv_id);show(x,id)}},x===g);
+ $('taskLog').textContent='关联日志  '+([...new Set(g.task_evidence.map(x=>x.event_type+' @ '+(x.simulation_tick/50).toFixed(2)+'s'))].join(' · ')||'无');
+ $('help').textContent=tips[role(g)];$('foot').textContent=D.sc+'  /  '+D.mid+'  /  '+g.timestamp_utc;
+ choose(target)
+}
+function choose(t){
+ target=t;draft=false;$('msg').textContent='';
+ $('targets').replaceChildren();for(const l of f.targets)button('targets',l.target_id.slice(-2)+(votes.has(l.review_key)?' ✓':!reviewable(l)?' −':''),()=>{if(leave())choose(l)},l===t);
+ const prev=votes.get(t.review_key),v=prev?.vote||{};
+ $('judgment').replaceChildren(new Option('请选择',''));
+ D.prompts[f.role_id].forEach((k,i)=>$('judgment').add(new Option(questions[role(f)][i],k)));$('judgment').add(new Option('待判断','uncertain'));
+ $('evidence').replaceChildren(new Option('请选择依据',''));
+ for(const [code,title] of Object.entries(D.evidence[f.role_id]))$('evidence').add(new Option(title,code));
+ $('evidence').add(new Option('证据不足','insufficient'));
+ $('evidence').value=prev?.evidence||'';
+ $('judgment').value=prev?.judgment||'';$('state').value=v.recognizability||'';$('correct').value=v.annotation_correct||'';$('status').value=v.semantic_review_status||'';$('notes').value=v.review_notes||'';$('cls').value=v.observed_class||'';
+ if(v.reviewed_by)$('user').value=v.reviewed_by;
+ for(const el of $('attributes').querySelectorAll('input'))el.checked=(v.visible_attributes||[]).includes(el.value);
+ $('record').disabled=!reviewable(t);$('form').hidden=!reviewable(t);
+ $('progress').textContent='已记录 '+votes.size+' 项'+(unsaved?' · 未导出':'');paint()
+}
+function paint(){
+ const t=target,[w,h]=f.size;$('facts').textContent=t.target_id+' · '+({full:'画面内完全遮挡',partial:'部分遮挡',visible:'可见',water_only:'水面以上无投影',unresolved:'遮挡来源不明',no_projection:'无投影，跳过视觉标注'})[t.state]+(t.truncated?' · 截断':'')+(t.state==='no_projection'?'':' · '+t.visible_pixels+' px · 含水面总损失 '+(100*t.occlusion_ratio).toFixed(1)+'% · '+t.distance_m.toFixed(1)+' m')+($('truth').checked?' · 仿真语义 '+t.semantic.class_name+' · 资产外观 '+t.visual_class+' · '+t.semantic.mapping_status:'');
+ $('hint').textContent=t.clear?'几何清晰候选，待人工核对':'';
+ const audit=t.water_audit;
+ if(t.priority_review)$('hint').textContent+=' · 优先复核';
+ if(audit && $('truth').checked){
+   const pct=v=>v===null?'无法判定':(v*100).toFixed(1)+'%';
+   $('facts').textContent+=' · 水面遮挡 '+pct(audit.water_loss)+' · 额外遮挡 '+pct(audit.extra)+' · 边缘 '+audit.edge_test;
+ }
+ $('mask').hidden=!($('tint').checked&&t.mask_ref&&t.visible_pixels);$('mask').style.display=$('mask').hidden?'none':'block';
+ if(!$('mask').hidden)$('mask').src=D.raw+D.source+'/'+t.mask_ref;
+ const svg=$('boxes');svg.replaceChildren();svg.setAttribute('viewBox','0 0 '+w+' '+h);
+ if(!$('box').checked)return;
+ function add(n,a){let e=document.createElementNS('http://www.w3.org/2000/svg',n);for(let k in a)e.setAttribute(k,a[k]);svg.append(e);return e}
+ for(const l of f.targets.filter(l=>l.bbox_xyxy?.length).sort((a,b)=>b.visible_pixels-a.visible_pixels)){
+ const [x,y,r,b]=l.bbox_xyxy,c=l===t?'#ffbf36':'#60fff0';
+ add('rect',{x,y,width:r-x,height:b-y,fill:'none',stroke:c,'stroke-width':l===t?3:1.5,'vector-effect':'non-scaling-stroke'}).onclick=()=>{if(leave())choose(l)};
+ add('text',{x:Math.min(x,w*.91),y:Math.max(y-5,w*.018),fill:c,'font-size':w*.016,stroke:'#0c2132','stroke-width':w*.003,'paint-order':'stroke'}).textContent=l.target_id;
+ }}
+
+for(const [k,v] of Object.entries(D.tags))$('tag').add(new Option(k+' '+v,k));
+for(const k of D.attributes){const l=document.createElement('label'),i=document.createElement('input');i.type='checkbox';i.value=k;l.append(i,k+' ');$('attributes').append(l)}
+for(const id of ['tint','box','truth'])$(id).onchange=paint;
+for(const id of ['tag','kind'])$(id).onchange=()=>{if(leave())filters(f.usv_id)};
+function move(step,key){const a=step>0?list:[...list].reverse(),g=key?a.find(g=>step*(g.frame_id-f.frame_id)>0):seq[seq.indexOf(f)+step];if(g&&leave())show(g,key?null:target.target_id)}
+$('back').onclick=()=>move(-1,false);$('next').onclick=()=>move(1,false);$('prev').onclick=()=>move(-1,true);$('forward').onclick=()=>move(1,true);
+$('timeline').onchange=()=>{if(leave())show(seq[+$('timeline').value],target.target_id);else $('timeline').value=seq.indexOf(f)};
+$('form').oninput=()=>{draft=true};
+$('form').onsubmit=e=>{
+ e.preventDefault();
+ const v={reviewed_by:$('user').value.trim(),review_notes:$('notes').value,visible_attributes:[...$('attributes').querySelectorAll('input:checked')].map(i=>i.value),semantic_review_status:$('status').value,recognizability:$('state').value,observed_class:$('cls').value.trim(),exception:$('judgment').value==='non_target'?'non_target':'',annotation_correct:$('correct').value};
+ if(f.targets.some(z=>z.visual_class.includes('proxy')&&z.visual_class.toLowerCase()===v.observed_class.toLowerCase()))return alert('请按视觉证据填写类别，不可填入代理资产名称');
+ if(!v.reviewed_by)return alert('请填写复核人代号');
+ if(v.semantic_review_status==='approved'&&(v.annotation_correct!=='yes'||v.recognizability==='out_of_view'||(v.recognizability==='fully_occluded')!==(target.state==='full')))return alert('几何与人工判断冲突，请标记需修正或存在歧义');
+ if(['insufficient_evidence','fully_occluded'].includes(v.recognizability)&&(v.observed_class||v.visible_attributes.length))return alert('证据不足，请清空类别和可见属性');
+ const k=target.review_key;votes.set(k,{key:k,vote:v,evidence:$('evidence').value,judgment:$('judgment').value});unsaved=true;choose(target);$('msg').textContent='已暂存，请在关闭前导出。'
+};
+$('save').onclick=async()=>{
+ if(draft)return alert('请先记录当前目标');if(!votes.size)return alert('尚未记录');
+ const json=JSON.stringify({mission_id:D.mid,digest:D.digest,items:[...votes.values()]},null,2);
+ const name='Role14-'+D.mid+'-'+Date.now()+'.json';
+ if(window.showSaveFilePicker){
+ try{const file=await window.showSaveFilePicker({suggestedName:name,types:[{description:'JSON',accept:{'application/json':['.json']}}]});const w=await file.createWritable();await w.write(json);await w.close()}
+ catch(e){if(e.name==='AbortError')return;return alert(e.message)}
+ }else{const a=document.createElement('a');a.download=name;a.href=URL.createObjectURL(new Blob([json],{type:'application/json'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)}
+ unsaved=false;$('progress').textContent='已导出 '+votes.size+' 项'
+};
+$('load').onchange=async e=>{
+ try{const doc=JSON.parse(await e.target.files[0].text()), known=new Set(F.flatMap(g=>g.targets.filter(reviewable).map(t=>t.review_key)));
+ if(doc.mission_id!==D.mid||doc.digest!==D.digest||!Array.isArray(doc.items)||doc.items.some(x=>!known.has(x.key)||!x.vote||typeof x.vote.reviewed_by!=='string'||!Array.isArray(x.vote.visible_attributes)))throw Error('航次、版本或标注格式不匹配');
+ if((unsaved||draft)&&!confirm('替换尚未导出的进度？'))return;
+ votes=new Map(doc.items.map(x=>[x.key,x]));unsaved=false;choose(target)
+ }catch(err){alert(err.message)}finally{e.target.value=''}
+};
+window.onbeforeunload=e=>{if(unsaved||draft){e.preventDefault();e.returnValue=''}};
+$('raw').onerror=()=>{$('msg').textContent='原图无法读取，请核对数据目录。'};
+filters(boats[0])
+</script></html>

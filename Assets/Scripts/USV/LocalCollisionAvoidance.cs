@@ -10,6 +10,8 @@ namespace HmrUsv
         public bool enabled,steer;
         public float speedLimit,headingDeg;
         public float parallelDeg,shiftSeconds;
+        // Transient control state only. No changes to the archived command schema.
+        [NonSerialized] internal bool rejoin;
     }
     [Serializable] public struct Decision
     {

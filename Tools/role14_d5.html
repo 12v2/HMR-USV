@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HMR-USV · 人工复核</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#edf2f5;color:#192d40;font:14px/1.5 system-ui,"Microsoft YaHei",sans-serif}
+header,.row,nav,.bar,footer{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header{padding:15px 3%;color:white;background:#102737}header strong{font-size:18px;letter-spacing:.5px}header small{color:#b5cedc}
+main{width:95%;max-width:1700px;margin:auto;padding-bottom:40px}
+button,input,textarea,select{font:inherit;background:white;color:inherit;padding:8px 11px;border:1px solid #ced9df;border-radius:7px;max-width:100%}
+button{cursor:pointer;font-weight:550}button:hover{border-color:#128379;color:#08756b}
+button:disabled{opacity:.45;cursor:default}button.on,button.primary{background:#087466;border-color:#087466;color:white}
+header button,header input{color:#14283a}header button{background:#dceeed}header input{width:148px}
+nav{margin:18px 0 12px}nav button{padding:10px 18px}nav b{font-size:13px;opacity:.8;margin-left:10px}
+.push{margin-left:auto}.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(340px,31%);gap:18px;align-items:start}
+section,aside{background:white;border-radius:12px;min-width:0;border:1px solid #dbe4e8;box-shadow:0 2px 5px #15324407}
+.bar{padding:12px 16px}.bar select{max-width:36%}.stage{background:#0c1b28;color:white;position:relative}
+canvas{display:block;width:100%;height:auto;max-height:59vh;object-fit:contain;cursor:zoom-in}
+.stage .row{padding:10px 14px;background:#172e40}.stage button{background:#233f53;color:#fff;border-color:#426076;padding:5px 10px}
+input[type=checkbox]{accent-color:#078475;vertical-align:middle}.muted,small{color:#617688}.stage small{color:#bdced9}
+#strip{display:flex;overflow:auto;gap:8px;padding:12px 16px}#strip button{min-width:78px;padding:4px;font-size:12px}
+#strip img{width:98px;display:block;aspect-ratio:16/9;margin-bottom:4px}#strip button.on{box-shadow:0 0 0 2px #086760}
+aside{padding:18px}h2,h3{margin:0 0 8px;font-size:18px}h3{font-size:15px}
+#question{background:#eff6f6;border-left:3px solid #0b897b;padding:12px;margin-bottom:12px}
+label.field{display:block;font-size:13px;font-weight:600;margin:10px 0}label.field select,textarea{display:block;width:100%;margin-top:4px;font-weight:400}
+textarea{resize:vertical;min-height:65px}details{margin:10px 0;overflow-wrap:anywhere}summary{cursor:pointer;color:#12685e;font-weight:550}
+pre{background:#f4f6f7;padding:10px;max-height:270px;overflow:auto;font:13px/1.5 Consolas,monospace;white-space:pre-wrap;word-break:break-word}
+#notice{border-radius:8px;font-size:14px;padding:10px 14px;margin-bottom:12px;background:#deeeec;color:#135954}
+#notice.bad{color:#9c3c12;background:#ffeadc;position:sticky;top:0;z-index:3}
+#below{padding:4px 16px 16px}#meta{font-variant-numeric:tabular-nums}
+#attrs label{margin-right:10px;display:inline-block}footer{border-top:1px solid #e2e7eb;padding-top:14px}footer button.primary{flex:1}
+progress{accent-color:#0b8a78;width:95px;height:9px}#list{width:280px}
+@media(max-width:960px){.layout{grid-template-columns:1fr}.bar select{max-width:100%}.push{margin-left:0}}
+</style>
+<header><strong>HMR-USV　/　人工复核</strong><small id="source">D5 · 正在读取航次</small>
+<span class="push"></span><input id="name" placeholder="复核人姓名或代号" maxlength="64"><button id="login">载入进度</button><button id="export" disabled>导出我的记录</button></header>
+<main><nav id="tabs"></nav>
+<div id="notice">正在核对数据版本…</div>
+<div class="layout">
+<section>
+<div class="bar"><select id="boat" aria-label="角色"><option value="">全部角色</option><option value="environment_search">环境搜索</option><option value="target_recognition">目标识别</option><option value="target_tracking">目标跟踪</option></select>
+<select id="filter" aria-label="进度"><option value="all">全部进度</option><option value="new">未复核</option><option value="done">已记录</option><option value="issues">存在问题</option></select>
+<select id="list" aria-label="任务"></select><span class="push"></span><button id="prev">上一项</button><button id="next">下一项</button></div>
+<div class="stage"><div class="row"><b id="meta"></b><span class="push"></span><label><input type="checkbox" id="box" checked>目标框</label><label><input type="checkbox" id="mask">可见掩码</label><button id="zoom">局部放大</button></div>
+<canvas id="view" width="960" height="540"></canvas><div class="row"><button id="back">‹ 前帧</button><button id="forward">后帧 ›</button><button id="anchor">回到标注帧</button><small id="frame"></small></div></div>
+<div id="strip"></div><div id="below"></div>
+</section>
+<aside><h2 id="title">复核记录</h2><div id="question"></div>
+<details id="auto"><summary>查看自动标注与候选答案</summary><pre id="answer"></pre></details>
+<div id="form"></div>
+<label class="field">复核结论<select id="status"><option value="">请选择</option><option value="approved">通过</option><option value="needs_correction">需修正</option><option value="ambiguous">存疑 / 证据不足</option><option value="rejected">拒收</option></select></label>
+<label class="field" id="fix" hidden style="display:none">建议答案<textarea id="correction" maxlength="5000"></textarea></label>
+<label class="field">复核说明<textarea id="note" placeholder="未通过时请说明问题与依据" maxlength="3000"></textarea></label>
+<footer><button id="save" class="primary">保存并继续</button><button id="stay">仅保存</button><small id="stamp"></small></footer></aside>
+</div></main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), names={image:'目标图像',qa:'角色问答',chain:'跨艇交接',gap:'消失与重现'};
+const role={environment_search:'环境搜索',target_recognition:'目标识别',target_tracking:'目标跟踪'};
+const words={first_in_view:'首次进入视野',already_visible:'此前已见',multiple_contacts:'多目标同时出现',no_visible_contact:'未看到目标',identifiable:'可以辨认',partial_evidence:'部分可辨',abstain:'拒识',non_target:'非目标',acquired:'初次捕获',continuous:'连续可见',occluded:'被遮挡',lost:'丢失',reappeared:'重新出现',identity_uncertain:'身份难以确认',uncertain:'无法判断',mast:'桅杆',antenna:'天线',crane:'吊机',fishing_equipment:'渔具',container_stack:'集装箱',rescue_equipment:'救生设备',hull_color:'船体颜色',hull_type:'船体形态',cabin:'驾驶室',hull_structure:'船体结构'};
+const stages={CANDIDATE_DISCOVERED:'搜索上报',RECOGNITION_RESPONSE:'识别回复',HANDOFF_ACK:'跟踪回执'};
+const options={qa:{supported:'答案有依据',incorrect:'答案有误',insufficient:'无法根据证据回答',invalid:'问题不成立'},chain:{same:'画面支持为同一目标',different:'画面显示目标不同',incomplete:'交接环节不完整',uncertain:'无法确认身份'},gap:{occlusion:'完全遮挡后重现',out_of_view:'无投影后再可见',mixed:'混合原因',uncertain:'原因无法判断'}};
+const txt=(id,s)=>$(id).textContent=s, notice=(s,bad=false)=>{txt('notice',s);$('notice').className=bad?'bad':''};
+let cfg,frames,tasks,items=[],current=null,index=0,pos=0,user='',votes={},kind='image',dirty=false,busy=false,serial=0,zoom=false,seen=new Set(),ready=false;
+const ask=()=>!busy&&(!dirty||confirm('尚未保存本项，放弃修改并离开？'));
+async function api(path,data){
+ const r=await fetch(path,data?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)}:{});
+ const x=await r.json();if(!r.ok)throw Error(x.error||'无法连接本地复核服务');return x
+}
+function optionList(el,entries,val){
+ el.replaceChildren(...entries.map(([v,t])=>new Option(t,v)));
+ el.value=val??''
+}
+function field(id,title,values,val){
+ const label=document.createElement('label');label.className='field';label.textContent=title;
+ const el=document.createElement('select');el.id=id;label.append(el);$('form').append(label);
+ optionList(el,[['','请选择'],...Object.entries(values)],val)
+}
+function tabs(){
+ $('tabs').replaceChildren();
+ for(const k in names){
+  const all=tasks.filter(x=>x.kind===k),b=document.createElement('button');b.id='tab_'+k;
+  b.className=kind===k?'on':'';b.textContent=names[k]+'　'+all.filter(x=>votes[x.key]).length+' / '+all.length;
+  b.onclick=()=>{if(!ask())return;kind=k;$('boat').value='';$('filter').value='all';refresh()};$('tabs').append(b)
+ }
+ const span=document.createElement('span');span.className='push';span.textContent=(user||'只读预览')+'　已记录 '+Object.keys(votes).length+' / '+tasks.length;
+ const prog=document.createElement('progress');prog.max=tasks.length;prog.value=Object.keys(votes).length;
+ $('tabs').append(span,prog)
+}
+function refresh(preferred){
+ tabs();$('boat').disabled=kind==='chain';
+ const filter=$('filter').value;
+ items=tasks.filter(t=>t.kind===kind&&(!$('boat').value||t.role===$('boat').value)).filter(t=>{
+  let v=votes[t.key];return filter==='all'||(filter==='new'&&!v)||(filter==='done'&&v)||(filter==='issues'&&v&&v.decision.status!=='approved')
+ });
+ let i=items.findIndex(t=>t.key===preferred);if(i<0)i=items.findIndex(t=>!votes[t.key]);
+ optionList($('list'),items.map((t,j)=>[String(j),(votes[t.key]?'✓ ':'')+(j+1)+' · '+t.boat+' / F'+frames[t.refs[t.anchor]].frame_id+' '+(t.targets[t.anchor]||t.task||'')]),String(Math.max(i,0)));
+ select(Math.max(0,i))
+}
+function select(i){
+ index=i;current=items[i];dirty=false;seen=new Set();zoom=false;ready=false;serial++;
+ $('list').value=String(i);$('prev').disabled=!current||!i;$('next').disabled=!current||i===items.length-1;
+ for(const el of document.querySelectorAll('aside,.stage,#strip,#below'))el.style.display=current?'':'none';
+ if(!current){notice('当前筛选下没有任务，可以切换进度或角色。');return}
+ const t=current,v=votes[t.key],d=v?.decision||{},vote=d.vote||{};
+ txt('title',(index+1)+' / '+items.length+'　'+(kind==='chain'?'三艇协同':role[t.role]));
+ txt('question',t.question||({image:'核对标注帧中的可见轮廓、船型和遮挡。前后帧仅作参考。',chain:'查看各阶段画面与消息记录。交接是否完整？视觉证据能否支持是同一目标？',gap:'逐帧检查消失前后的画面。区分完全遮挡、离开画面及混合原因。'})[kind]);
+ $('auto').open=false;txt('answer',JSON.stringify(t.auto,null,2));$('form').replaceChildren();
+ if(kind==='image'){
+  field('category','肉眼可确认的船型（无证据时留空）',cfg.classes,vote.observed_class);
+  field('clarity','可辨程度',{clearly_recognizable:'清晰可辨',partially_recognizable:'部分可辨',insufficient_evidence:'证据不足',fully_occluded:'完全遮挡'},vote.recognizability);
+  field('occlusion','额外遮挡（不含水面）',{clear:'无明显额外遮挡',partial:'部分遮挡',full:'完全遮挡',unknown:'无法判断'},d.occlusion);
+  field('judgment','角色判断',Object.fromEntries([...cfg.prompts[t.role],'uncertain'].map(x=>[x,words[x]])),d.judgment);
+  field('evidence','主要画面依据',{...cfg.evidence[t.role],insufficient:'证据不足'},d.evidence);
+  const attrs=document.createElement('details');attrs.id='attrs';attrs.innerHTML='<summary>可见属性（选填）</summary>';
+  for(let key of cfg.attributes.filter(k=>words[k])){let l=document.createElement('label'),b=document.createElement('input');b.type='checkbox';b.value=key;b.checked=vote.visible_attributes?.includes(key)||false;l.append(b,words[key]);attrs.append(l)}
+  $('form').append(attrs)
+ }else field('judgment','人工判断',options[kind],d.judgment);
+ $('status').value=d.status||'';$('note').value=d.note||'';$('correction').value=d.suggested_answer||'';fix();
+ txt('stamp',v?'上次记录　'+new Date(v.review_timestamp).toLocaleString():'尚未复核');
+ $('strip').replaceChildren();$('below').replaceChildren();
+ t.refs.forEach((uid,j)=>{const f=frames[uid],b=document.createElement('button'),img=new Image();
+  img.src='media/'+f.image;b.append(img,(kind==='chain'?stages[t.stages[j]]:'F'+f.frame_id)+(j===t.anchor&&kind==='image'?' · 标注':''));
+  b.onclick=()=>draw(j);$('strip').append(b)
+ });
+ const info=document.createElement('div');info.className='muted';
+ info.textContent=kind==='chain'?'图片对应消息发送时最近的曝光，三艇画面不一定同步。':kind==='qa'?'只按给定观测窗口判断。目标序号按'+(t.role==='target_tracking'?'首帧':'末帧')+'由左至右排列。':kind==='gap'?'首尾帧之间是完整缺口。不可见时没有目标框。':'黄色框标出指定目标，绿色显示可见掩码。点击画面放大，保存前请回到标注帧。';
+ $('below').append(info);
+ if(t.log){let p=document.createElement('pre');p.textContent=t.log.map(([type,a,b,s,r])=>a+' → '+b+'   '+type+'   '+(s/cfg.hz).toFixed(2)+' s → '+(r===null?'未送达':(r/cfg.hz).toFixed(2)+' s')).join('\n');$('below').append(p)}
+ notice(user?'保存后自动写入本地人工标注目录。自动标签不会被修改。':'先填写右上角的复核人代号，点击“载入进度”。预览时不会产生人工记录。');
+ draw(t.anchor)
+}
+
+function fix(){$('fix').style.display=kind==='qa'&&$('status').value==='needs_correction'?'block':'none'}
+function loadPic(k){
+ return new Promise((resolve,reject)=>{let im=new Image();im.onload=()=>resolve(im);im.onerror=()=>reject(Error('图片读取失败'));im.src='media/'+k})
+}
+function locks(){
+ for(const id of ['save','stay'])$(id).disabled=busy||!user||!ready||$('name').value.trim()!==user;
+ $('export').disabled=busy||!user||$('name').value.trim()!==user;
+}
+async function draw(j){
+ if(!current||busy||j<0||j>=current.refs.length)return;
+ const n=++serial,t=current,f=frames[t.refs[j]],id=t.targets[j],target=f.targets[id],canvas=$('view'),ctx=canvas.getContext('2d');
+ pos=j;ready=false;locks();ctx.clearRect(0,0,canvas.width,canvas.height);
+ [...$('strip').children].forEach((b,i)=>b.classList.toggle('on',j===i));
+ $('back').disabled=j===0;$('forward').disabled=j===t.refs.length-1;
+ txt('meta',f.usv_id+'　F'+f.frame_id+'　'+(f.simulation_tick/cfg.hz).toFixed(2)+' s');
+ txt('frame',(j+1)+' / '+t.refs.length+'　'+f.size.join(' × ')+(target?'　'+target.visible_pixels+' px':''));
+ try{
+  const img=await loadPic(f.image);if(serial!==n)return;
+  let [w,h]=f.size;if(img.width!==w||img.height!==h)throw Error('图片尺寸与记录不符');
+  canvas.width=w;canvas.height=h;
+  const rect=target?.bbox_xyxy;
+  let scale=1;
+  if(zoom){
+    let x=w/2,y=h/2;scale=2;
+    if(rect?.length){const [l,a,r,b]=rect;x=(l+r)/2;y=(a+b)/2;scale=Math.max(1,Math.min(8,w/(r-l)/1.6,h/(b-a)/1.6))}
+    ctx.scale(scale,scale);ctx.translate(-Math.min(w-w/scale,Math.max(0,x-w/scale/2)),-Math.min(h-h/scale,Math.max(0,y-h/scale/2)))
+  }
+  txt('zoom',zoom?'查看全图':'局部放大');canvas.style.cursor=zoom?'zoom-out':'zoom-in';
+  ctx.drawImage(img,0,0);
+  let targets=id?[id]:(t.order||Object.keys(f.targets));
+  for(let key of targets){
+    let l=f.targets[key];if(!l?.target_visible)continue;
+    if($('mask').checked){
+      const mask=await loadPic(l.mask);if(serial!==n)return;
+      if(mask.width!==w||mask.height!==h)throw Error('掩码尺寸与记录不符');
+      let c=document.createElement('canvas');c.width=w;c.height=h;
+      let m=c.getContext('2d');m.drawImage(mask,0,0);
+      let px=m.getImageData(0,0,w,h),d=px.data,count=0;
+      for(let k=0;k<d.length;k+=4){if(d[k+1]===255){count++;d[k]=12;d[k+2]=172;d[k+3]=130}else d[k+3]=0}
+      if(count!==l.visible_pixels)throw Error('掩码像素量异常');
+      m.putImageData(px,0,0);ctx.drawImage(c,0,0)
+    }
+    if($('box').checked){
+      const [x,y,r,b]=l.bbox_xyxy,s=w/850/scale;
+      ctx.lineWidth=2*s;ctx.strokeStyle='#ffce42';ctx.strokeRect(x,y,r-x,b-y);
+      if(!id){ctx.font='bold '+(15*s)+'px sans-serif';ctx.fillStyle='#ffce42';ctx.fillText(String(targets.indexOf(key)+1),x,Math.max(17*s,y-5*s))}
+    }
+  }
+  ready=true;seen.add(j);locks()
+ }catch(e){if(n===serial)notice(e.message,true)}
+}
+async function save(next){
+ if(busy||!current||!ready||!user||$('name').value.trim()!==user)return;
+ if(kind==='image'&&pos!==current.anchor)return notice('请先回到标注帧，确认复核对象。',true);
+ if(kind!=='image'&&seen.size!==current.refs.length)return notice('请先检查全部相关画面，已查看 '+seen.size+' / '+current.refs.length+' 帧。',true);
+ if(!$('auto').open)return notice('请展开并核对自动标注与候选答案后再保存。',true);
+ const decision={status:$('status').value,note:$('note').value,judgment:$('judgment').value,correction:$('correction').value};
+ if(!decision.status||!decision.judgment)return notice('请选择人工判断和复核结论。',true);
+ if(kind==='image')Object.assign(decision,{category:$('category').value,clarity:$('clarity').value,
+  occlusion:$('occlusion').value,evidence:$('evidence').value,attributes:[...document.querySelectorAll('#attrs input:checked')].map(x=>x.value)});
+ let key=current.key,rev=votes[key]?.revision||0;
+ busy=true;locks();document.querySelector('main').inert=true;
+ try{
+  const result=await api('save',{digest:cfg.digest,user,key,revision:rev,decision});
+  votes[key]=result;dirty=false;busy=false;
+  const following=[...items.slice(index+1),...items.slice(0,index)].find(t=>!votes[t.key]);
+  refresh(next&&following?following.key:key);
+  notice('已保存第 '+result.revision+' 号记录 · '+user+(next&&!following?'　当前列表已无其他待复核项。':''))
+ }catch(e){notice(e.message,true)}finally{busy=false;document.querySelector('main').inert=false;locks()}
+}
+$('login').onclick=async()=>{
+ if(!tasks||!ask())return;
+ const name=$('name').value.trim();
+ try{busy=true;locks();const history=await api('progress',{user:name});user=name;votes=history;busy=false;refresh()}
+ catch(e){notice(e.message,true)}finally{busy=false;locks()}
+};
+$('name').oninput=locks;
+$('export').onclick=async()=>{try{const x=await api('export',{user});notice('已导出 '+x.count+' 条已保存记录至 '+x.file)}catch(e){notice(e.message,true)}};
+$('save').onclick=()=>save(true);$('stay').onclick=()=>save(false);
+$('list').onchange=()=>{if(ask())select(Number($('list').value));else $('list').value=String(index)};
+for(let id of ['boat','filter'])$(id).onchange=()=>{if(ask())refresh();else $(id).value=$(id).dataset.last|| (id==='boat'?'':'all')};
+for(let id of ['boat','filter'])$(id).onfocus=()=>$(id).dataset.last=$(id).value;
+$('prev').onclick=()=>{if(ask())select(index-1)};$('next').onclick=()=>{if(ask())select(index+1)};
+$('back').onclick=()=>draw(pos-1);$('forward').onclick=()=>draw(pos+1);$('anchor').onclick=()=>draw(current.anchor);
+$('mask').onchange=$('box').onchange=()=>draw(pos);$('view').onclick=$('zoom').onclick=()=>{zoom=!zoom;draw(pos)};
+$('status').onchange=fix;
+document.querySelector('aside').oninput=()=>dirty=true;
+window.onbeforeunload=e=>{if(dirty){e.preventDefault();e.returnValue=''}};
+document.onkeydown=e=>{if(!current||e.target.matches('input,select,textarea'))return;
+ if(e.key==='ArrowLeft')draw(pos-1);if(e.key==='ArrowRight')draw(pos+1)};
+locks();
+api('data').then(data=>{({cfg,frames,tasks}=data);txt('source','D5　·　'+cfg.scenario+'　/　'+cfg.edition+'　/　'+cfg.mission.slice(8,23));refresh()}).catch(e=>notice(e.message,true))
+</script></html>

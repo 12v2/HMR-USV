@@ -8,12 +8,13 @@ namespace HmrUsv
     internal sealed class MaritimeView
     {
         readonly Transform parent, vessel;
-        readonly bool harbor;
+        readonly bool harbor,denseHarbor;
         readonly Dictionary<string,Material> materials=new Dictionary<string,Material>();
         readonly Shader standard=Shader.Find("Standard");
 
-        public MaritimeView(Transform parent,Transform source,string scenario)
+        public MaritimeView(Transform parent,Transform source,string scenario,bool denseHarbor=false)
         {
+            this.denseHarbor=denseHarbor;
             this.parent=parent;vessel=source;harbor=scenario=="S02"||scenario=="S08";
         }
 
@@ -27,7 +28,67 @@ namespace HmrUsv
             return surface;
         }
         readonly List<Mesh> meshes=new List<Mesh>();
-        public void Dispose(){foreach(var mesh in meshes)UnityEngine.Object.Destroy(mesh);foreach(var m in materials.Values)UnityEngine.Object.Destroy(m);materials.Clear();}
+        readonly E1Meshes detailed=new E1Meshes();
+        public void Dispose(){detailed.Dispose();foreach(var mesh in meshes)UnityEngine.Object.Destroy(mesh);foreach(var m in materials.Values)UnityEngine.Object.Destroy(m);materials.Clear();}
+
+        // Reuse the chart footprint and existing collider for all port fixtures.
+        // Facility meshes belong to the obstacle, not the dynamic target population.
+        void PortFacility(MaritimeObject o,Transform body)
+        {
+            var size=o.local_size;
+            float deck=o.visual=="shore"?1.1f:1.35f;
+            float bottom=body.position.y-size.y*.5f;
+            float freeboard=body.position.y+size.y*.5f-deck;
+            var baseObject=GameObject.CreatePrimitive(PrimitiveType.Cube);
+            baseObject.name="Quay foundation";
+            var col=baseObject.GetComponent<Collider>();
+            col.enabled=false;UnityEngine.Object.Destroy(col);
+            baseObject.transform.SetParent(body,false);
+            baseObject.transform.localScale=new Vector3(size.x,deck-bottom,size.z);
+            baseObject.transform.localPosition=Vector3.up*((bottom+deck)*.5f-body.position.y);
+            if(!materials.TryGetValue("E2-concrete",out var concrete)){
+                var shader=Resources.Load<Shader>("Maritime/E2/HarborWall");
+                if(!shader || !shader.isSupported)throw new InvalidOperationException("HarborWall shader");
+                concrete=new Material(shader){hideFlags=HideFlags.DontSave};
+                materials.Add("E2-concrete",concrete);
+            }
+            baseObject.GetComponent<Renderer>().sharedMaterial=concrete;
+            void Fit(string id,float x,float z,float w,float d,float cap=1){
+                detailed.Place(id,body,new Vector3(w*size.x,freeboard*cap,d*size.z),
+                               new Vector3(x*size.x,deck,z*size.z));
+            }
+            const string stacks="E2/container-stack-40-ft-two-high",high="E2/container-stack-20-ft-three-high";
+            if(o.visual=="shore"){
+                // Leave a service lane between the shore edge and the terminal buildings.
+                int count=Mathf.Max(1,Mathf.FloorToInt(size.z/42));
+                for(int j=0;j<count;j++){
+                    float z=(j+.5f)/count-.5f;
+                    Fit("E2/warehouse",0,z,.53f,.84f/count,1);
+                    Fit(stacks,-Mathf.Sign(o.position.x)*.33f,z,.09f,.55f/count);
+                }
+            }else if(o.visual=="quay"){
+                if(size.z>=30){
+                    int berths=Mathf.Max(1,Mathf.FloorToInt(size.z/48));
+                    for(int j=0;j<berths;j++){
+                        float z=(j+.5f)/berths-.5f;
+                        float sign=Mathf.Sign(o.position.x);
+                        Fit("E1/harbour-crane",-.125f*sign,z,.70f,.90f/berths);
+                        Fit(stacks,.325f*sign,z-.17f/berths,.20f,.30f/berths);
+                        Fit(high,.325f*sign,z+.18f/berths,.20f,.30f/berths);
+                    }
+                }else{
+                    for(int i=-1;i<=1;i++)Fit(high,.30f*i,0,.25f,.82f,.92f);
+                }
+            }else if(o.object_type=="warehouse"){
+                Fit(o.visual.Substring(8),0,0,.98f,.98f);
+            }else{
+                int stacksPerRow=o.object_type=="yard_b"?5:4;
+                int rows=o.object_type=="yard_b"?2:1;
+                for(int i=0;i<stacksPerRow;i++)for(int j=0;j<rows;j++)
+                    Fit(o.visual.Substring(8),(i+.5f)/stacksPerRow-.5f,(j+.5f)/rows-.5f,
+                        .9f/stacksPerRow,.92f/rows);
+            }
+        }
 
         public Transform Spawn(MaritimeObject o)
         {
@@ -41,6 +102,15 @@ namespace HmrUsv
             if(o.visual=="wamv")collider.center=Vector3.up*.65f;
             collider.isTrigger=o.collider=="trigger";
             var size=o.local_size;
+            bool e2=o.visual.StartsWith("library/E2/",StringComparison.Ordinal);
+            if(denseHarbor && (o.visual=="shore" || o.visual=="quay" || (e2 && o.kind=="obstacle"))){
+                PortFacility(o,body);
+                return body;
+            }
+            if(e2 || o.visual.StartsWith("library/E1/",StringComparison.Ordinal)){
+                detailed.Spawn(o.visual.Substring(8),body,collider,o.kind=="traffic");
+                return body;
+            }
             if(o.visual.StartsWith("library/",StringComparison.Ordinal)){
                 if(o.kind=="traffic")collider.center=Vector3.up*(size.y*.35f-.15f);
                 void Detail(string asset,float x,float y,float z,float w,float h,float d){

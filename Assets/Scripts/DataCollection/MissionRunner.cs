@@ -230,6 +230,11 @@ namespace HmrUsv
                     Application.targetFrameRate = previousFrameRate > 0 ? Math.Min(60, previousFrameRate) : 60;
                 }
                 port=extended&&view.portTask&&view.AllowsScenario(seaCode);
+                if(port && view.activeObservation && view.mode=="Collection")
+                    view.visual=VisualProfile.Load(root,seaCode);
+                var e2=E2Profile.Load(root,seaCode,view.visual);
+                var capturePlan=RoleCapturePlan.Load(root,e2!=null && port);
+                var e1=E1Profile.Load(root,seaCode,view.visual,e2!=null);
                 var storage = StoragePaths.Load();
                 config.collectionRoot = storage.Collection(config.collectionRoot);
                 if(seaCode.Length>0){
@@ -255,9 +260,16 @@ namespace HmrUsv
                     trafficJson=File.ReadAllText(sea==null?Path.Combine(root,"Configs","dynamic_traffic.json"):Path.Combine(sea.root,"Traffic",seaCode+".json"));
                     MaritimeLibrary library=null;
                     if(port)trafficJson=view.Routes(trafficJson);
+                    if(e1!=null)trafficJson=e1.Traffic(trafficJson);
+                    if(e2!=null)trafficJson=e2.Traffic(trafficJson);
                     if(extended)trafficJson=MaritimeLibrary.Bind(sea,trafficJson,out library);
                     trafficConfig=DynamicConfig.Parse(trafficJson);
                     library?.SetVisualSizes(trafficConfig);
+                    if(e1!=null){
+                        e1.Bind(trafficConfig);
+                        if(e2!=null)E1Profile.BindCatalog(trafficConfig,e2.assets);
+                        trafficJson=JsonUtility.ToJson(trafficConfig,true);
+                    }
                     encounter=trafficConfig.scenarios.Single(v=>v.id==dynamicId);
                     variant=int.Parse(ResearchRecorder.Argument("-hmrVariant","0"));
                     if(variant<0 || variant>2)throw new InvalidDataException("P2d variant 0..2");
@@ -299,6 +311,7 @@ namespace HmrUsv
                     world=new ScenarioBuilder(root,scenarioKey,config,sea!=null,extended);
                     if(encounter!=null)world.SetSeed(world.profile.seed+variant);
                     if(port) view.Layout(world);
+                    view.visual?.Atmosphere(world.profile,sea);
                     if(planning!=null)PlannerMission.Configure(world,config,planning);
                     string seed=ResearchRecorder.Argument("-hmrLayoutSeed","");
                     if(seed.Length>0)world.SetSeed(int.Parse(seed,System.Globalization.CultureInfo.InvariantCulture));
@@ -318,6 +331,8 @@ namespace HmrUsv
                         File.WriteAllText(Path.Combine(MissionDirectory,"layout_attempt.json"),JsonUtility.ToJson(world.profile,true));
                     }
                     world.Generate();
+                    e1?.Facilities(world.registry,MissionDirectory);
+                    e2?.Facilities(world.registry,MissionDirectory);
                     string phase=Phase;
                     if(encounter!=null)phase=Path.Combine(revision==null?"P2d":"P2d-R/"+mode+"/"+sensorMode,dynamicId).Replace('\\','/');
                     if(sea!=null){phase=phaseName;config.search.targetCount=encounter.obstacles.Count(o=>o.variantFrom<=variant);}
@@ -347,8 +362,11 @@ namespace HmrUsv
                     research.scenarioVersion=world.registry.generator;
                     research.sunIntensity=world.profile.sunIntensity;
                     research.waveWeight=world.profile.waveWeight;
+                    if(e2!=null)harborLight=new E2Lighting();
                     world.ApplyEnvironment(overviewCamera);
                     sea?.Apply(research);
+                    if(e1!=null)research.experimentId+=e2!=null?"-E2":"-E1";
+                    if(capturePlan!=null)research.experimentId+="-E3C";
                     researchJson=JsonUtility.ToJson(research,true);
                 }
                 foreach(var id in new[]{research.scenarioId,research.batchId,research.experimentId,research.scenarioVersion})
@@ -421,7 +439,7 @@ namespace HmrUsv
                     if(navigation!=null)navigation[i]=new NavigationLog(MissionDirectory,missionId,research.scenarioId,
                         boat,motion.boats[i],controllers[i].Path);
                 }
-                if (config.search != null) search = new CooperativeSearch(config, platforms, MissionDirectory, transform,research.scenarioId,world);
+                if (config.search != null) search = new CooperativeSearch(config, platforms, MissionDirectory, transform,research.scenarioId,world,e2!=null);
                 if(encounter!=null){
                     fleet=new DynamicFleet(trafficConfig,encounter,variant,config,motion,planning,planner,motionMap,controllers,
                         transform,platforms[0].transform.Find("VRX WAM-V"));
@@ -441,6 +459,11 @@ namespace HmrUsv
                 if(motion!=null)Physics.SyncTransforms();
                 if(config.search?.trial!=null){trial=new HandoffTrial(MissionDirectory,research.scenarioId,config);search.Callback=trial.Sample;}
                 recorder=new ResearchRecorder(MissionDirectory,research,transform,sea==null?null:fleet.traffic.items);
+                if(view.visual!=null){
+                    presentation=new Role14Presentation();
+                    presentation.Apply(view.visual,fleet,sea,MissionDirectory);
+                    harborLight?.Apply(e2,view.visual,MissionDirectory);
+                }
                 pipe=new CapturePipeline(view,MissionDirectory);
                 display=new PortDisplay(view);
                 previewRects = new Rect[platforms.Length];
@@ -452,7 +475,8 @@ namespace HmrUsv
                 overview = new RgbCapture(overviewCamera, config.overviewWidth, config.overviewHeight);
                 if(extended)channel.Open(MissionDirectory,missionId,seaCode);
                 if(port){
-                    channel.Activate(view,MissionDirectory);
+                    channel.Activate(view,MissionDirectory,sea.region);
+                    if(capturePlan!=null)channel.StartRoleCapture(capturePlan,MissionDirectory);
                     fleet.taskChannel=channel;fleet.taskSensors=logs;
                 }
                 if(extended)journal=new SegmentJournal(MissionDirectory,seaCode,plan12,FlushCollection);
@@ -518,7 +542,7 @@ namespace HmrUsv
                 if(navigation!=null)
                     for(int i=0;i<platforms.Length;i++)navigation[i].Record(platforms[i].State,utc);
                 search?.Step((float)elapsed);
-                if(port)for(int i=0;i<3;i++)channel.Look(i,tick,config.usvs[i],platforms[i].RgbCamera);
+                if(port)for(int i=0;i<3;i++)channel.Look(i,tick,config.usvs[i],platforms[i].RgbCamera,logs[i]);
                 else plan12?.PointCamera(platforms,config,tick);
                 display.UpdatePaths(platforms,fleet,tick);
                 if(port)for(int i=0;i<3;i++){
@@ -547,16 +571,18 @@ namespace HmrUsv
                     }
                     if(tick==0) recorder.Event(b.id,b.role,1,utc,"assigned");
                     if(plan12?.duration==null && tick==totalTicks-1) recorder.Event(b.id,b.role,2,utc,
+                        channel?.Continuing==true?"capture_window_ended":
                         navigation!=null && !platforms[i].State.arrived?"navigation_timeout":"finished");
                 }
                 int trajectoryInterval = config.simulationHz / research.trajectoryHz;
                 if (capturesRgb || tick % trajectoryInterval == 0)
                     recorder.Targets(tick, trajectoryInterval, capturesRgb, utc);
                 foreach (BoatLog log in logs) log.Sample(tick, elapsed, utc, config.simulationHz, config.platformHz);
+                if(port)for(int i=0;i<3;i++)channel.Exposure(i,tick,config.usvs[i],logs[i],utc);
                 channel?.Capture(tick,epoch,utc,logs);
                 if(port && tick>0 && tick%10==0)for(int i=0;i<3;i++){
                     var hits=fleet.fixes[i].Where(x=>!x.peer).Select(x=>new RoleChannel.Hit{pos=x.position,vel=x.velocity,sample=x.observation_tick}).ToArray();
-                    channel.Sense(i,tick,utc,config.usvs[i],logs[i],hits,fleet.agents[i].Last.avoidance_action);
+                    channel.Sense(i,tick,utc,config.usvs[i],logs[i],hits,fleet.agents[i].Last.avoidance_action,platforms[i].State.ground_speed);
                 }
                 if(view.Images)search?.Observe(config, platforms, tick, utc);
                 seaLog?.Extra?.EndViews(tick,utc);
@@ -584,7 +610,7 @@ namespace HmrUsv
                     Finish(outcome);return;
                 }
                 if (tick >= totalTicks){
-                    if(navigation!=null)for(int i=0;i<platforms.Length;i++)
+                    if(navigation!=null && channel?.Continuing!=true)for(int i=0;i<platforms.Length;i++)
                         if(!platforms[i].State.arrived)throw new InvalidDataException(
                             $"{Phase} timeout {config.usvs[i].id} after W{platforms[i].State.waypoint}, terminal stop not confirmed");
                     if(fleet?.audit!=null && fleet.audit.infringements>0)
@@ -666,8 +692,12 @@ namespace HmrUsv
             catch (Exception finishError) { Debug.LogException(finishError); }
         }
 
+        private Role14Presentation presentation;
+        private E2Lighting harborLight;
         private void Release()
         {
+            presentation?.Dispose();presentation=null;
+            harborLight?.Dispose();harborLight=null;
             seaLog?.Dispose();dynamicLog?.Dispose();fleet?.Dispose();
             if(navigation!=null)foreach(var log in navigation)log?.Dispose();
             if (logs != null)

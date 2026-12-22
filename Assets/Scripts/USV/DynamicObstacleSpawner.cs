@@ -17,7 +17,10 @@ namespace HmrUsv
                 var pose=new MovingPose{position=new Vector2(s.x+.55f*Shake(),s.z+.55f*Shake()),
                     heading=heading,velocity=MovingPose.Direction(heading)*speed};
                 string id=$"DYN_{i+1:00}";
-                return new DynamicObstacle(id,$"{scene.id}-{seed}-{id}",t,
+                var instance=$"{scene.id}-{seed}-{id}";
+                if(t.visual_asset?.StartsWith("library/E1/",StringComparison.Ordinal)==true)instance+="-E1";
+                if(t.visual_asset?.StartsWith("library/E2/",StringComparison.Ordinal)==true)instance+="-E2";
+                return new DynamicObstacle(id,instance,t,
                     new DynamicObstacleMotion(s,t,c.current,seed+i,heading,speed),pose);
             }).ToArray();
         }

@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>E3-D1 · 角色任务复核</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#edf2f4;color:#142d40;font:15px/1.65 system-ui,"Microsoft Yahei",sans-serif}
+header{background:#102c3d;color:white;padding:22px max(4vw,calc((100vw - 1300px)/2))}
+main{width:min(92vw,1300px);margin:20px auto 50px}h1{font-size:25px;margin:4px 0}h2{font-size:19px;margin:0 0 12px}
+small{font-size:13px;color:#55707b}header small,header a{color:#badbdc;overflow-wrap:anywhere}
+nav,.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center}nav{margin-bottom:16px}
+button,select{font:inherit;color:inherit;border:1px solid #c9d6dc;border-radius:7px;background:white;padding:7px 14px;cursor:pointer;max-width:100%}
+button:disabled{opacity:.45;cursor:default}button[aria-pressed=true]{background:#006e69;border-color:#006e69;color:white}
+section,.card{border:1px solid #d7e2e6;background:white;border-radius:12px;padding:18px;margin:0 0 16px}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.card b{display:block;font-size:27px;color:#006e69}
+p{margin:8px 0}a{color:#006e69;text-underline-offset:4px}#note{padding:10px 14px;border-left:4px solid #c38832;background:#fff7e6}
+#viewer{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+#viewer.single{grid-template-columns:1fr;max-width:920px;margin:16px auto 0}
+figure{margin:0}figure a{display:block;position:relative;background:#122b3b}img{width:100%;display:block}
+.box{position:absolute;border:2px solid #ffdf56;box-shadow:0 0 0 1px #162134;pointer-events:none}
+figcaption{font-size:14px;padding:6px 0}table{border-collapse:collapse;width:100%;text-align:left}
+td,th{border-bottom:1px solid #dce6eb;padding:7px;white-space:nowrap}.scroll{overflow:auto}
+details{padding-top:10px}summary{cursor:pointer}#desc{margin:16px 0 6px;font-weight:600}
+@media(max-width:830px){.cards,#viewer{grid-template-columns:repeat(2,minmax(0,1fr))}.card{margin-bottom:4px;padding:12px}.cards{margin-bottom:16px}}
+@media(max-width:540px){#viewer{grid-template-columns:1fr}button,select{padding:6px 8px}.card b{font-size:21px}}
+</style></head><body>
+<header><small>HMR-USV　 /　E3-D1　 /　离线审核</small><h1>角色任务与视觉证据</h1><small id="mission"></small>
+　<a id="old">原 E3-C 报告</a>　<a href="summary.json">统计 JSON</a></header>
+<main><div class="cards" id="cards"></div>
+<nav><button data-mode="T">跟踪窗口</button><button data-mode="R">识别动作</button><button data-mode="S">搜索帧</button>
+<button data-mode="M">三艇共视</button></nav>
+<section><h2 id="title"></h2><p id="note"></p><div class="tools">
+<select id="filter" aria-label="筛选类型"></select><select id="item" aria-label="选择样本"></select>
+<button id="prev">上一项</button><button id="next">下一项</button><button id="jump">查看评分差异</button></div>
+<div id="desc"></div><small id="hint"></small><div id="viewer"></div>
+<small>黄框仅标出指定目标的离线可见框。点击图像查看原始 RGB。画面下方列出亮度均值与清晰度代理值，二者均不直接决定任务是否有效。</small></section>
+<section><h2>持续跟踪片段</h2><div class="scroll"><table><thead><tr><th>目标</th><th>本地航迹</th><th>起止帧</th><th>总帧</th><th>可见</th><th>目标 A 档</th></tr></thead><tbody id="episodes"></tbody></table></div>
+<p id="events"></p><small>片段按连续保持同一任务链、本地航迹和物理实例合并。同一目标可能参与不同片段。重现按独立缺失段计数，覆盖跟踪艇画面中的全部目标。</small></section>
+<section><h2>时间边界与任务消息</h2><p id="clock"></p>
+<p>拍照之后才记录的任务事件一律不回填。接收请求需在曝光前送达且接收时有效，局部测量必须来自更早已处理的事件。事后核对的目标身份、任务链与评分仅用于离线分析。</p>
+<details><summary>分档、统计单位与导出</summary>
+<p>跟踪 A、B、C 取六帧中指定目标最差的可见证据等级。断续、非持续跟踪和关联不足单独统计。原场景 A 只要求任意一个目标连续达标。识别等级沿用 E3-B 的像素、遮挡、截断和局部纹理支持规则，不能证明船型已被识别。搜索首见指本艇首次几何可见。无可见任务目标时仍可能存在背景设施或其他船舶。</p>
+<p>所有输出均保留来源引用，未经人工确认，禁止作为推理输入。</p>
+<a href="frames.jsonl">逐帧记录</a>　<a href="windows.jsonl">跟踪窗口</a>　<a href="episodes.jsonl">持续片段</a>　<a href="gaps.jsonl">重现事件</a>　<a href="views.jsonl">共视</a>　<a href="timing.jsonl">时序</a>　<a href="SHA256SUMS">校验清单</a></details></section>
+</main><script>
+const data=/*DATA*/null, s=data.summary, t=s.tracking, r=s.recognition, c=s.cooperation, $=id=>document.getElementById(id);
+const txt=(id,v)=>$(id).textContent=v, all=data.frames, byId=new Map(all.map(f=>[f.frame_uid,f]));
+const look={not_hold:'非持续跟踪',unresolved:'关联不足',gap:'目标断续可见',N:'目标不可见',empty_context:'无可见任务目标',first_visible:'首次可见',multiple:'多目标',single:'单目标',ordinary:'普通共视',handoff_interval:'交接期共视',awaiting_local:'等待本艇关联',not_assigned:'巡查',matched:'已关联',inspect_patrol:'巡查',inspect_context:'宽视野',inspect_pass:'变换视角',inspect_detail:'精细取景'};
+const label=x=>look[x]||x, n=o=>Object.values(o).reduce((a,b)=>a+b,0), brief=o=>Object.entries(o).map(([k,v])=>label(k)+' '+v).join(' · ');
+txt('mission',s.scenario_id+'　/　'+s.mission_id);$('old').href=data.source+'/index.html';
+for(const [name,value,caption] of [
+ ['搜索空景',(s.search.empty_context||0)+' / '+n(s.search),'帧 · 单列保留'],
+ ['指定目标识别 A',(r.designated.A||0)+' / '+r.attempt_frames,'主动取景帧 · 船型确认 '+r.confirmed_replies+' 次'],
+ ['指定目标连续 A',(t.task.A||0)+' / '+t.windows,'重叠窗 · 持续跟踪 '+(t.windows-(t.task.not_hold||0)-(t.task.unresolved||0))+' 窗'],
+ ['交接期三艇共视',c.within_handoff+' / '+c.three,'同刻同目标组 · 闭环 '+c.closed+' 条']]){
+ let d=document.createElement('div');d.className='card';d.append(name);let h=document.createElement('b'),l=document.createElement('small');h.textContent=value;l.textContent=caption;d.append(h,l);$('cards').append(d)}
+for(const x of data.episodes){let tr=$('episodes').insertRow();for(const v of [x.target_id,x.local_track_id,'F'+x.frame_id+'–'+x.end_frame_id,x.frames,x.visible,x.clear])tr.insertCell().textContent=v}
+txt('events',t.episodes+' 段，涉及 '+t.distinct+' 个独立目标。全遮挡后重现 '+(t.returns.full_occlusion||0)+' 段，无投影后返回 '+(t.returns.no_projection||0)+' 段。');
+const h=s.timing;txt('clock',h.events+' 条事件中，'+h.post+' 条晚于关联帧，'+h.same_tick+' 条在同一仿真步曝光后处理。'+h.later_fix+' 条测量晚于关联帧。已核对 '+h.task_receipts+' 条跨艇任务消息送达记录。');
+let mode,rows,list;
+function group(x){return mode==='T'?x.task_grade:mode==='R'?x.evidence||x.binding:mode==='S'?x.task_type:x.view_type}
+function name(x){return mode==='M'?x.target_id+' · '+(x.simulation_tick/s.clock_hz).toFixed(1)+' s':'F'+x.frame_id+(mode==='T'?'–'+x.end_frame_id:'')+' · '+label(group(x))+(x.target_id?' · '+x.target_id:'')}
+function show(){
+ let i=$('item').selectedIndex,x=list[i];$('prev').disabled=i<=0;$('next').disabled=i<0||i>=list.length-1;
+ $('viewer').replaceChildren();txt('hint','');if(!x){txt('desc','本航次无对应样本');return}
+ let fs=mode==='T'?x.frame_uids.map(k=>byId.get(k)):mode==='M'?x.views.map(z=>({...byId.get(z.frame_uid),...z} )):[x];
+ txt('desc',name(x)+(mode==='T'?'　原场景 '+x.scene_grade+'　·　指定任务 '+label(x.task_grade):mode==='R'?'　'+label(x.policy)+'　'+(x.class_name||''):mode==='S'?'　可见目标 '+x.visual_target_count+' 个':'　'+label(group(x))));
+ txt('hint',mode==='T'?'原场景连续 A 目标 '+(x.scene_continuous_A_ids.join('、')||'无')+'。本地航迹 '+(x.local_track_id||'未形成同一持续航迹'):mode==='R'?'关联状态 '+label(x.binding)+'　'+(x.flags||[]).join(' · '):mode==='S'?'首见 '+(x.first_ids.join('、')||'无')+'　远距 '+(x.far_ids.join('、')||'无'):'符合交接区间的任务链 '+x.handoff_chain_ids.length+' 条');
+ $('viewer').className=fs.length===1?'single':'';
+ for(let f of fs){
+  let fig=document.createElement('figure'),a=document.createElement('a'),im=new Image(),cap=document.createElement('figcaption');
+  a.href=data.raw+'/'+f.image_ref;a.target='_blank';a.rel='noopener';im.src=a.href;im.alt=f.usv_id+' F'+f.frame_id;a.append(im);
+  if(f.bbox_xyxy?.length===4&&x.target_id===f.target_id){let [l,y,b,z]=f.bbox_xyxy,[w,h]=f.image.size,box=document.createElement('span');box.className='box';box.style.cssText='left:'+100*l/w+'%;top:'+100*y/h+'%;width:'+100*(b-l)/w+'%;height:'+100*(z-y)/h+'%';a.append(box)}
+  cap.textContent=im.alt+' · '+(mode==='M'?f.geometry_grade:f.evidence||label(f.policy))+'　亮度 '+Math.round(f.image.luma_mean)+' / 清晰度 '+Math.round(f.image.sharpness_lap_var);
+  fig.append(a,cap);$('viewer').append(fig)
+ }
+}
+function filter(){
+ list=rows.filter(x=>!$('filter').value||group(x)===$('filter').value);
+ $('item').replaceChildren(...list.map((x,i)=>new Option(name(x),i)));show()
+}
+function select(m){
+ mode=m;document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===m));
+ $('jump').hidden=m!=='T';
+ rows=m==='T'?data.windows:m==='M'?data.multi:all.filter(f=>f.role_id===(m==='S'?'environment_search':'target_recognition'));
+ txt('title',({T:'跟踪 · 指定目标是否连续达标',R:'识别 · 正在观察哪艘船',S:'搜索 · 区分空景、首见与重复观测',M:'协同 · 交接期间是否三艇同刻可见'})[m]);
+ txt('note',({T:brief(t.task)+'。相邻窗口共用五帧，不能按独立事件计数。',R:'主动取景 '+r.attempt_frames+' 帧，指定目标分档 '+brief(r.designated)+'。全画面 A 档 '+(r.scene.A||0)+' 条按目标观测计数。',S:brief(s.search)+'。空景单列，画质独立核对。',M:'从首条上报至收到交接确认，且同一物理目标匹配已闭环的任务链。时间重合不等于三艇同时主动跟踪。'})[m]);
+ const counts={};for(let x of rows)counts[group(x)]=(counts[group(x)]||0)+1;
+ $('filter').replaceChildren(new Option('全部 '+rows.length,''),...Object.entries(counts).map(([k,v])=>new Option(label(k)+' '+v,k)));
+ filter()
+}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>select(b.dataset.mode));
+$('filter').onchange=filter;$('item').onchange=show;
+$('prev').onclick=()=>{$('item').selectedIndex--;show()};$('next').onclick=()=>{$('item').selectedIndex++;show()};
+$('jump').onclick=()=>{let diffs=data.windows.filter(x=>['B','C','gap'].includes(x.task_grade)&&x.scene_grade==='A');
+ if(!diffs.length){txt('desc','未发现原场景 A 而指定目标降档的窗口');return}
+ let x=diffs[Math.floor(diffs.length/2)];$('filter').value=x.task_grade;filter();$('item').selectedIndex=list.indexOf(x);show()};
+select('T')
+</script></html>

@@ -27,7 +27,7 @@ namespace HmrUsv
         readonly Dictionary<string,string> previous=new Dictionary<string,string>();
         readonly BoatConfig boat;
         readonly PlannerSettings planning;
-        readonly PlannerBoat request;
+        PlannerBoat request;
         readonly ObstacleInflation hull;
         readonly AvoidanceRules rules;
         readonly LocalCollisionAvoidance local;
@@ -75,8 +75,9 @@ namespace HmrUsv
                     (r.rank==worst.rank && r.predicted_margin<worst.predicted_margin))worst=r;
                 risks.Add(r);
             }
-            var action=rollout.Choose(state,Controller,Profile,tracks,worst,received,avoiding);
-            if(!action.command.enabled || action.command.speedLimit>0)blockedSince=-1;
+            var action=rollout.Choose(state,Controller,Profile,tracks,worst,received,avoiding,OnRoleLeg,
+                OnRoleLeg && boat.role=="environment_search" ? (float)baseline.commandSpeed : 0);
+            if(!action.command.enabled || action.command.speedLimit!=0)blockedSince=-1;
             else if(blockedSince<0)blockedSince=state.tick;
             bool stuck=blockedSince>=0 && state.tick-blockedSince>=rules.blockedSeconds*50;
             if(!state.arrived && state.tick>=nextReplan && (!action.safe_candidate || stuck) &&
@@ -129,9 +130,36 @@ namespace HmrUsv
                 PeerSink?.Notify(boat.id,state.tick,risk,Last);
         }
 
+        int nextLegTick,legIndex,lastLegTick;
+        public bool OnRoleLeg=>legIndex>0;
+        internal void ContinueMission(ref MotionState s,RoleChannel channel,int index,BoatLog measurements){
+            if(!channel.Continuing || s.tick<nextLegTick || Event!=null || !Last.safe_candidate ||
+                Last.command.enabled || rollout.graph.passage?.one_way==true)return;
+            // Hand over before the braking envelope reaches zero. Keep the accepted route on any rejection.
+            bool refresh=OnRoleLeg && channel.RefreshLeg(index,s.tick,s.tick-lastLegTick);
+            if(!refresh && !s.arrived && Controller.Path.Length-Controller.Path.Measure(s).station>3)return;
+            nextLegTick=s.tick+50;
+            var action=Last;
+            for(int attempt=0;attempt<4;attempt++){
+                if(!channel.NextLeg(index,s.tick,measurements,legIndex,attempt,out var leg))continue;
+                var candidate=JsonUtility.FromJson<PlannerBoat>(JsonUtility.ToJson(request));
+                candidate.goal=leg.goal;
+                if(!Replace(ref s,leg.reason,false,candidate,leg.speed))continue;
+                request=candidate;lastLegTick=s.tick;
+                legIndex++;blockedSince=-1;avoiding=false;
+                action.command=default;action.avoidance_action="Replan";action.navigation_status="Following";
+                action.reason=leg.reason;action.path_version=version;Last=action;
+                return;
+            }
+            if(s.arrived){
+                action.navigation_status="RouteHold";action.reason=Event?.status??"NoFeasibleLeg";
+                Last=action;
+            }
+        }
+
         // Called only at a decision boundary. No transform writes and no access to actor programs.
-        bool Replace(ref MotionState s,string reason,bool restore){
-            nextReplan=s.tick+Mathf.CeilToInt(rules.cooldown*50);
+        bool Replace(ref MotionState s,string reason,bool restore,PlannerBoat leg=null,float cruise=0){
+            if(leg==null)nextReplan=s.tick+Mathf.CeilToInt(rules.cooldown*50);
             Event=new ReplanEvent{replanning_reason=reason,previous_version=version,new_version=version};
             var sw=Stopwatch.StartNew();
             try{
@@ -160,8 +188,15 @@ namespace HmrUsv
                     var start=JsonUtility.FromJson<BoatConfig>(JsonUtility.ToJson(boat));
                     start.start=s.position;start.start.y=boat.start.y;start.headingDeg=(float)(s.yaw*Mathf.Rad2Deg);
                     profile=JsonUtility.FromJson<MotionProfile>(JsonUtility.ToJson(baseline));
-                    var route=GlobalPathPlanner.Plan(dynamicChart,start,profile,request,planning,hull.radius,hull.effectiveSafety);
+                    if(leg!=null)profile.commandSpeed=Math.Min(profile.maxSpeed,cruise);
+                    else if(OnRoleLeg)profile.commandSpeed=Profile.commandSpeed;
+                    var route=GlobalPathPlanner.Plan(dynamicChart,start,profile,leg??request,planning,hull.radius,hull.effectiveSafety);
                     Event.route=route;Event.status=route.stats.status;Event.detail=route.stats.reason;
+                    if(route.stats.status=="StartBlocked"){
+                        // Same inflation as Plan. A future CPA box is not a static land obstruction.
+                        Event.detail=chart.Free(start.start,start.start,route.stats.hull.sweptRadius)
+                            ?"PredictedTrafficAtStart":"StaticChartAtStart";
+                    }
                     if(route.stats.status!="Feasible")return false;
                     proposed=new UsvMotionController(start,profile,current,seed,50);
                 }

@@ -117,9 +117,14 @@ namespace HmrUsv
             var s=prev;
             s.tick++;
             double time=s.tick*dt;
-            Guidance(ref s);
+            if(command.enabled && command.rejoin && Path?.TerminalOnly==true)
+                Path.Guide(ref s,command.speedLimit);
+            else Guidance(ref s);
             if(command.enabled && !s.arrived){
-                s.command_speed=Math.Min(s.command_speed,command.speedLimit);
+                // Only an explicit signed steering command on a terminal-only route may request astern.
+                s.command_speed=command.steer && command.speedLimit<0 && Path?.TerminalOnly==true
+                    ? Math.Max(-.6*p.maxSpeed,command.speedLimit)
+                    : Math.Min(s.command_speed,Math.Max(0,command.speedLimit));
                 if(command.steer){
                     double e=command.headingDeg*Rad-prev.yaw;
                     s.command_rate=p.headingGain*Math.Atan2(Math.Sin(e),Math.Cos(e));
@@ -136,7 +141,8 @@ namespace HmrUsv
             double dv=(-p.turnSlip*prev.surge*rate/p.swayDamping-prev.sway)*(1-Math.Exp(-p.swayDamping*dt));
             double delta=Norm(du,dv);
             double gain=delta>budget?budget/delta:1;
-            s.surge=Math.Max(0,prev.surge+du*gain);
+            // Brake through zero under the same acceleration budget, also on release.
+            s.surge=prev.surge<0 || s.command_speed<0 ? prev.surge+du*gain : Math.Max(0,prev.surge+du*gain);
             s.sway=prev.sway+dv*gain;
             double speed=Norm(s.surge,s.sway);
             if(speed>p.maxSpeed){s.surge*=p.maxSpeed/speed; s.sway*=p.maxSpeed/speed;}

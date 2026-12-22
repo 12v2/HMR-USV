@@ -3,12 +3,66 @@ using UnityEditor;
 using UnityEngine;
 namespace HmrUsv
 {
-    internal static class Stage2Profiles
+    internal sealed class Stage2Profiles : EditorWindow
     {
-        const string Menu="HMR-USV/Next Play Mode/";
+        const string ProfilePrefix = "HMR-USV.profile.";
+        static readonly (string label, string key)[] Profiles =
+        {
+            ("Baseline", "mission"),
+            ("P2d  ·  D01 Crossing", "P2d_D01"),
+            ("P2d  ·  D02 Reciprocal traffic", "P2d_D02"),
+            ("P2d  ·  D03 Overtaking", "P2d_D03"),
+            ("P2d  ·  D04 Harbor crossings", "P2d_D04"),
+            ("P2d  ·  D05 Sudden turn", "P2d_D05"),
+            ("P2d  ·  D06 Sudden entry", "P2d_D06"),
+            ("P2d  ·  D07 Channel encounter", "P2d_D07"),
+            ("P2d  ·  D08 Dense traffic", "P2d_D08"),
+            ("P2a  ·  Three control modes - S01", "P2a_S01"),
+            ("P2b  ·  S01 Curves and arcs", "P2b_S01"),
+            ("P2b  ·  S02 Harbor transit", "P2b_S02"),
+            ("P2b  ·  S04 Narrow channel", "P2b_S04"),
+            ("P2c  ·  S01 Global planning", "P2c_S01"),
+            ("P2c  ·  S02 Harbor detour", "P2c_S02"),
+            ("P2c  ·  S04 Channel transit", "P2c_S04"),
+            ("P1  ·  S01 Open sea", "P1_S01"),
+            ("P1  ·  S02 Commercial harbor", "P1_S02"),
+            ("P1  ·  S03 Coastal islands", "P1_S03"),
+            ("P1  ·  S04 Narrow channel", "P1_S04"),
+            ("P1  ·  S05 Vessel concentration", "P1_S05"),
+            ("P1  ·  S06 Mixed obstacles", "P1_S06"),
+            ("P1  ·  S07 Rough weather", "P1_S07"),
+            ("P1  ·  S08 Mixed waters", "P1_S08"),
+            ("Shared observation", "overlap"),
+            ("Occlusion and reappearance", "occlusion"),
+            ("Handoff - group A", "handoff-A"),
+            ("Handoff - group B", "handoff-B"),
+            ("Handoff - group C", "handoff-C"),
+        };
+        static readonly string[] Labels = System.Array.ConvertAll(Profiles, item => item.label);
+        [SerializeField] int selected;
+
+        [MenuItem("HMR-USV/Advanced/Next Play Mode")]
+        static void OpenProfiles()
+        {
+            var win = GetWindow<Stage2Profiles>("历史航行预设");
+            win.minSize = new Vector2(360, 165);
+            var key = EditorPrefs.GetString(ProfilePrefix + Application.dataPath, "mission");
+            win.selected = System.Array.FindIndex(Profiles, item => item.key == key);
+        }
+
+        void OnGUI()
+        {
+            string current = EditorPrefs.GetString(ProfilePrefix + Application.dataPath, "mission");
+            EditorGUILayout.LabelField("当前预设", current);
+            EditorGUILayout.HelpBox("选择历史任务并应用后，下次普通播放沿用该配置。此窗口不会直接开始采集。", MessageType.Info);
+            selected = EditorGUILayout.Popup(selected, Labels);
+            using (new EditorGUI.DisabledScope(selected < 0 || selected >= Profiles.Length ||
+                                              EditorApplication.isPlayingOrWillChangePlaymode))
+                if (GUILayout.Button("应用到下次播放")) Select(Profiles[selected].key);
+        }
         static void Select(string profile)
         {
-            EditorPrefs.SetString("HMR-USV.profile."+Application.dataPath,profile);
+            EditorPrefs.SetString(ProfilePrefix + Application.dataPath,profile);
             Debug.Log("Next MainOcean profile: "+profile);
         }
         // Batch entry point for regression checks using the real Unity JSON parser.
@@ -40,35 +94,5 @@ namespace HmrUsv
             }
             Debug.Log("HMR-USV mission profile checks passed.");
         }
-
-        [MenuItem(Menu+"Baseline")] static void Baseline()=>Select("mission");
-        [MenuItem(Menu+"P2d/D01 Crossing")] static void Dynamic1()=>Select("P2d_D01");
-        [MenuItem(Menu+"P2d/D02 Reciprocal traffic")] static void Dynamic2()=>Select("P2d_D02");
-        [MenuItem(Menu+"P2d/D03 Overtaking")] static void Dynamic3()=>Select("P2d_D03");
-        [MenuItem(Menu+"P2d/D04 Harbor crossings")] static void Dynamic4()=>Select("P2d_D04");
-        [MenuItem(Menu+"P2d/D05 Sudden turn")] static void Dynamic5()=>Select("P2d_D05");
-        [MenuItem(Menu+"P2d/D06 Sudden entry")] static void Dynamic6()=>Select("P2d_D06");
-        [MenuItem(Menu+"P2d/D07 Channel encounter")] static void Dynamic7()=>Select("P2d_D07");
-        [MenuItem(Menu+"P2d/D08 Dense traffic")] static void Dynamic8()=>Select("P2d_D08");
-        [MenuItem(Menu+"P2a/Three control modes - S01")] static void MotionDemo()=>Select("P2a_S01");
-        [MenuItem(Menu+"P2b/S01 Curves and arcs")] static void Curves()=>Select("P2b_S01");
-        [MenuItem(Menu+"P2b/S02 Harbor transit")] static void Transit()=>Select("P2b_S02");
-        [MenuItem(Menu+"P2b/S04 Narrow channel")] static void Narrow()=>Select("P2b_S04");
-        [MenuItem(Menu+"P2c/S01 Global planning")] static void PlanSea()=>Select("P2c_S01");
-        [MenuItem(Menu+"P2c/S02 Harbor detour")] static void PlanHarbor()=>Select("P2c_S02");
-        [MenuItem(Menu+"P2c/S04 Channel transit")] static void PlanChannel()=>Select("P2c_S04");
-        [MenuItem(Menu+"P1/S01 Open sea")] static void OpenSea()=>Select("P1_S01");
-        [MenuItem(Menu+"P1/S02 Commercial harbor")] static void Harbor()=>Select("P1_S02");
-        [MenuItem(Menu+"P1/S03 Coastal islands")] static void Coast()=>Select("P1_S03");
-        [MenuItem(Menu+"P1/S04 Narrow channel")] static void Channel()=>Select("P1_S04");
-        [MenuItem(Menu+"P1/S05 Vessel concentration")] static void Fleet()=>Select("P1_S05");
-        [MenuItem(Menu+"P1/S06 Mixed obstacles")] static void Obstacles()=>Select("P1_S06");
-        [MenuItem(Menu+"P1/S07 Rough weather")] static void Rough()=>Select("P1_S07");
-        [MenuItem(Menu+"P1/S08 Mixed waters")] static void Mixed()=>Select("P1_S08");
-        [MenuItem(Menu+"Shared observation")] static void Overlap()=>Select("overlap");
-        [MenuItem(Menu+"Occlusion and reappearance")] static void Occlusion()=>Select("occlusion");
-        [MenuItem(Menu+"Handoff - group A")] static void GroupA()=>Select("handoff-A");
-        [MenuItem(Menu+"Handoff - group B")] static void GroupB()=>Select("handoff-B");
-        [MenuItem(Menu+"Handoff - group C")] static void GroupC()=>Select("handoff-C");
     }
 }

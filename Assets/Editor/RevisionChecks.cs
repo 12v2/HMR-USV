@@ -15,7 +15,7 @@ namespace HmrUsv
         Encounter scenario=Encounter.D04;
         Safety safety;
         Sensor sensor;
-        [MenuItem("HMR-USV/P2d-R Experiment")]
+        [MenuItem("HMR-USV/Advanced/P2d-R Experiment")]
         static void Open()=>GetWindow<RevisionChecks>("P2d-R");
         void OnGUI(){
             scenario=(Encounter)EditorGUILayout.EnumPopup("Encounter",scenario);
@@ -36,6 +36,119 @@ namespace HmrUsv
         static string Root=>Path.Combine(Application.dataPath,"..");
         static string Text(string name)=>File.ReadAllText(Path.Combine(Root,"Configs",name+".json"));
         static void Check(bool ok,string message){if(!ok)throw new InvalidDataException("REV "+message);}
+        // Isolated controller test only. No scene, sensor, interlock or archive writes.
+        [MenuItem("HMR-USV/Advanced/F2 - Hold and release check %#F9")]
+        public static void CheckRelease(){
+            if(EditorApplication.isPlayingOrWillChangePlaymode)return;
+            var boat=JsonUtility.FromJson<MissionConfig>(Text("mission")).usvs[0];
+            var profiles=JsonUtility.FromJson<MotionProfiles>(Text("navigation_S01"));
+            var planning=JsonUtility.FromJson<PlannerSettings>(Text("planner_S01"));
+            var rules=JsonUtility.FromJson<DynamicConfig>(Text("dynamic_traffic")).rules;
+            var p=profiles.boats[0];
+            boat.start=Vector3.zero;boat.headingDeg=0;
+            p.initialSpeed=p.commandSpeed=0.85;
+            p.waypoints=new[]{new Waypoint{z=32,speed=p.commandSpeed}};
+            var chart=new StaticChart(100,Array.Empty<Rect>());
+            var hull=new ObstacleInflation(planning.boats[0],3,1);
+            var current=new UniformCurrent(0,0);
+            var control=new UsvMotionController(boat,p,current,profiles.seed,50);
+            var agent=new CollisionAvoidanceController(boat,p,control,planning,0,hull,chart,rules,current,profiles.seed,17);
+            agent.EnableRevision(RevisionSettings.Load(Root,"Oracle","Ideal"));
+            var state=control.Initial();
+            var peer=new Intent{sender="USV_02",envelope=hull.sweptRadius,
+                points=new Vector2[Mathf.CeilToInt(rules.lookahead*10)+1]};
+            var intents=new List<Intent>{peer};
+            var fixes=new List<RadarFix>();
+            int held=0,released=-1,moving=-1,run=0;
+            float startZ=0;
+            // For two seconds the peer intends to stay ahead. It then advertises
+            // a receding path; its position is continuous and it never disappears.
+            for(int t=0;t<300;t++){
+                if(t==100)startZ=state.position.z;
+                if(t%(50/rules.decisionHz)==0){
+                    peer.tick=t;
+                    for(int k=0;k<peer.points.Length;k++)
+                        peer.points[k]=new Vector2(0,2*hull.sweptRadius+1.3f+
+                            (t<100?0:2*((t-100)/50f+k*.1f)));
+                    agent.Resolve(ref state,fixes,intents);
+                    Check(agent.Last.safe_candidate,"F2 unsafe candidate "+t);
+                    if(t<100 && agent.Last.navigation_status=="SafetyHold")held++;
+                    if(t>=100 && released<0 && !agent.Last.command.enabled)released=t;
+                }
+                state=agent.Controller.Predict(state,agent.Last.command,true);
+                if(t==99)Check(state.ground_speed<.1 && held>0,"F2 no measured hold");
+                if(t>=100){
+                    run=state.ground_speed>=.5?run+1:0;
+                    if(run==100 && moving<0)moving=t+2-run;
+                }
+            }
+            float advance=state.position.z-startZ;
+            Check(released>=100 && moving>=released && advance>1,"F2 no sustained release");
+            // Closing contact: waiting is unsafe. A clear stern allows a checked retreat,
+            // whereas a second peer immediately astern must veto that same manoeuvre.
+            state=control.Initial();
+            peer.tick=0;
+            for(int k=0;k<peer.points.Length;k++)peer.points[k]=new Vector2(0,2*hull.sweptRadius+9-k*.14f);
+            var opt=RevisionSettings.Load(Root,"Oracle","Ideal");
+            Decision Trial(){
+                var test=new CooperativeRollout(chart,hull,rules,opt,boat.id,false,new RevisionTracker());
+                return test.Choose(state,control,p,new List<ObstacleTrack>(),default,intents,false,true);
+            }
+            var retreat=Trial();
+            Check(retreat.safe_candidate && retreat.command.speedLimit<0,"F2-R no checked retreat");
+            var reverse=state;
+            for(int k=0;k<70;k++)reverse=control.Predict(reverse,retreat.command,true);
+            Check(reverse.surge<0 && reverse.z<0,"F2-R no astern motion");
+            var progress=control.Initial();
+            for(int k=0;k<350;k++)progress=control.Predict(progress,default,true);
+            double station=control.Path.Measure(progress).station;
+            for(int k=0;k<100;k++)progress=control.Predict(progress,retreat.command,true);
+            double after=control.Path.Measure(progress).station;
+            Check(after<station-1 && Math.Abs(after-progress.z)<.01,"F2-R stale path station");
+            var braking=control.Predict(reverse,new AvoidanceCommand{enabled=true},true);
+            Check(braking.surge>reverse.surge && braking.surge-reverse.surge<=p.maxAcceleration/50+1e-6,
+                "F2-R discontinuous stop");
+            var stern=new Intent{sender="USV_03",tick=0,envelope=hull.sweptRadius,
+                points=new Vector2[peer.points.Length]};
+            for(int k=0;k<stern.points.Length;k++)stern.points[k]=new Vector2(0,-2*hull.sweptRadius-.5f);
+            intents.Add(stern);
+            var blocked=Trial();
+            Check(!blocked.safe_candidate && blocked.command.speedLimit>=0,"F2-R failed closed stern test");
+            // Same controller, same leg. Keep the last search station through a retreat.
+            var local=new CooperativeRollout(chart,hull,rules,opt,boat.id,false,new RevisionTracker());
+            var returning=control.Initial();
+            for(int k=0;k<350;k++)returning=control.Predict(returning,default,true);
+            double checkpoint=control.Path.Measure(returning).station;
+            peer.tick=returning.tick;
+            for(int k=0;k<peer.points.Length;k++)peer.points[k]+=Vector2.up*returning.position.z;
+            var away=local.Choose(returning,control,p,new List<ObstacleTrack>(),default,
+                new List<Intent>{peer},false,true,4);
+            Check(away.safe_candidate && away.command.speedLimit<0,"no checked search retreat");
+            for(int k=0;k<10;k++)returning=control.Predict(returning,away.command,true);
+            peer.tick=returning.tick;
+            for(int k=0;k<peer.points.Length;k++)peer.points[k]-=Vector2.up*.28f;
+            var heldPocket=local.Choose(returning,control,p,new List<ObstacleTrack>(),default,
+                new List<Intent>{peer},true,true,4);
+            Check(away.avoidance_action.StartsWith("YieldPocket") && heldPocket.safe_candidate &&
+                heldPocket.avoidance_action==away.avoidance_action,"rolling horizon released checked pocket");
+            for(int k=0;k<40;k++)returning=control.Predict(returning,heldPocket.command,true);
+            bool rejoined=false,transit=false;
+            for(int k=0;k<80;k++){
+                var d=local.Choose(returning,control,p,new List<ObstacleTrack>(),default,
+                    new List<Intent>(),true,true,4);
+                Check(d.safe_candidate,"unverified rejoin");
+                transit|=d.navigation_status=="Rejoining";
+                var e=control.Path.Measure(returning);
+                if(transit && !d.command.enabled && Math.Abs(e.cross)<=p.waypointTolerance &&
+                   e.station>=checkpoint-p.waypointTolerance){rejoined=true;break;}
+                for(int j=0;j<10;j++)returning=control.Predict(returning,d.command,true);
+            }
+            Check(rejoined,$"search leg not reacquired, transit={transit}, station={control.Path.Measure(returning).station:F2}");
+            Debug.Log($"SEARCH_REJOIN_OK held={heldPocket.avoidance_action} checkpoint={checkpoint:F2} returned={control.Path.Measure(returning).station:F2}");
+            Debug.Log($"F2R_RETREAT_OK fixture_only {retreat.avoidance_action} stern_blocked={blocked.reason} station={station:F2}->{after:F2}");
+            Debug.Log($"F2_RELEASE_OK fixture_only held_decisions={held} cleared_tick=100 released_tick={released} moving_tick={moving} forward_m={advance:F3}");
+        }
+
         public static void Regression(){
             DynamicChecks.Regression();
             Cases();

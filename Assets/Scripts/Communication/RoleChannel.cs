@@ -165,6 +165,7 @@ namespace HmrUsv
                 ep.events?.Dispose();ep.journal?.Dispose();
             }
             foreach(var a in tasks)a.log?.Dispose();
+            foreach(var writer in captureLogs)writer?.Dispose();
             assignments.Dispose();assignments=null;
         }
     }

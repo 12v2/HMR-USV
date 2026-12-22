@@ -1,0 +1,32 @@
+{
+  "warehouse": {
+    "version": 2,
+    "bytes": 2612728,
+    "sha256": "f7da94e750c5a78e043a320b79ec84b7a31a7018fa66c4ab8c67ce759c845e24",
+    "source": "https://tevy.dev/models/warehouse/v2/lod0.glb"
+  },
+  "speedboat": {
+    "version": 1,
+    "bytes": 1300044,
+    "sha256": "d18c22d24c73d31a3324ab1d37bebd8712fe2d4dd43e7ea935c11118603b0e61",
+    "source": "https://tevy.dev/models/speedboat/v1/lod0.glb"
+  },
+  "sailing-yacht": {
+    "version": 1,
+    "bytes": 2848940,
+    "sha256": "67f96c2fafba81596b38d88f5d93fe7667ea6c0a2170f058b2b42df05f83705f",
+    "source": "https://tevy.dev/models/sailing-yacht/v1/lod0.glb"
+  },
+  "container-stack-20-ft-three-high": {
+    "version": 1,
+    "bytes": 810460,
+    "sha256": "5761539ddf7f98b3dd085a780e4dffe3e2364000b61f285614fe48ba41fb2160",
+    "source": "https://tevy.dev/models/container-stack-20-ft-three-high/v1/lod0.glb"
+  },
+  "container-stack-40-ft-two-high": {
+    "version": 1,
+    "bytes": 808400,
+    "sha256": "f54dcc4ddd555cea2890afa34e2016bb4059637533a215aa0d8265a9e35b16a4",
+    "source": "https://tevy.dev/models/container-stack-40-ft-two-high/v1/lod0.glb"
+  }
+}

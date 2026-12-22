@@ -1,0 +1,129 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HMR-USV · E3-B 观测质量复核</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f0f5f6;color:#163546;font:15px/1.7 "Microsoft YaHei",sans-serif}header{background:#102e41;color:white;padding:30px max(4%,(100% - 1400px)/2)}header a{color:#a1ede2;margin-right:22px}main{width:92%;max-width:1400px;margin:auto}h1{font-size:29px;margin:5px 0}h2{font-size:22px;margin:28px 0 10px}h3{font-size:17px;margin:12px 0 6px}small,footer{color:#517081}a{color:#006d69;text-underline-offset:4px}p{margin:6px 0 12px}.panel,.stat{background:white;border:1px solid #d7e3e8;border-radius:11px;padding:17px;margin-bottom:10px;overflow:auto}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:12px;margin:20px 0}.stat b{display:block;font:600 28px/1.4 system-ui;color:#08786d}table{border-collapse:collapse;width:100%;text-align:left;font-size:14px}td,th{padding:9px;border-bottom:1px solid #e2ecec;vertical-align:top}th{color:#2c5565;background:#edf5f5;white-space:nowrap}td:first-child{font-weight:600;min-width:110px}button,select{font:inherit;padding:5px 10px;background:#fff;border:1px solid #aec8cb;border-radius:6px;margin:3px;max-width:100%;color:inherit}button{background:#006f67;color:white;cursor:pointer}button:disabled{opacity:.45}#film{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:12px;margin-top:14px}.photo{position:relative;background:#102e41}.photo img{display:block;width:100%}.box{position:absolute;border:2px solid #ffd000;pointer-events:none}.note{border-left:4px solid #179786;background:#ddf4ee;padding:12px 16px;margin:14px 0}#mid{font-family:monospace;overflow-wrap:anywhere;color:#c8e0e5}.meta{line-height:1.9}summary{font-weight:bold;cursor:pointer}#refs a{margin:5px 10px;display:inline-block}#pick{width:260px}footer{padding:18px 0 36px}code{overflow-wrap:anywhere} @media print{button,select{display:none}.panel{overflow:visible}tr{break-inside:avoid}}
+</style>
+<header>HMR-USV　/　ROLE14　·　E3-B <h1>三艇观测质量与样本复核</h1><div id="mid"></div>
+<a href="#roles">角色样本</a><a href="#see">回看原图</a><a href="#metrics">读懂指标</a><a href="#evidence">文献与研究边界</a><a href="#files">数据文件</a></header>
+<main><div class="cards" id="cards"></div>
+<div class="note" id="notice"></div><h2 id="roles">01　各角色能用到什么证据</h2>
+<section class="panel"><div id="byboat"></div><div id="roleNotes"></div></section>
+<section class="panel"><h3>距离、角度与细分类覆盖</h3><div id="coverage"></div><p id="rec"></p><div id="classes"></div>
+<small>同一目标连续出现会贡献多条观测。分类沿用仿真资产目录，不能据此推断人眼辨认准确率。</small></section>
+<h2 id="see">02　直接回看原始 RGB</h2><section class="panel">
+<select id="mode" aria-label="任务"><option value="R">识别 · 逐目标</option><option value="S">搜索 · 整帧</option><option value="T">跟踪 · 一秒窗口</option><option value="M">三艇 · 同刻同目标</option></select>
+<select id="level" aria-label="等级"><option value="">全部等级</option><option>A</option><option>B</option><option>C</option></select>
+<select id="target" aria-label="目标"></select><select id="pick" aria-label="记录"></select><button id="back">上一条</button><button id="next">下一条</button><span id="qty"></span>
+<div class="meta" id="detail"></div><div id="film"></div>
+<small>黄色框是页面叠加的可见框。点击图像单独查看原始 PNG。窗口中缺框可能源于遮挡或离开画面，请看状态。所有几何标签仅供离线审核。</small></section>
+<h2 id="metrics">03　如何查看和使用指标</h2>
+<section class="panel"><div id="stats"></div><p>数值分布按艇内 P10 / 中位数 / P90 显示。只对可用记录计算。不同分辨率、采样间隔和海面纹理都会改变清晰度与相似度，不能用这些数字给三艘艇排优劣。</p><div id="scale"></div></section>
+<section class="panel"><div id="guide"></div></section>
+<h2 id="evidence">04　文献覆盖范围与尚待验证的差异</h2>
+<section class="panel"><p>下面按已有研究方向核对公开资料。文献能支持选择某个指标、设计某种任务或提出研究问题，但不能替代对当前仿真数据的人工验证。列出的差异仅描述所查来源公开的范围，不构成首创性判断。</p><div id="comparison"></div><h3>来源索引</h3><div id="refs"></div></section>
+<h2 id="files">05　复核明细</h2><section class="panel"><p><a href="summary.json">汇总 JSON</a>　<a href="frames.jsonl">逐帧</a>　<a href="objects.jsonl">逐目标</a>　<a href="tracking.jsonl">连续窗口</a>　<a href="multiview.jsonl">多艇共同观测</a>　<a href="config.json">试行阈值</a>　<a href="SHA256SUMS">文件摘要</a></p>
+<p>每行以 Mission、场景、艇、角色、传感器、帧号、仿真 tick 和时间戳关联。跨艇记录通过 views 数组回查各艇。image_ref 相对原始航次目录。按帧 ID 与艇号关联 GroundTruth/cameras.csv，按目标和 tick 回查 TargetTrajectories/rgb_poses.jsonl。</p><code id="paths"></code></section>
+<footer>Role14 · E3-B　离线计量与抽检。未筛除原图，未写人工标签，未划分集合，未训练模型。</footer>
+</main><script>
+const data=/*DATA*/null;
+const {summary:s,frames:F,objects:O,tracking:W,multiview:V}=data;
+const c=s.config,boats=Object.values(s.boats),info=Object.entries(s.boats),vis=O.filter(i=>i.target_visible),$=id=>document.getElementById(id);
+const esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const fmt=(v,n=2)=>v==null?'—':Number(v).toFixed(n),pct=v=>v==null?'—':fmt(v*100,2)+'%',arr=(obj,keys)=>keys.map(k=>obj[k]||0).join(' / ');
+const role={environment_search:'S 搜索',target_recognition:'R 识别',target_tracking:'T 跟踪'};
+const names={visible:'可见',partial:'部分遮挡',full:'全遮挡',no_projection:'无投影'};
+const references=[
+['MODS · 海事障碍尺度与检测','https://arxiv.org/pdf/2105.02359'],
+['LaRS · 海事全景分割及场景属性','https://arxiv.org/pdf/2308.09618'],
+['KITTI · 检测难度定义（道路）','https://www.cvlibs.net/datasets/kitti/eval_object.php'],
+['VesselReID · 跨视角船舶身份','https://github.com/vsislab/VesselReID'],
+['Pertuz 等 · Analysis of focus measure operators，表 1 / LAP4','https://isp-utb.github.io/seminario/papers/Pattern_Recognition_Pertuz_2013.pdf'],
+['Wang 等 · SSIM','https://www.ece.uwaterloo.ca/~z70wang/publications/ssim.html'],
+['Rosenholtz 等 · Measuring visual clutter','https://pubmed.ncbi.nlm.nih.gov/18217832/'],
+['PoLaRIS · 海事检测与跟踪','https://arxiv.org/abs/2412.06192'],
+['MVTD · 海事视频跟踪','https://arxiv.org/abs/2506.02866'],
+['MARINER · 海事分类、检测、问答项目页','https://lxixim.github.io/MARINER/'],
+['MMUSV-Sim / MarU2U-200m · 预印本 v2','https://arxiv.org/abs/2608.14207v2'],
+['RiverVLN · 水面语言导航预印本','https://arxiv.org/abs/2609.23423'],
+['Heterogeneous Embodied Multi-Agent Collaboration · 室内','https://arxiv.org/abs/2307.13957'],
+['MaSTr1325 / MODD2 · 作者数据页','https://github.com/bborja/modd'],
+['Datasheets for Datasets · 数据集说明','https://arxiv.org/abs/1803.09010'],
+['异构 UAV–USV 港口巡检 · 预印本','https://arxiv.org/abs/2601.13096']];
+function ref(i){return '<a target="_blank" rel="noopener" href="'+references[i-1][1]+'">['+i+']</a>'}
+function tbl(id,head,rows){
+ $(id).innerHTML='<table><thead><tr>'+head.map(x=>'<th>'+esc(x)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map(v=>'<td>'+ (Array.isArray(v)?v.map(ref).join(' '):esc(v))+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
+}
+$('mid').textContent=s.scenario_id+' / '+s.source_edition+' / '+s.seconds+' s　'+s.mission_id;
+$('cards').innerHTML=[['艇载 RGB',s.rgb],['物理目标',s.targets],['可见目标观测',s.visible],['至少两艇同刻可见',s.multi],['三艇同刻可见',s.three],['三艇同刻几何均 A',s.three_all_A]].map(([k,v])=>'<div class="stat">'+k+'<b>'+v+'</b></div>').join('');
+$('notice').textContent='单航次 · '+(s.rendering?.preset||'光照未记录')+'。三艇共同观测按目标 × tick 去重，涉及 '+s.three_targets.length+' 个目标。每组最大水平视角差的中位数为 '+fmt(s.three_angle.p10_p50_p90?.[1],1)+'°。可见、可识别、已交接是三个独立判断。';
+tbl('byboat',['物理艇 / 角色','分辨率','RGB','可见观测','目标数','样本单位','试行 A / B / C','确认截断率'],info.map(([u,b])=>[u+' · '+role[b.role],b.size.join('×'),b.rgb,b.visible,b.distinct,b.unit,arr(b.samples,'ABC'.split('')),pct(b.confirmed_fraction)]));
+const [bs,br,bt]=['environment_search','target_recognition','target_tracking'].map(r=>boats.find(b=>b.role===r));
+$('roleNotes').innerHTML='<p><b>S</b>　首见 '+bs.first_frames+' 帧，远距 '+bs.far_frames+' 帧，多目标 '+bs.multiple_frames+' 帧，三者可重合。A 为有任一特征的非完全重复帧，B 为其余单目标上下文，C 为空景或完全重复。首见仅指本艇在本航次第一次几何可见。</p><p><b>R</b>　几何 A 且可在目标内部计算清晰度的候选为 '+(br.samples.A||0)+' 条，覆盖 '+Object.keys(br.core_classes).length+' 类、'+Object.keys(br.core_targets).length+' 个目标。几何 C 或纹理支持不足归 C，其余为 B。A 仍需看细节并人工确认船型。</p><p><b>T</b>　'+bt.rgb+' 帧按 '+s.role_windows.length+' 帧一窗、步长 1 生成 '+bt.windows+' 个一秒窗，相邻重叠 '+pct(bt.overlap)+'。A 要求至少一个同 ID 目标全窗几何 A，B 为仅能保持同 ID 连续可见，C 为其余。'+bt.with_return+' 个窗另含可见中断后再现，可能涉及其他目标，不能直接计为独立事件。</p><p>等级为抽检顺序。C 仍可用于困难样本、拒识或空景分析。N 只标记不可见目标，D 代表校验失败，遇到 D 整批停止并写 FAILED.json。所有阈值为项目试行值。</p>';
+tbl('coverage',['角色','近 / 中 / 远','艏向侧 / 舷侧 / 艉向侧','部分遮挡','有内部清晰度的目标','相邻完全相同 / 高相似 / 总对数'],boats.map(b=>[role[b.role],arr(b.distance,['near','middle','far']),arr(b.aspect,['bow','side','stern']),b.states.partial||0,b.object_metrics.focus_lap_var.n,[b.exact_pairs,b.ssim_alerts,b.pairs].join(' / ')]));
+$('rec').textContent='识别艇 A 档的近 / 中 / 远分布为 '+arr(br.core_distance,['near','middle','far'])+'，艏侧 / 舷侧 / 艉侧为 '+arr(br.core_angle,['bow','side','stern'])+'。';
+tbl('classes',['资产类别',...boats.map(b=>role[b.role]),'其中识别 A'],[...new Set(O.map(x=>x.class_name))].sort().map(k=>[k,...boats.map(b=>b.classes[k]||0),br.core_classes[k]||0]));
+const fields={sharpness_lap_var:'整图锐度代理',focus_lap_var:'目标内部锐度代理',visible_pixels:'可见像素',image_share:'目标占图比',bbox_share:'框占图比',visible_ratio:'可见率',object_occlusion_ratio:'额外遮挡率',distance_m:'距离 m',luma_mean:'平均灰度',background_edges:'背景边缘密度',lower_highlights:'下半幅背景强亮占比',bright_fraction:'全图高亮占比',dark_fraction:'全图暗部占比',adjacent_ssim:'相邻 SSIM',visible_count:'可见目标数'};
+tbl('stats',['指标（艇内分位数）',...boats.map(b=>role[b.role])],Object.entries(fields).map(([k,label])=>[label,...boats.map(b=>(b.frame_metrics[k]||b.object_metrics[k]).p10_p50_p90?.map(v=>['image_share','bbox_share','visible_ratio','object_occlusion_ratio','background_edges','lower_highlights','bright_fraction','dark_fraction'].includes(k)?pct(v):fmt(v,k==='adjacent_ssim'?4:2)).join(' / ')||'—')]));
+$('scale').textContent='E3-A 几何 A 要求未触边、可见面积 ≥ '+s.rules.clear_pixels+' px、框短边 ≥ '+s.rules.min_side+' px、额外遮挡 ≤ '+pct(s.rules.max_clear_occlusion)+'。不满足时若可见面积 < '+s.rules.min_pixels+' px、短边不足、额外遮挡未知或 > '+pct(s.rules.max_partial_occlusion)+' 则为 C，其余 B。';
+tbl('guide',['观察维度','实际计算与查看方法','如何用于选样及其限制','依据'],[
+['清晰度','8 位灰度四邻域拉普拉斯方差。目标内部至少 '+c.min_focus_support+' 个有效中心，邻域都在掩码内，否则留空。','同艇同类同尺度比较低分图，海浪和噪声也会增加数值。该值只提示复查，未给清晰与否下结论。',[5,9]],
+['目标像素面积','绿通道可见像素计数，与框内总像素分开。','小目标可能适合搜索，精细识别需要足够船体纹理。MODS 指出框内容可能含大量背景。',[1,8]],
+['目标占图比','可见像素 / 图像总像素，另给可见框面积 / 总像素。','同一目标跨分辨率比较时同时看绝对像素与比例。相对面积公式是本工程的归一化选择。',[1,3]],
+['可见与遮挡','绿通道 / 红通道画内投影为可见率；按水面参考统计额外遮挡。无投影时留空。','区分水面遮去的船体与其他遮挡。水面分解由本项目实现，不能把 1 减可见率直接解释为被其他船遮挡。',[1,2,9]],
+['目标截断','确认越界的可见观测数 / 可见观测总数。edge_only 单列。','截断率描述记录占比。没有画外完整投影，单目标画外面积比例为空。KITTI 的分档来自道路，未直接采用。',[3]],
+['时间冗余','复用 E3-A 像素摘要及 64×36 的 RGB 差值。新增同艇 '+c.similarity_size.join('×')+' 灰度高斯 SSIM，≥ '+c.similar_ssim+' 提醒检查，含完全相同。','连续跟踪保留全部窗口。高相似可能只代表背景稳定。SSIM 原论文研究图像质量，相邻帧用途和阈值由项目设定。',[6,2]],
+['距离与视角','读仿真 distance_m 和 aspect_deg。距离按 '+c.distance_m.join('、')+' m 分段，目标艏向与目标指向相机的绝对水平夹角按 '+c.aspect_degrees.join('、')+'° 分段，边界归右档。','识别查看船型是否只出现在同一距离或同一侧。多艇比较采用带符号角度的最小圆周差。分界为工程约定。',[1,4]],
+['背景复杂度','对全部任务目标可见掩码求并集后排除。背景向右或下灰度差 ≥ '+c.edge_threshold+' 的有效中心比例，另报目标数量。','用于同艇内挑选背景变化，包含岸线、天空、浪纹和其他非任务物体。边缘密度是代理量，不能当作导航难度真值。',[7,2]],
+['光照与反射','全图灰度均值、≤ '+c.dark_luma+' 和 ≥ '+c.bright_luma+' 的像素占比。下半幅非目标区域 ≥ '+c.lower_highlight_luma+' 的占比提示亮斑。','无水面语义掩码时，白船、岸边和天空也可能贡献亮斑。不能据此标为眩光或真实反射。LaRS 提供人工场景属性先例。',[2,14]],
+['多艇与时序','按同一 Mission、tick、物理实例对齐，逐艇核验时间戳。窗口按同一实例求连续可见交集。','对比各艇互补视角，查找小目标和遮挡变化。共视次数、窗口数、任务消息链是不同单位。',[4,9,11]]
+]);
+tbl('comparison',['项目已有方向','公开资料已涉及','本项目需要补的证据，不改动原创新点','依据'],[
+['海事仿真与异构观测','MODS、MaSTr1325 提供真实水面视觉及惯性观测先例。MMUSV-Sim 已报告多艇同步 RGB、激光雷达、共享三维标注与协同检测。','多艇同步采集和仿真平台已有先例。当前 S02 没有真实海试，也不能把模拟传感器描述为实测。',[1,14,11]],
+['环境搜索','LaRS 采用关键帧、前序上下文、全景标注和环境属性。MODS 覆盖障碍与可航水域感知。','首见和多目标观测可支持感知分析。当前指标不能证明区域已搜索完毕，还需要搜索范围、实际覆盖及任务决策证据。',[1,2]],
+['目标识别与视觉域','MARINER 已覆盖船型细分类、检测与海事问答。VesselReID 涵盖同一船舶的跨时间、地点和角度观测。','不能仅以多船型或问答宣称新颖。单航次角色与相机绑定，尚无法单独归因于相机或角色。资产类别仍需盲审。',[4,10]],
+['跟踪、交接和通信','PoLaRIS、MVTD 已涉及海事跟踪、小目标或复杂遮挡。MMUSV-Sim 的公开基准聚焦协同 BEV 检测。','本页统计几何共视与连续窗口。判定交接还须回查消息到达、接收方本地轨迹、身份依据及失败链，不能由同一个真值 ID 代替。',[8,9,11]],
+['多角色具身协作','异构具身协作已有室内任务分工研究。港口巡检预印本还研究异构空海平台的语言规划和语义巡检。','目前按三个固定初始角色整理观测，尚未验证三套独立模型、去中心化协商或分工收益。所查资料没有给出相同任务协议，不能据此断言首创。',[13,16]],
+['未来海事 VLN','RiverVLN 已研究水面长时语言导航、连续运动与阶段进度。','RGB、视角、遮挡和轨迹可帮助筛查视觉证据。完整 VLN 需要指令、历史可用信息、动作、阶段进度与结果对齐。没有做导航验证。',[12]],
+['质量审核与可追溯性','Datasheets for Datasets 要求记录组成、采集、用途与局限。MaSTr1325 有专家核验先例。','当前分级是项目的候选排序，未校准人工一致性，不是文献标准或可直接发布的标签。',[14,15]]
+]);
+$('refs').innerHTML=references.map(([title,url],i)=>'<div>'+ref(i+1)+' <a target="_blank" rel="noopener" href="'+url+'">'+esc(title)+'</a></div>').join('');
+$('paths').textContent=s.raw_ref;
+const frameMap=new Map(F.map(f=>[f.frame_uid,f])),objects=new Map(O.map(i=>[i.frame_uid+i.target_id,i]));
+const A=F.filter(f=>f.role_id==='environment_search'),B=vis.filter(i=>i.role_id==='target_recognition'),M=V.filter(v=>v.views.length===3);
+const options=[...new Map(O.map(i=>[i.target_id,i.class_name]))].sort();
+$('target').add(new Option('所有目标',''));for(let [t,n] of options)$('target').add(new Option(t+' '+n,t));
+let list=[];
+const details=(f,i)=>f.usv_id+' · F'+f.frame_id+' · '+fmt(f.simulation_tick/s.clock_hz)+' s · 锐度 '+fmt(f.sharpness_lap_var,1)+' · SSIM '+fmt(f.adjacent_ssim,4)+(i?'<br>'+esc(i.target_id+' '+i.class_name)+' · '+esc(names[i.state]||i.state)+' · '+i.visible_pixels+' px · 占图 '+pct(i.image_share)+'<br>可见 '+pct(i.visible_ratio)+' · 额外遮挡 '+pct(i.object_occlusion_ratio)+' · '+esc(i.edge_test)+'<br>'+fmt(i.distance_m,1)+' m · '+fmt(i.aspect_deg,1)+'° · 目标锐度 '+fmt(i.focus_lap_var,1):'<br>可见 '+f.visible_count+' · 背景边缘 '+pct(f.background_edges)+' · 下半幅亮区 '+pct(f.lower_highlights));
+function show(){
+ let k=$('pick').selectedIndex,item=list[k],mode=$('mode').value;
+ $('back').disabled=k<=0;$('next').disabled=k<0||k>=list.length-1;
+ $('qty').textContent=(k+1)+' / '+list.length;
+ $('film').replaceChildren();$('detail').textContent='该筛选组合无样本';if(!item)return;
+ let t=$('target').value||item.target_id,ids=[item.frame_uid],hint='';
+ if(mode==='S')hint='首见 '+(item.first_ids.join('、')||'无')+'　远距 '+(item.far_ids.join('、')||'无')+'　框内标示可见目标';
+ if(mode==='R')hint='几何 '+item.geometry_grade+'　识别候选 '+item.recognition_grade+'　标记 '+(item.flags.join('、')||'无')+'　有效内部像素 '+item.focus_support;
+ if(mode==='M'){ids=item.views.map(x=>x.frame_uid);hint='同刻 '+item.target_id+' · 最大视角差 '+fmt(item.max_aspect_gap,1)+'°'}
+ if(mode==='T'){ids=item.frame_uids;t=t||item.gap_return_ids[0]||item.continuous_A_ids[0]||item.continuous_ids[0]||frameMap.get(ids[0]).visible_ids[0];hint='展示 '+(t||'整帧')+'　连续可见 '+(item.continuous_ids.join('、')||'无')+'　窗内再现 '+(item.gap_return_ids.join('、')||'无')+'。等级按整窗计算。'}
+ $('detail').textContent=hint;
+ for(let id of ids){
+  let f=frameMap.get(id),i=objects.get(id+t),src=encodeURI(s.relative_raw+'/'+f.image_ref),cell=document.createElement('div');
+  cell.innerHTML='<div class="photo"><a target="_blank" rel="noopener" href="'+esc(src)+'"><img src="'+esc(src)+'" alt="未能读取本地原图，请从 E 盘原始报告目录打开"></a></div><div>'+details(f,i)+'</div>';
+  for(let obj of (i?[i]:f.visible_ids.map(x=>objects.get(id+x)))){
+    if(!obj?.target_visible)continue;
+    let [x,y,r,b]=obj.bbox_xyxy,[w,h]=f.size,z=document.createElement('span');
+    z.className='box';z.style.cssText='left:'+x/w*100+'%;top:'+y/h*100+'%;width:'+(r-x)/w*100+'%;height:'+(b-y)/h*100+'%';
+    cell.firstElementChild.append(z)
+  }
+  $('film').append(cell)
+ }
+}
+function refresh(){
+ const mode=$('mode').value,g=$('level').value,t=$('target').value;
+ $('level').disabled=mode==='M';
+ const grade=x=>mode==='R'?x.recognition_grade:mode==='S'?x.search_grade:x.grade;
+ list=({S:A,R:B,T:W,M})[mode].filter(x=>(mode==='M'||!g||grade(x)===g)&&(!t||(mode==='T'?x.frame_uids.some(id=>frameMap.get(id).visible_ids.includes(t)):mode==='S'?x.visible_ids.includes(t):x.target_id===t)));
+ $('pick').replaceChildren();list.forEach((x,k)=>$('pick').add(new Option((grade(x)||'三艇')+' · '+(x.frame_id?'F'+x.frame_id:'tick '+x.simulation_tick)+' '+(x.target_id||'')+(x.class_name?' '+x.class_name:''),k)));show()
+}
+$('pick').onchange=show;for(let id of ['mode','target','level'])$(id).onchange=refresh;
+$('back').onclick=()=>{$('pick').selectedIndex--;show()};$('next').onclick=()=>{$('pick').selectedIndex++;show()};refresh();
+</script></html>

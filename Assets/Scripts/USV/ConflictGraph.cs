@@ -84,16 +84,38 @@ namespace HmrUsv
         {
             public string name;
             public AvoidanceCommand cmd;
-            public int turn,release;
+            public int turn,release,brake;
+            public bool holdAfterBraking;
+            public bool Astern=>cmd.speedLimit<0;
             public float bias;
             public AvoidanceCommand At(int t){
                 var a=cmd;
-                if(t>=release)return default;
-                if(t>=turn)a.headingDeg=a.parallelDeg;
+                // Rolling the horizon past a planned stop must not inject a new
+                // departure. Only a fresh, validated decision can release a pocket.
+                if(t>=release && !holdAfterBraking)return default;
+                if(Astern && t>=brake)return new AvoidanceCommand{enabled=true,speedLimit=0};
+                if(t>=turn){
+                    if(a.rejoin)a.steer=false;
+                    else a.headingDeg=a.parallelDeg;
+                }
                 return a;
             }
         }
         Leg active;
+        NavigationPath interrupted;
+        double resumeStation;
+        float routeYaw;
+        // Only the search leg uses a persistent checkpoint. Never bind it to a new path.
+        bool NeedsReturn(MotionState s,UsvMotionController c,MotionProfile p){
+            if(interrupted==null)return false;
+            var e=c.Path.Measure(s);
+            if(interrupted!=c.Path || s.arrived || (s.surge>0 && active?.Astern!=true &&
+                e.station>=resumeStation &&
+                Math.Abs(e.cross)<=p.waypointTolerance && Math.Abs(e.heading)<=p.waypointTolerance/p.minLookahead)){
+                interrupted=null;return false;
+            }
+            return true;
+        }
         int anchor;
         public CooperativeRollout(StaticChart chart,ObstacleInflation h,AvoidanceRules rules,RevisionSettings options,
             string id,bool restricted,RevisionTracker filter){
@@ -177,7 +199,7 @@ namespace HmrUsv
                 if(ok && s.ground_speed<.03){p.wait_position=path[steps];p.waiting_verified=true;}
                 else ok=false;
             }
-            if(leg.name=="Wait" && ok && s.ground_speed>=.03)ok=false;
+            if((leg.name=="Wait" || (leg.Astern && leg.brake<leg.release)) && ok && s.ground_speed>=.03)ok=false;
             if(ok)graph.feasible++;
             var e=c.Path.Measure(s);
             float cost=leg.bias+.38f*(float)Math.Abs(e.cross)-((float)e.station-start)
@@ -188,7 +210,7 @@ namespace HmrUsv
         public bool CheckNew(MotionState s,UsvMotionController c){
             var option=Test(s,c,new Leg{name="Replan"});
             if(!option.valid)return false;
-            active=null;Publish(option,s.tick);return true;
+            active=null;interrupted=null;Publish(option,s.tick);return true;
         }
         void Publish(Option chosen,int tick){
             graph.selected=chosen.leg.name;
@@ -197,12 +219,15 @@ namespace HmrUsv
         }
 
         public Decision Choose(MotionState s,UsvMotionController c,MotionProfile profile,List<ObstacleTrack> tracks,
-            Risk worst,List<Intent> intents,bool returning){
+            Risk worst,List<Intent> intents,bool returning,bool roleLeg=false,float searchTransit=0){
             Build(s,tracks,intents);
+            bool search=roleLeg && searchTransit>0 && !restricted && !options.Degraded && c.Path.TerminalOnly;
+            bool returningToLeg=search && NeedsReturn(s,c,profile);
             var best=Test(s,c,new Leg{name=returning?"Resume":"Follow"});
             if(active!=null && s.tick-anchor<active.release){
                 var held=Test(s,c,active,s.tick-anchor);
-                if(held.valid && (!best.valid || s.tick-anchor<active.turn))best=held;
+                if(held.valid && (!best.valid || (s.tick-anchor<active.turn &&
+                    (!active.holdAfterBraking || tubes.Count>0))))best=held;
             }
             if(!best.valid){
                 var escape=best;
@@ -225,6 +250,62 @@ namespace HmrUsv
                             cmd=new AvoidanceCommand{enabled=true,steer=true,speedLimit=speed,headingDeg=yaw+angle,parallelDeg=yaw}});
                     }
                 }
+                // A stationary hold can itself lie in the approaching contact's swept tube.
+                // Full-circle contacts only. Never introduce an unverified reverse in the
+                // least-risk fallback. Recheck every 5 Hz update including during braking.
+                if(!best.valid && roleLeg && !options.Degraded && !restricted && !s.arrived &&
+                   graph.passage?.one_way!=true && c.Path.TerminalOnly && tubes.Count>0){
+                    float astern=(float)(.6*profile.maxSpeed);
+                    int horizon=steps*5;
+                    int stopTicks=Mathf.CeilToInt(50*(astern/(float)profile.maxAcceleration+1.5f));
+                    float bow=(float)s.yaw*Mathf.Rad2Deg;
+                    // Hold the pre-encounter tangent, not a new turn relative to the
+                    // changing bow on every retry. The stern moves opposite to the bow.
+                    float axis=returningToLeg?routeYaw:yaw;
+                    // A short stop directly ahead of a closing vessel can turn into repeated
+                    // withdrawals. Try one lateral arc with countersteer and a complete stop.
+                    // Only on the first encounter, and never if there is no crossing threat.
+                    var origin=MovingPose.Flat(s.position);
+                    if(search && !returningToLeg && horizon>stopTicks &&
+                       tubes.Any(t=>(t.center[0]-origin).magnitude>t.distance[0] &&
+                           DynamicObstacleManager.Sweep(t.center[0]-origin,t.center[steps]-origin)<=t.distance[steps])){
+                        int brake=horizon-stopTicks;
+                        int arc=Mathf.CeilToInt(50*(float)(Math.PI*.5*profile.minRadius/astern+
+                            astern/(2*profile.maxAcceleration)+profile.steeringSeconds));
+                        if(arc<brake){
+                            foreach(float sign in new[]{rules.preferStarboard?-1f:1f,rules.preferStarboard?1f:-1f}){
+                                var pocket=Test(s,c,new Leg{name=sign<0?"YieldPocketRight":"YieldPocketLeft",
+                                    turn=arc,release=horizon,brake=brake,holdAfterBraking=true,
+                                    cmd=new AvoidanceCommand{enabled=true,steer=true,speedLimit=-astern,
+                                        headingDeg=axis+sign*110,parallelDeg=axis}});
+                                if(pocket.valid){best=pocket;break;}
+                            }
+                        }
+                    }
+                    foreach(int duration in new[]{200,350,horizon-stopTicks,horizon}){
+                        if(best.valid)break;
+                        if(duration<=0 || (duration<horizon && duration+stopTicks>horizon))continue;
+                        foreach(float angle in new[]{0f,35f,-35f,65f,-65f}){
+                            float target=(search?axis:bow)+angle;
+                            float bias=.01f*Mathf.Abs(angle)+duration*.004f;
+                            if(search){
+                                // Prefer a starboard passing pocket when enabled and safe.
+                                // Straight backing into the lane remains a fallback.
+                                float side=rules.preferStarboard?1:-1;
+                                bias+=Mathf.Abs(angle+side*65f)*.12f;
+                            }
+                            var back=new Leg{name=(duration==horizon?"Withdraw":"YieldBack")+angle+"_"+duration,
+                                turn=Math.Min(duration,75),release=horizon,brake=duration,
+                                bias=bias,
+                                cmd=new AvoidanceCommand{enabled=true,steer=true,speedLimit=-astern,
+                                    headingDeg=target,parallelDeg=target}};
+                            var x=Test(s,c,back);
+                            if(x.valid && (!best.valid || x.score<best.score))best=x;
+                        }
+                        // Prefer a verified stopping place to a rolling escape.
+                        if(best.valid)break;
+                    }
+                }
                 if(!best.valid){
                     best=Test(s,c,new Leg{name="EmergencyBrake",release=steps*5,
                         cmd=new AvoidanceCommand{enabled=true,speedLimit=0}});
@@ -233,7 +314,40 @@ namespace HmrUsv
                     if(escape.chartFree && (!best.chartFree || escape.reserve>best.reserve+.4f))best=escape;
                 }
             }
-            active=best.leg.cmd.steer?best.leg:null;anchor=s.tick-best.offset;
+            if(search && best.valid && best.leg.Astern && interrupted==null){
+                var error=c.Path.Measure(s);
+                interrupted=c.Path;
+                resumeStation=error.station;
+                routeYaw=(float)(s.yaw+error.heading)*Mathf.Rad2Deg;
+            }
+            // Recheck each transit speed against the full horizon. No new goal is assigned.
+            if(returningToLeg && !s.arrived && graph.passage?.one_way!=true &&
+               !best.leg.At(best.offset).steer && s.surge>=-.03 &&
+               c.Path.Length-c.Path.Measure(s).station>profile.minLookahead){
+                var goal=MovingPose.Flat(c.Path.samples[c.Path.samples.Length-1].World);
+                float cost=Vector2.Distance(goal,MovingPose.Flat(s.position));
+                // Compare a direct return and short, offset approaches that merge
+                // back into pure pursuit after passing the occupied part of the leg.
+                foreach(float fraction in new[]{1f,.65f,.4f}){
+                    float cap=searchTransit*fraction;
+                    if(cap<=profile.commandSpeed)break;
+                    foreach(int turn in new[]{0,150,300}){
+                        foreach(int angle in (turn==0?new[]{0}:new[]{0,-20,20,-40,40})){
+                            var leg=new Leg{name="Rejoin"+Mathf.RoundToInt(fraction*100)+"_"+turn+"_"+angle,
+                                turn=turn,release=steps*5,cmd=new AvoidanceCommand{enabled=true,rejoin=true,
+                                    speedLimit=cap,steer=turn>0,headingDeg=routeYaw+angle}};
+                            var x=Test(s,c,leg);
+                            if(!x.valid)continue;
+                            float score=Vector2.Distance(goal,x.path[steps])+.12f*Vector2.Distance(goal,x.path[steps/2]);
+                            if(score>=cost)continue;
+                            best=x;cost=score;
+                        }
+                        if(cost<profile.waypointTolerance)break;
+                    }
+                    if(cost<profile.waypointTolerance)break;
+                }
+            }
+            active=best.leg.cmd.steer && !best.leg.cmd.rejoin?best.leg:null;anchor=s.tick-best.offset;
             Publish(best,s.tick);
             var cmd=best.leg.At(best.offset);
             if(!best.valid && graph.passage?.one_way!=true && best.leg.name!="EmergencyBrake"){
@@ -243,8 +357,8 @@ namespace HmrUsv
             return new Decision{avoidance_action=graph.selected,command=cmd,most_dangerous=worst.obstacle_id,
                 rule=worst.encounter,safe_candidate=best.valid,reason=!best.valid?
                     (graph.passage?.one_way==true?"NoFeasiblePassage":"NoSafeRollout"):
-                    wait?"Yield":cmd.enabled?"ConflictGraph":"ClearRollout",
-                navigation_status=wait?"SafetyHold":cmd.enabled?"Avoiding":s.arrived?"Completed":"Following"};
+                    cmd.rejoin?"ResumeSearchLeg":wait?"Yield":cmd.speedLimit<0?"UnsafeHoldRetreat":cmd.enabled?"ConflictGraph":"ClearRollout",
+                navigation_status=!best.valid && roleLeg?"NoSafeRollout":cmd.rejoin?"Rejoining":wait?"SafetyHold":cmd.speedLimit<0?"YieldingAstern":cmd.enabled?"Avoiding":s.arrived?"Completed":"Following"};
         }
     }
 }

@@ -49,7 +49,7 @@ namespace HmrUsv
         public int Targets => layout.objects.Count - Obstacles;
 
         private readonly string scenarioId, missionId;
-        public CooperativeSearch(MissionConfig config, UsvPlatform[] boats, string directory, Transform parent,string scenario,ScenarioBuilder world=null)
+        public CooperativeSearch(MissionConfig config, UsvPlatform[] boats, string directory, Transform parent,string scenario,ScenarioBuilder world=null,bool denseHarbor=false)
         {
             archive=directory;
             passes=config.usvs.Select(b=>new InstanceVisibility(b.camera.width,b.camera.height)).ToArray();
@@ -66,7 +66,7 @@ namespace HmrUsv
             if (source == null) throw new InvalidDataException("Missing VRX visual");
             if(world!=null){
                 world.Archive(directory);
-                sceneView=new MaritimeView(parent,source,scenario);
+                sceneView=new MaritimeView(parent,source,scenario,denseHarbor);
                 foreach(var obj in world.registry.objects){
                     Transform body=sceneView.Spawn(obj);
                     layout.objects.Add(new Item { id=obj.object_id,kind=obj.kind,body=body,position=obj.position,

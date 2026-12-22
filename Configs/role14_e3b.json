@@ -1,0 +1,25 @@
+{
+  "version": "Role14-E3B.1",
+  "audit": "Role14/E3A/audit_REPLACE_WITH_LOCAL_EDITION",
+  "edition": "E2",
+  "output": "Role14/E3B",
+  "distance_m": [
+    50,
+    100
+  ],
+  "aspect_degrees": [
+    45,
+    135
+  ],
+  "min_focus_support": 32,
+  "edge_threshold": 30,
+  "dark_luma": 5,
+  "bright_luma": 250,
+  "lower_highlight_luma": 220,
+  "similar_ssim": 0.97,
+  "similarity_size": [
+    320,
+    180
+  ],
+  "notes": "Exploratory review only. No literature-standard thresholds, no training approval. Retain every source frame."
+}

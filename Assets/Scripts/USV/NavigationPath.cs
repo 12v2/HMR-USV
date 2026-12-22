@@ -149,6 +149,14 @@ namespace HmrUsv
 
         public void UpdateProgress(ref MotionState s)
         {
+            // A controlled retreat may traverse earlier segments. Walk neighbours
+            // only; never jump to a different branch at a self-intersection.
+            if(TerminalOnly && s.surge<0){
+                while(s.pathSegment>0 &&
+                    Fraction(samples[s.pathSegment],samples[s.pathSegment+1],s.x,s.z)<=1e-9 &&
+                    Fraction(samples[s.pathSegment-1],samples[s.pathSegment],s.x,s.z)<1-1e-9)
+                    s.pathSegment--;
+            }
             while(s.pathSegment<samples.Length-2 &&
                 Fraction(samples[s.pathSegment],samples[s.pathSegment+1],s.x,s.z)>=1-1e-9)
                 s.pathSegment++;
@@ -172,7 +180,7 @@ namespace HmrUsv
                 throw Problem($"terminal overshoot at tick {s.tick}");
         }
 
-        public void Guide(ref MotionState s)
+        public void Guide(ref MotionState s,double transitLimit=0)
         {
             s.command_rate=s.command_speed=0;
             if(s.arrived)return;
@@ -192,6 +200,16 @@ namespace HmrUsv
             double alpha=Wrap(bearing-s.yaw-beta);
             // Pure pursuit. Bound terminal gain to avoid chasing the endpoint at low speed.
             double k=2*Math.Sin(alpha)/Math.Max(Norm(dx,dz),.5*p.minLookahead);
+            if(transitLimit>0 && TerminalOnly && left>p.minLookahead){
+                // Transit only while returning. Taper back to the leg speed before the goal;
+                // apply the same lateral acceleration and yaw envelopes as the spline.
+                double cap=Math.Min(transitLimit,Math.Sqrt(e.speed*e.speed+
+                    .8*p.maxAcceleration*(left-p.minLookahead)));
+                double curvature=Math.Max(Math.Abs(k),Math.Abs(samples[s.pathSegment].curvature));
+                if(curvature>1e-9)cap=Math.Min(cap,Math.Min(.9*p.maxYawDegPerSec*Rad/curvature,
+                    Math.Sqrt(Math.Min(.6*p.maxAcceleration,p.turnAcceleration)/curvature)));
+                s.command_speed=Math.Max(e.speed,cap);
+            }
             s.command_rate=Math.Clamp(k*s.ground_speed,-p.maxYawDegPerSec*Rad,p.maxYawDegPerSec*Rad);
         }
     }

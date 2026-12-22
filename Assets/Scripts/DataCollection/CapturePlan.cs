@@ -68,6 +68,12 @@ namespace HmrUsv
                 p.duration.Validate();
                 name="survey";
             }
+#if UNITY_EDITOR
+            // A dedicated full-rate window for the S02 E3-C recovery check.
+            if(!Application.isBatchMode && UnityEditor.SessionState.GetBool("HMR14.F2",false)
+                && UnityEditor.SessionState.GetBool("HMR14.E3C",false) && p.duration==null)
+                name="recovery60";
+#endif
             var f=p.selected=p.presets.Single(s=>s.name==name);
             if(p.duration!=null)f.seconds=p.duration.maximum_duration_s;
             if(m.simulationHz!=50 || f.seconds<10 || f.seconds>1800 || p.flushSeconds<1 || p.segmentSeconds<p.flushSeconds ||

@@ -34,6 +34,13 @@ for kind in ('RECOGNITION_RESPONSE','TRACKING_UPDATE'):
     LEGACY['roles'][0]['allowed_messages'].remove(kind)
 DS=dict(zip(RULE,'SRT'))
 SCHEMA={d:Draft202012Validator(read(ROOT/f'Schemas/Role14/Dataset_{d}.schema.json')) for d in 'SRT'}
+# Unsplit annotation previews have their own validators. Frozen release schemas remain unchanged.
+def _preview_schema(validator):
+    spec=copy.deepcopy(validator.schema)
+    spec['properties']['split']={'const':'unassigned'}
+    return Draft202012Validator(spec)
+D3_SCHEMA={k:_preview_schema(v) for k,v in SCHEMA.items()}
+
 def trusted_file(root,rel):
     p=safe_join(root,rel)
     check(p.resolve()==p and p.is_file(),str(p))
@@ -196,7 +203,8 @@ class Archive:
 
 def authorize(row,a):
     u=row['usv_id'];r=a.mapping[u];frames=row['provenance']['source_frame_ids']
-    SCHEMA[DS[r]].validate(row)
+    preview=row.get('split')=='unassigned' and row.get('provenance',{}).get('generator_version')=='Role14-D3.1'
+    (D3_SCHEMA if preview else SCHEMA)[DS[r]].validate(row)
     check(row['mission_id']==a.mid and row['role_id']==r and row['role_assignment_id']==a.aid(u) and
           row['scenario_id']==a.sc and row['protocol_id']=='deployment','oracle or invalid origin')
     expected=a.issue(u,frames,row['task_type'])

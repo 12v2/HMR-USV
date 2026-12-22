@@ -11,6 +11,7 @@ namespace HmrUsv
         private readonly RenderTexture[] targets;
         private readonly Texture2D pixels;
         private int slot;
+        private bool? flipRows;
 
         public RgbCapture(Camera camera, int width, int height)
         {
@@ -55,10 +56,29 @@ namespace HmrUsv
                 camera.rect = new Rect(0, 0, 1, 1);
                 camera.aspect = (float)target.width / target.height;
                 long t=CapturePipeline.Now;
-                camera.Render();
+                int scale=p?.options.visual?.rgbScale??1;
+                if(scale==2){
+                    // RGB only. Render at twice each dimension and average each 2x2 footprint.
+                    // The masks use their own native, unfiltered render targets.
+                    var hi=RenderTexture.GetTemporary(target.width*2,target.height*2,24,RenderTextureFormat.ARGB32);
+                    try{
+                        hi.filterMode=FilterMode.Bilinear;
+                        camera.targetTexture=hi;
+                        camera.Render();
+                        Graphics.Blit(hi,target);
+                    }finally{
+                        camera.targetTexture=target;
+                        RenderTexture.ReleaseTemporary(hi);
+                    }
+                }else camera.Render();
                 if(p!=null){p.renders++;p.renderMs+=CapturePipeline.Ms(t);}
                 if(asyncMode){
-                    p.AsyncRgb(path,target);return;
+                    if(!flipRows.HasValue){
+                        flipRows=p.ProbeRows(target,pixels);
+                        // Symmetric or unverified frames use the reference, never a guessed orientation.
+                        if(!flipRows.HasValue){p.Sync(path,pixels);return;}
+                    }
+                    p.AsyncRgb(path,target,flipRows.Value);return;
                 }
                 RenderTexture.active = target;
                 t=CapturePipeline.Now;

@@ -12,7 +12,7 @@ namespace HmrUsv
             if (!condition) throw new InvalidDataException(msg);
         }
 
-        [MenuItem("HMR-USV/Storage/Check paths only")]
+        [MenuItem("HMR-USV/Advanced/Check storage paths")]
         public static void Run()
         {
             Require(!EditorApplication.isPlayingOrWillChangePlaymode,"Exit Play mode first");
